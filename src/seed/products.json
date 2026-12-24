@@ -1,0 +1,727 @@
+[
+  {
+    "id": "prod-ficus-retusa",
+    "slug": "ficus-retusa",
+    "name": "Ficus Retusa",
+    "species": "Ficus retusa",
+    "categoryId": "cat-interior",
+    "priceCents": 18500,
+    "compareAtCents": 21900,
+    "stock": 4,
+    "badges": [
+      "Destacado"
+    ],
+    "difficulty": "principiante",
+    "ageYears": 12,
+    "heightCm": 35,
+    "pot": "Cerámica artesanal negra",
+    "description": "Un clásico de interior con tronco grueso y raíces aéreas que descienden hasta el sustrato. Muy tolerante y perfecto para empezar en el cultivo de bonsáis.",
+    "images": [
+      "/images/bonsai/ficus-retusa.jpg"
+    ],
+    "care": "Luz indirecta abundante, riego cuando el sustrato empiece a secarse y ambiente sin corrientes frías.",
+    "featured": 1,
+    "rating": 4.8,
+    "createdAt": "2026-11-02T10:00:00.000Z"
+  },
+  {
+    "id": "prod-ficus-variegado",
+    "slug": "ficus-variegado",
+    "name": "Ficus Variegado",
+    "species": "Ficus microcarpa 'Variegata'",
+    "categoryId": "cat-interior",
+    "priceCents": 21500,
+    "compareAtCents": 24500,
+    "stock": 6,
+    "badges": [
+      "Nuevo"
+    ],
+    "difficulty": "principiante",
+    "ageYears": 8,
+    "heightCm": 32,
+    "pot": "Óvalo esmaltado crema",
+    "description": "Hojas pequeñas con bordes crema que iluminan cualquier rincón. Un ficus compacto y agradecido, ideal para escritorios y repisas con buena luz.",
+    "images": [
+      "/images/bonsai/ficus-variegado.jpg"
+    ],
+    "care": "Luz indirecta clara para mantener el variegado, riego moderado cuando el sustrato pierda humedad y poda ligera en primavera.",
+    "featured": 0,
+    "rating": 4.6,
+    "createdAt": "2026-11-04T10:00:00.000Z"
+  },
+  {
+    "id": "prod-carmona",
+    "slug": "carmona",
+    "name": "Carmona",
+    "species": "Ehretia microphylla",
+    "categoryId": "cat-interior",
+    "priceCents": 26000,
+    "stock": 4,
+    "badges": [
+      "Destacado",
+      "Floración"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 11,
+    "heightCm": 34,
+    "pot": "Rectangular de celadón",
+    "description": "También conocida como té de Fukien. Copa densa de hojas diminutas que se llena de pequeñas flores blancas varias veces al año.",
+    "images": [
+      "/images/bonsai/carmona.jpg"
+    ],
+    "care": "Luz abundante sin sol directo fuerte, riego regular y humedad ambiental; agradece una poda de mantenimiento tras la floración.",
+    "featured": 1,
+    "rating": 4.7,
+    "createdAt": "2026-11-06T10:00:00.000Z"
+  },
+  {
+    "id": "prod-schefflera",
+    "slug": "schefflera",
+    "name": "Schefflera",
+    "species": "Schefflera arboricola",
+    "categoryId": "cat-interior",
+    "priceCents": 19000,
+    "stock": 5,
+    "badges": [
+      "Fácil"
+    ],
+    "difficulty": "principiante",
+    "ageYears": 7,
+    "heightCm": 36,
+    "pot": "Cerámica redonda carbón",
+    "description": "Hojas palmeadas de un verde brillante sobre un tronco esbelto. Una especie robusta que perdona los descuidos de riego.",
+    "images": [
+      "/images/bonsai/schefflera.jpg"
+    ],
+    "care": "Luz indirecta o semisombra, riego cuando los primeros centímetros de sustrato estén secos y limpieza ocasional del follaje.",
+    "featured": 0,
+    "rating": 4.4,
+    "createdAt": "2026-11-08T10:00:00.000Z"
+  },
+  {
+    "id": "prod-murraya",
+    "slug": "murraya",
+    "name": "Murraya",
+    "species": "Murraya paniculata",
+    "categoryId": "cat-interior",
+    "priceCents": 28500,
+    "compareAtCents": 32000,
+    "stock": 3,
+    "badges": [
+      "Floración"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 9,
+    "heightCm": 42,
+    "pot": "Óvalo esmaltado pizarra",
+    "description": "Estilo literati de tronco sinuoso y copas aireadas, con flores blancas de aroma cítrico. Una pieza elegante para aficionados que buscan carácter.",
+    "images": [
+      "/images/bonsai/murraya.jpg"
+    ],
+    "care": "Mucha luz, riego frecuente en verano y abono rico en fósforo en primavera para estimular la floración.",
+    "featured": 0,
+    "rating": 4.5,
+    "createdAt": "2026-11-12T10:00:00.000Z"
+  },
+  {
+    "id": "prod-crassula",
+    "slug": "crassula",
+    "name": "Crassula Ovata",
+    "species": "Crassula ovata",
+    "categoryId": "cat-interior",
+    "priceCents": 16000,
+    "stock": 7,
+    "badges": [
+      "Fácil"
+    ],
+    "difficulty": "principiante",
+    "ageYears": 6,
+    "heightCm": 30,
+    "pot": "Cerámica redonda terracota",
+    "description": "El árbol de jade: hojas carnosas color esmeralda y un tronco que gana presencia con los años. Muy resistente a la sequía.",
+    "images": [
+      "/images/bonsai/crassula.jpg"
+    ],
+    "care": "Sol directo o luz muy clara, riego escaso dejando secar el sustrato por completo y protección frente a heladas.",
+    "featured": 0,
+    "rating": 4.5,
+    "createdAt": "2026-11-14T10:00:00.000Z"
+  },
+  {
+    "id": "prod-olmo-chino",
+    "slug": "olmo-chino",
+    "name": "Olmo Chino",
+    "species": "Ulmus parvifolia",
+    "categoryId": "cat-exterior",
+    "priceCents": 24000,
+    "stock": 3,
+    "badges": [
+      "Destacado"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 18,
+    "heightCm": 45,
+    "pot": "Rectangular de gres",
+    "description": "Ejemplar de ramificación fina y hoja pequeña, ideal para trabajar la silueta durante todo el año.",
+    "images": [
+      "/images/bonsai/olmo-chino.jpg"
+    ],
+    "care": "Sol directo suave por la mañana, riego frecuente en verano y poda de formación al final del invierno.",
+    "featured": 1,
+    "rating": 4.7,
+    "createdAt": "2026-11-10T10:00:00.000Z"
+  },
+  {
+    "id": "prod-arce-japones",
+    "slug": "arce-japones",
+    "name": "Arce Japonés de Otoño",
+    "species": "Acer palmatum",
+    "categoryId": "cat-exterior",
+    "priceCents": 32000,
+    "compareAtCents": 36000,
+    "stock": 2,
+    "badges": [
+      "Nuevo"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 10,
+    "heightCm": 40,
+    "pot": "Óvalo esmaltado azul",
+    "description": "Sus hojas palmeadas recorren del verde al naranja y al rojo con el frío. Un espectáculo de temporada para exteriores luminosos.",
+    "images": [
+      "/images/bonsai/arce-japones.jpg"
+    ],
+    "care": "Semisombra en verano, protección del viento y riego constante sin encharcar la maceta.",
+    "featured": 1,
+    "rating": 4.9,
+    "createdAt": "2026-11-18T10:00:00.000Z"
+  },
+  {
+    "id": "prod-olivo",
+    "slug": "olivo",
+    "name": "Olivo",
+    "species": "Olea europaea",
+    "categoryId": "cat-exterior",
+    "priceCents": 39000,
+    "stock": 2,
+    "badges": [
+      "Edición limitada"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 22,
+    "heightCm": 46,
+    "pot": "Rectangular arenisca",
+    "description": "Tronco retorcido y hojas plateadas que brillan al sol. Un olivo de porte literati que ya muestra pequeños frutos en verano.",
+    "images": [
+      "/images/bonsai/olivo.jpg"
+    ],
+    "care": "Sol directo todo el año, riego moderado y sustrato muy drenante; trasplante cada tres o cuatro temporadas.",
+    "featured": 1,
+    "rating": 4.8,
+    "createdAt": "2026-11-16T10:00:00.000Z"
+  },
+  {
+    "id": "prod-pino-negro",
+    "slug": "pino-negro",
+    "name": "Pino Negro",
+    "species": "Pinus thunbergii",
+    "categoryId": "cat-exterior",
+    "priceCents": 34000,
+    "compareAtCents": 38000,
+    "stock": 3,
+    "badges": [
+      "Destacado"
+    ],
+    "difficulty": "avanzado",
+    "ageYears": 15,
+    "heightCm": 44,
+    "pot": "Rectangular de barro",
+    "description": "Nubes de agujas compactas sobre un tronco de corteza rugosa. Un ejemplar de exterior con toda la fuerza del bonsái clásico japonés.",
+    "images": [
+      "/images/bonsai/pino-negro.jpg"
+    ],
+    "care": "Sol directo, riego abundante y buen drenaje; pinzado de brotes en primavera y aclarado de agujas en otoño.",
+    "featured": 1,
+    "rating": 4.9,
+    "createdAt": "2026-11-20T10:00:00.000Z"
+  },
+  {
+    "id": "prod-azalea",
+    "slug": "azalea",
+    "name": "Azalea en Flor",
+    "species": "Rhododendron indicum",
+    "categoryId": "cat-exterior",
+    "priceCents": 27500,
+    "stock": 4,
+    "badges": [
+      "Floración"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 10,
+    "heightCm": 30,
+    "pot": "Óvalo esmaltado crema",
+    "description": "Una explosión de flores rosas en primavera sobre una copa densa y redondeada. Alegre, perfumada y muy vistosa en la terraza.",
+    "images": [
+      "/images/bonsai/azalea.jpg"
+    ],
+    "care": "Semisombra o sol suave de mañana, agua sin cal y sustrato ácido; retirar las flores marchitas para favorecer nuevos brotes.",
+    "featured": 0,
+    "rating": 4.8,
+    "createdAt": "2026-11-24T10:00:00.000Z"
+  },
+  {
+    "id": "prod-haya",
+    "slug": "haya",
+    "name": "Haya Barrida por el Viento",
+    "species": "Fagus sylvatica",
+    "categoryId": "cat-exterior",
+    "priceCents": 31000,
+    "stock": 2,
+    "badges": [
+      "Nuevo"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 12,
+    "heightCm": 42,
+    "pot": "Cerámica redonda carbón",
+    "description": "Estilo barrido por el viento: el tronco se inclina y el follaje se ordena hacia un lado, como si soplara siempre la misma brisa.",
+    "images": [
+      "/images/bonsai/haya.jpg"
+    ],
+    "care": "Sol o semisombra, riego constante y protección del viento fuerte; poda de estructura a finales del invierno.",
+    "featured": 0,
+    "rating": 4.6,
+    "createdAt": "2026-11-26T10:00:00.000Z"
+  },
+  {
+    "id": "prod-enebro-shohin",
+    "slug": "enebro-shohin",
+    "name": "Enebro Shohin",
+    "species": "Juniperus chinensis",
+    "categoryId": "cat-shohin",
+    "priceCents": 14500,
+    "stock": 5,
+    "badges": [
+      "Destacado"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 8,
+    "heightCm": 22,
+    "pot": "Maceta redonda de gres",
+    "description": "Pequeño shohin con madera madura y follaje azulado denso. Toda la fuerza visual de un gran bonsái en formato de escritorio.",
+    "images": [
+      "/images/bonsai/enebro-shohin.jpg"
+    ],
+    "care": "Sol directo, sustrato drenante y riego abundante cuando la superficie se seque. Tolera bien la poda de pinzado.",
+    "featured": 1,
+    "rating": 4.6,
+    "createdAt": "2026-11-22T10:00:00.000Z"
+  },
+  {
+    "id": "prod-pino-shohin",
+    "slug": "pino-shohin",
+    "name": "Pino Shohin",
+    "species": "Pinus thunbergii",
+    "categoryId": "cat-shohin",
+    "priceCents": 15500,
+    "stock": 5,
+    "badges": [
+      "Destacado"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 7,
+    "heightCm": 21,
+    "pot": "Maceta nanban azulada",
+    "description": "Un pino de apenas 21 cm con copas planas muy bien definidas. Pequeño en tamaño y enorme en carácter para escritorios luminosos.",
+    "images": [
+      "/images/bonsai/pino-shohin.jpg"
+    ],
+    "care": "Exterior con sol directo, riego frecuente y pinzado fino de los brotes nuevos durante la primavera.",
+    "featured": 0,
+    "rating": 4.7,
+    "createdAt": "2026-11-28T10:00:00.000Z"
+  },
+  {
+    "id": "prod-olmo-shohin",
+    "slug": "olmo-shohin",
+    "name": "Olmo Shohin",
+    "species": "Ulmus parvifolia",
+    "categoryId": "cat-shohin",
+    "priceCents": 13500,
+    "stock": 4,
+    "badges": [
+      "Fácil"
+    ],
+    "difficulty": "principiante",
+    "ageYears": 6,
+    "heightCm": 22,
+    "pot": "Maceta nanban crema",
+    "description": "Ramificación fina y hoja diminuta en formato de bolsillo. Muy vigoroso y tolerante, perfecto como primer shohin.",
+    "images": [
+      "/images/bonsai/olmo-shohin.jpg"
+    ],
+    "care": "Sol suave o semisombra, riego regular y podas ligeras durante toda la temporada de crecimiento.",
+    "featured": 0,
+    "rating": 4.5,
+    "createdAt": "2026-11-29T10:00:00.000Z"
+  },
+  {
+    "id": "prod-arce-shohin",
+    "slug": "arce-shohin",
+    "name": "Arce Shohin",
+    "species": "Acer palmatum",
+    "categoryId": "cat-shohin",
+    "priceCents": 18500,
+    "compareAtCents": 21000,
+    "stock": 3,
+    "badges": [
+      "Nuevo"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 8,
+    "heightCm": 21,
+    "pot": "Maceta nanban negra",
+    "description": "Un arce japonés en miniatura que enciende su paleta de naranjas y rojos cada otoño. Un pequeño espectáculo de temporada.",
+    "images": [
+      "/images/bonsai/arce-shohin.jpg"
+    ],
+    "care": "Semisombra, riego frecuente y protección del viento; trasplante en primavera antes de la brotación.",
+    "featured": 0,
+    "rating": 4.8,
+    "createdAt": "2026-12-02T10:00:00.000Z"
+  },
+  {
+    "id": "prod-carmona-shohin",
+    "slug": "carmona-shohin",
+    "name": "Carmona Shohin",
+    "species": "Ehretia microphylla",
+    "categoryId": "cat-shohin",
+    "priceCents": 16500,
+    "stock": 6,
+    "badges": [
+      "Floración"
+    ],
+    "difficulty": "principiante",
+    "ageYears": 7,
+    "heightCm": 21,
+    "pot": "Maceta nanban terracota",
+    "description": "Diminuto pero muy florido: esta carmona cubre su copa de flores blancas casi todo el año. Fácil de cuidar y muy decorativa.",
+    "images": [
+      "/images/bonsai/carmona-shohin.jpg"
+    ],
+    "care": "Luz abundante sin sol fuerte, riego regular y humedad ambiental; pinzado ligero tras cada floración.",
+    "featured": 0,
+    "rating": 4.6,
+    "createdAt": "2026-12-03T10:00:00.000Z"
+  },
+  {
+    "id": "prod-olivo-shohin",
+    "slug": "olivo-shohin",
+    "name": "Olivo Shohin",
+    "species": "Olea europaea",
+    "categoryId": "cat-shohin",
+    "priceCents": 19500,
+    "stock": 4,
+    "badges": [],
+    "difficulty": "intermedio",
+    "ageYears": 9,
+    "heightCm": 23,
+    "pot": "Maceta nanban celadón",
+    "description": "Hojas plateadas y tronco nudoso en una maceta de apenas 23 cm. Un trozo de mediterráneo para cualquier rincón soleado.",
+    "images": [
+      "/images/bonsai/olivo-shohin.jpg"
+    ],
+    "care": "Sol directo, riego moderado con sustrato drenante y protección de heladas fuertes en invierno.",
+    "featured": 0,
+    "rating": 4.6,
+    "createdAt": "2026-12-04T10:00:00.000Z"
+  },
+  {
+    "id": "prod-serissa-cascada",
+    "slug": "serissa-cascada",
+    "name": "Serissa en Cascada",
+    "species": "Serissa foetida",
+    "categoryId": "cat-cascada",
+    "priceCents": 21000,
+    "stock": 2,
+    "badges": [
+      "Nuevo"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 9,
+    "heightCm": 38,
+    "pot": "Maceta alta cilíndrica",
+    "description": "Serissa en cascada con hojas diminutas y pequeñas flores blancas. Su caída sobre el borde de la maceta aporta un movimiento único.",
+    "images": [
+      "/images/bonsai/serissa-cascada.jpg"
+    ],
+    "care": "Luz abundante sin sol fuerte de mediodía, riego frecuente y humedad ambiental moderada.",
+    "featured": 1,
+    "rating": 4.7,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-junipero-cascada",
+    "slug": "junipero-cascada",
+    "name": "Enebro en Cascada",
+    "species": "Juniperus chinensis",
+    "categoryId": "cat-cascada",
+    "priceCents": 23000,
+    "stock": 3,
+    "badges": [
+      "Destacado"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 11,
+    "heightCm": 40,
+    "pot": "Maceta alta de gres marrón",
+    "description": "Un enebro de follaje azulado que cae en cascada por el borde de la maceta, con madera muerta trabajada que añade dramatismo.",
+    "images": [
+      "/images/bonsai/junipero-cascada.jpg"
+    ],
+    "care": "Sol directo, sustrato drenante y riego abundante; pinzado del follaje en primavera y verano.",
+    "featured": 1,
+    "rating": 4.7,
+    "createdAt": "2026-12-06T10:00:00.000Z"
+  },
+  {
+    "id": "prod-cotoneaster-cascada",
+    "slug": "cotoneaster-cascada",
+    "name": "Cotoneaster en Cascada",
+    "species": "Cotoneaster horizontalis",
+    "categoryId": "cat-cascada",
+    "priceCents": 17500,
+    "stock": 4,
+    "badges": [
+      "Fácil"
+    ],
+    "difficulty": "principiante",
+    "ageYears": 8,
+    "heightCm": 36,
+    "pot": "Maceta alta de terracota",
+    "description": "Ramas arqueadas con hojas brillantes y pequeñas bayas rojas en otoño. Muy resistente y agradecido, ideal para iniciarse en los estilos de caída.",
+    "images": [
+      "/images/bonsai/cotoneaster-cascada.jpg"
+    ],
+    "care": "Sol o semisombra, riego regular y poda después de la fructificación para mantener la forma.",
+    "featured": 0,
+    "rating": 4.5,
+    "createdAt": "2026-12-07T10:00:00.000Z"
+  },
+  {
+    "id": "prod-glicina-cascada",
+    "slug": "glicina-cascada",
+    "name": "Glicina en Flor",
+    "species": "Wisteria sinensis",
+    "categoryId": "cat-cascada",
+    "priceCents": 36000,
+    "compareAtCents": 41000,
+    "stock": 2,
+    "badges": [
+      "Floración",
+      "Edición limitada"
+    ],
+    "difficulty": "avanzado",
+    "ageYears": 14,
+    "heightCm": 48,
+    "pot": "Maceta alta azul tinta",
+    "description": "Racimos violetas que cuelgan como cortinas sobre una estructura de tronco arqueado. Una pieza espectacular y muy aromática en primavera.",
+    "images": [
+      "/images/bonsai/glicina-cascada.jpg"
+    ],
+    "care": "Sol directo, riego generoso en verano y podas en verde repetidas para controlar su vigor; florece sobre madera de un año.",
+    "featured": 1,
+    "rating": 4.9,
+    "createdAt": "2026-12-08T10:00:00.000Z"
+  },
+  {
+    "id": "prod-ficus-cascada",
+    "slug": "ficus-cascada",
+    "name": "Ficus en Cascada",
+    "species": "Ficus microcarpa",
+    "categoryId": "cat-cascada",
+    "priceCents": 22500,
+    "stock": 3,
+    "badges": [],
+    "difficulty": "principiante",
+    "ageYears": 10,
+    "heightCm": 38,
+    "pot": "Maceta alta crema",
+    "description": "Un ficus de tronco flexible que se curva sobre la maceta y se cubre de hojas verdes brillantes: elegancia con cuidados sencillos.",
+    "images": [
+      "/images/bonsai/ficus-cascada.jpg"
+    ],
+    "care": "Luz indirecta abundante, riego moderado y ambiente estable; tolera bien el interior y agradece la humedad.",
+    "featured": 0,
+    "rating": 4.5,
+    "createdAt": "2026-12-09T10:00:00.000Z"
+  },
+  {
+    "id": "prod-olmo-cascada",
+    "slug": "olmo-cascada",
+    "name": "Olmo en Semicaída",
+    "species": "Ulmus parvifolia",
+    "categoryId": "cat-cascada",
+    "priceCents": 20500,
+    "stock": 5,
+    "badges": [
+      "Nuevo"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 9,
+    "heightCm": 35,
+    "pot": "Maceta alta celadón",
+    "description": "Semicaída de líneas suaves y follaje fino que desborda la maceta con naturalidad. Un estilo intermedio entre el árbol clásico y la cascada.",
+    "images": [
+      "/images/bonsai/olmo-cascada.jpg"
+    ],
+    "care": "Sol suave por la mañana, riego frecuente y poda de formación al final del invierno.",
+    "featured": 0,
+    "rating": 4.6,
+    "createdAt": "2026-12-10T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bosque-zelkova",
+    "slug": "bosque-zelkova",
+    "name": "Bosque de Zelkova",
+    "species": "Zelkova serrata",
+    "categoryId": "cat-bosque",
+    "priceCents": 42000,
+    "compareAtCents": 48000,
+    "stock": 1,
+    "badges": [
+      "Última unidad"
+    ],
+    "difficulty": "avanzado",
+    "ageYears": 14,
+    "heightCm": 55,
+    "pot": "Bandeja ovalada de cerámica",
+    "description": "Composición de varios troncos sobre musgo que evoca un bosque en miniatura. Requiere observación y dedicación para mantener su equilibrio.",
+    "images": [
+      "/images/bonsai/bosque-zelkova.jpg"
+    ],
+    "care": "Exterior con sol y semisombra, riego diario en época cálida y aclareo de brotes para mantener la luz entre troncos.",
+    "featured": 1,
+    "rating": 5,
+    "createdAt": "2026-12-05T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bosque-arces",
+    "slug": "bosque-arces",
+    "name": "Bosque de Arces",
+    "species": "Acer palmatum",
+    "categoryId": "cat-bosque",
+    "priceCents": 46000,
+    "stock": 2,
+    "badges": [
+      "Destacado"
+    ],
+    "difficulty": "avanzado",
+    "ageYears": 15,
+    "heightCm": 52,
+    "pot": "Bandeja ovalada pizarra",
+    "description": "Un pequeño bosque otoñal de arces japoneses que pasa del verde al rojo carmesí. Cada año regala un paisaje distinto.",
+    "images": [
+      "/images/bonsai/bosque-arces.jpg"
+    ],
+    "care": "Exterior con semisombra, riego frecuente y protección del viento; aclarar brotes para mantener la aireación entre troncos.",
+    "featured": 1,
+    "rating": 4.9,
+    "createdAt": "2026-12-11T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bosque-hayas",
+    "slug": "bosque-hayas",
+    "name": "Bosque de Hayas",
+    "species": "Fagus sylvatica",
+    "categoryId": "cat-bosque",
+    "priceCents": 38000,
+    "stock": 3,
+    "badges": [],
+    "difficulty": "intermedio",
+    "ageYears": 13,
+    "heightCm": 54,
+    "pot": "Bandeja ovalada carbón",
+    "description": "Troncos esbeltos y copas profundas que dibujan la penumbra de un hayedo. Muy bonito también en invierno, cuando se desnuda.",
+    "images": [
+      "/images/bonsai/bosque-hayas.jpg"
+    ],
+    "care": "Semisombra o sol suave, riego constante y sustrato fresco; poda de estructura a finales del invierno.",
+    "featured": 0,
+    "rating": 4.6,
+    "createdAt": "2026-12-12T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bosque-pinos",
+    "slug": "bosque-pinos",
+    "name": "Bosque de Pinos",
+    "species": "Pinus thunbergii",
+    "categoryId": "cat-bosque",
+    "priceCents": 49000,
+    "stock": 2,
+    "badges": [
+      "Edición limitada"
+    ],
+    "difficulty": "avanzado",
+    "ageYears": 16,
+    "heightCm": 52,
+    "pot": "Bandeja ovalada de barro",
+    "description": "Pinos negros de troncos verticales y copas escalonadas que evocan un bosque de montaña. Una composición para coleccionistas.",
+    "images": [
+      "/images/bonsai/bosque-pinos.jpg"
+    ],
+    "care": "Sol directo, riego abundante y drenaje impecable; pinzado de velas y aclarado de agujas en otoño.",
+    "featured": 0,
+    "rating": 4.8,
+    "createdAt": "2026-12-13T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bosque-olmos",
+    "slug": "bosque-olmos",
+    "name": "Bosque de Olmos",
+    "species": "Ulmus parvifolia",
+    "categoryId": "cat-bosque",
+    "priceCents": 35000,
+    "compareAtCents": 39000,
+    "stock": 4,
+    "badges": [
+      "Destacado"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 12,
+    "heightCm": 50,
+    "pot": "Bandeja ovalada crema",
+    "description": "Una composición luminosa de olmos chinos con troncos finos y follaje denso. Vigoroso, fácil de mantener y muy agradecido.",
+    "images": [
+      "/images/bonsai/bosque-olmos.jpg"
+    ],
+    "care": "Sol suave, riego regular y podas periódicas para conservar la silueta; aclarar la copa para que entre luz a los troncos.",
+    "featured": 0,
+    "rating": 4.7,
+    "createdAt": "2026-12-14T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bosque-abedules",
+    "slug": "bosque-abedules",
+    "name": "Bosque de Abedules",
+    "species": "Betula pendula",
+    "categoryId": "cat-bosque",
+    "priceCents": 41000,
+    "stock": 3,
+    "badges": [
+      "Nuevo"
+    ],
+    "difficulty": "intermedio",
+    "ageYears": 12,
+    "heightCm": 52,
+    "pot": "Bandeja ovalada arenisca",
+    "description": "Cortezas blancas que contrastan con el verde tierno de las hojas. Un bosque ligero y muy gráfico, distinto a cualquier otro.",
+    "images": [
+      "/images/bonsai/bosque-abedules.jpg"
+    ],
+    "care": "Sol o semisombra con riego abundante en verano; proteger del calor extremo y podar a finales del invierno.",
+    "featured": 0,
+    "rating": 4.5,
+    "createdAt": "2026-12-15T10:00:00.000Z"
+  }
+]

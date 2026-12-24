@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-24
+goal: Cerrar el MVP demostrable con compra simulada, cuenta demo protegida y
+  administración local sobre IndexedDB.

@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-24
+goal: Replicar en React el Home completo del template Homzen con fidelidad
+  espejo, interacciones nativas y seed ampliado en IndexedDB.

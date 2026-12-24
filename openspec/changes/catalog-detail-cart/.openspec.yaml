@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-24
+goal: Permitir navegar, filtrar, ver el detalle y agregar productos al carrito
+  con persistencia y stock validado.

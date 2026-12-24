@@ -1,0 +1,30 @@
+schema: spec-driven
+
+context: |
+  Language: es
+  All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Proyecto: demo vertical e-commerce de bonsáis ("Bonsái & Raíz" como nombre tentativo), SPA React 19 + Vite + TypeScript + React Router.
+  Persistencia: IndexedDB nativo (sin backend); despliegue estático en Vercel con rewrites SPA.
+  Estilo: réplica fiel del template Homzen original (CSS, fuentes, iconos y clases/markup originales); sin librerías de UI, CSS, estado ni wrappers de IndexedDB. Se conserva Swiper vendor del template; el resto de comportamientos jQuery/Bootstrap JS se reescribe en React/TS nativo.
+  REGLA DE ORO — COPIA FIEL TIPO ESPEJO: mismo CSS, mismo markup y clases, mismos assets decorativos, mismas proporciones/aspectos de imagen, mismas animaciones y mismos breakpoints responsive del template. Solo se sustituyen textos y fotos por contenido de bonsáis manteniendo medidas y recortes; cualquier CSS adicional debe ser mínimo, aditivo y sin alterar la apariencia de clases existentes. Prohibido rediseñar, "modernizar" o introducir estilos ajenos.
+  Template de referencia (solo lectura): ../realestate/realestate; no se modifica.
+  Plan rector: docs/plan-bonsai-demo.md. Cada fase del plan se gestiona como un cambio OpenSpec independiente.
+
+rules:
+  tasks:
+    - Cada tarea incluye su verificación (comando, prueba o comportamiento observable)
+    - Tareas pequeñas, completables en una sesión
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

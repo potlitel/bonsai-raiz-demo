@@ -1,0 +1,20 @@
+import { Link } from 'react-router';
+
+export function NotFoundPage() {
+  return (
+    <section className="flat-section">
+      <div className="container">
+        <div className="text-center bonsai-notice">
+          <div className="text-subtitle text-primary">Error 404</div>
+          <h1 className="h4 mt-4">No encontramos esta página</h1>
+          <p className="mt-12 text-variant-1">
+            La dirección que buscás no existe o cambió de lugar.
+          </p>
+          <Link to="/" className="tf-btn primary mt-20">
+            Volver al inicio
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

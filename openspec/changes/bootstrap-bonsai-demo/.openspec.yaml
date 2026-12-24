@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-24
+goal: "Dejar un walking skeleton desplegable: SPA React+TS con el tema Homzen
+  original, base IndexedDB sembrada de forma idempotente y configuración de
+  Vercel con rewrites SPA."
