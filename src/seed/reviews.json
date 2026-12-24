@@ -1,0 +1,68 @@
+[
+  {
+    "id": "rev-01",
+    "productId": "prod-ficus-retusa",
+    "author": "Lucía Martín",
+    "role": "Cliente verificada",
+    "rating": 5,
+    "text": "El ficus llegó perfecto, con un embalaje impecable y una guía de cuidados muy clara. Ya está en mi escritorio y se ve precioso.",
+    "date": "2026-12-02",
+    "avatar": "/theme/images/avatar/avt-7.jpg",
+    "featured": 1
+  },
+  {
+    "id": "rev-02",
+    "productId": "prod-arce-japones",
+    "author": "Carlos Benítez",
+    "role": "Aficionado desde hace 5 años",
+    "rating": 5,
+    "text": "El arce japonés superó mis expectativas. Los tonos de otoño son espectaculares y el asesoramiento antes de la compra fue excelente.",
+    "date": "2026-12-04",
+    "avatar": "/theme/images/avatar/avt-5.jpg",
+    "featured": 1
+  },
+  {
+    "id": "rev-03",
+    "productId": "prod-pino-negro",
+    "author": "Marta Salgado",
+    "role": "Cliente verificada",
+    "rating": 5,
+    "text": "Un pino con muchísimo carácter. Me ayudaron a elegir el sustrato adecuado y me explicaron el pinzado paso a paso.",
+    "date": "2026-12-06",
+    "avatar": "/theme/images/avatar/avt-6.jpg",
+    "featured": 1
+  },
+  {
+    "id": "rev-04",
+    "productId": "prod-bosque-zelkova",
+    "author": "Javier Pons",
+    "role": "Coleccionista",
+    "rating": 4,
+    "text": "El bosque de zelkova es una pieza única. Llegó en muy buen estado y con instrucciones detalladas para mantener la humedad del musgo.",
+    "date": "2026-12-08",
+    "avatar": "/theme/images/avatar/avt-8.jpg",
+    "featured": 1
+  },
+  {
+    "id": "rev-05",
+    "productId": "prod-serissa-cascada",
+    "author": "Ana Torres",
+    "role": "Primera compra",
+    "rating": 5,
+    "text": "Es mi primer bonsái y la experiencia fue muy amable. Llegó sano, bien sujeto en la maceta y con una tarjeta de cuidados personalizada.",
+    "date": "2026-12-10",
+    "avatar": "/theme/images/avatar/avt-9.jpg",
+    "featured": 0
+  },
+  {
+    "id": "rev-06",
+    "productId": "prod-enebro-shohin",
+    "author": "Pablo Iglesias",
+    "role": "Cliente verificado",
+    "rating": 5,
+    "text": "El enebro shohin es diminuto y lleno de detalles. Perfecto para regalar; quedó encantado quien lo recibió.",
+    "date": "2026-12-12",
+    "avatar": "/theme/images/avatar/avt-11.jpg",
+    "featured": 0
+  }
+]

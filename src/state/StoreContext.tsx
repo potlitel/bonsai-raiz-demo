@@ -9,13 +9,15 @@ import {
 } from 'react';
 import { isIndexedDbAvailable, openDb } from '../db/database';
 import {
+  articlesRepository,
   categoriesRepository,
   DEFAULT_SETTINGS,
   metaRepository,
   productsRepository,
+  reviewsRepository,
 } from '../db/repositories';
 import { seedIfNeeded } from '../db/seed';
-import type { Category, Product, Settings } from '../types';
+import type { Article, Category, HomeContent, Product, Review, Settings } from '../types';
 
 export type StoreStatus = 'loading' | 'ready' | 'error';
 
@@ -24,6 +26,9 @@ interface StoreContextValue {
   error: string | null;
   products: Product[];
   categories: Category[];
+  reviews: Review[];
+  articles: Article[];
+  content: HomeContent | null;
   settings: Settings;
   retry: () => void;
 }
@@ -33,6 +38,9 @@ interface StoreState {
   error: string | null;
   products: Product[];
   categories: Category[];
+  reviews: Review[];
+  articles: Article[];
+  content: HomeContent | null;
   settings: Settings | null;
 }
 
@@ -45,6 +53,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     error: null,
     products: [],
     categories: [],
+    reviews: [],
+    articles: [],
+    content: null,
     settings: null,
   });
 
@@ -65,16 +76,28 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           return;
         }
         await seedIfNeeded(db);
-        const [products, categories, settings] = await Promise.all([
+        const [products, categories, reviews, articles, content, settings] = await Promise.all([
           productsRepository.list(db),
           categoriesRepository.list(db),
+          reviewsRepository.listFeatured(db),
+          articlesRepository.listPublished(db),
+          metaRepository.getContent(db),
           metaRepository.getSettings(db),
         ]);
         if (cancelled) {
           db.close();
           return;
         }
-        setState({ status: 'ready', error: null, products, categories, settings });
+        setState({
+          status: 'ready',
+          error: null,
+          products,
+          categories,
+          reviews,
+          articles,
+          content: content ?? null,
+          settings,
+        });
       } catch (error) {
         if (cancelled) {
           return;
@@ -115,6 +138,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       error: state.error,
       products: state.products,
       categories: state.categories,
+      reviews: state.reviews,
+      articles: state.articles,
+      content: state.content,
       settings: state.settings ?? DEFAULT_SETTINGS,
       retry,
     }),

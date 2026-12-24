@@ -1,0 +1,129 @@
+{
+  "hero": [
+    {
+      "id": "hero-1",
+      "image": "/images/bonsai/bosque-zelkova.jpg",
+      "title": "Encuentra tu",
+      "highlight": "Bonsái ideal",
+      "subtitle": "Bonsáis cultivados con calma y enviados con cuidado. Explora ejemplares únicos y recibe asesoría en cada paso.",
+      "alt": "Bosque de zelkova sobre bandeja ovalada de cerámica"
+    },
+    {
+      "id": "hero-2",
+      "image": "/images/bonsai/arce-japones.jpg",
+      "title": "Encuentra tu",
+      "highlight": "Rincón verde",
+      "subtitle": "Árboles de autor con historia propia, listos para llenar de vida tu casa, terraza o jardín.",
+      "alt": "Arce japonés de otoño con hojas rojas y naranjas"
+    },
+    {
+      "id": "hero-3",
+      "image": "/images/bonsai/pino-negro.jpg",
+      "title": "Encuentra tu",
+      "highlight": "Árbol de autor",
+      "subtitle": "Piezas trabajadas durante años por cultivadores expertos, con guía de cuidados incluida en cada envío.",
+      "alt": "Pino negro de tronco rugoso y copas compactas"
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-1",
+      "icon": "icon-buy-home",
+      "title": "Elige tu bonsái",
+      "description": "Explora por categoría, precio y dificultad. Cada ficha explica su especie, edad y altura para que aciertes."
+    },
+    {
+      "id": "srv-2",
+      "icon": "icon-rent-home",
+      "title": "Envío protegido",
+      "description": "Cada árbol viaja sujeto en su maceta y con embalaje pensado para llegar sano a tu puerta."
+    },
+    {
+      "id": "srv-3",
+      "icon": "icon-sale-home",
+      "title": "Asesoría experta",
+      "description": "Nuestro equipo de cultivadores te ayuda a elegir la especie adecuada según tu luz, clima y tiempo disponible."
+    },
+    {
+      "id": "srv-4",
+      "icon": "icon-hand",
+      "title": "Cuidado continuo",
+      "description": "Incluimos una guía de cuidados y te acompañamos con consejos de riego, poda y trasplante."
+    }
+  ],
+  "counters": [
+    { "id": "cnt-1", "value": 850, "label": "Clientes satisfechos" },
+    { "id": "cnt-2", "value": 30, "label": "Variedades de bonsái" },
+    { "id": "cnt-3", "value": 12, "label": "Años de vivero" },
+    { "id": "cnt-4", "value": 5, "label": "Premios de cultivo" }
+  ],
+  "benefits": [
+    {
+      "id": "ben-1",
+      "icon": "icon-proven",
+      "title": "Cultivo experto",
+      "description": "Trabajamos cada ejemplar durante años con técnicas de cultivo respetuosas y paciencia."
+    },
+    {
+      "id": "ben-2",
+      "icon": "icon-double-ruler",
+      "title": "Fichas claras",
+      "description": "Cada bonsái indica especie, edad, altura, maceta y dificultad para que elijas con confianza."
+    },
+    {
+      "id": "ben-3",
+      "icon": "icon-hand",
+      "title": "Garantía viva",
+      "description": "Si tu árbol llega con algún problema, lo reponemos o te devolvemos el importe sin complicaciones."
+    },
+    {
+      "id": "ben-4",
+      "icon": "icon-buy-home",
+      "title": "Acompañamiento",
+      "description": "Respondemos tus dudas de cultivo después de la compra y te ayudamos a ver crecer tu bonsái."
+    }
+  ],
+  "team": [
+    {
+      "id": "team-1",
+      "name": "Marta Ruiz",
+      "role": "Maestra cultivadora",
+      "image": "/images/bonsai/team/team-1.jpg",
+      "alt": "Retrato de Marta Ruiz, maestra cultivadora"
+    },
+    {
+      "id": "team-2",
+      "name": "Julián Ortega",
+      "role": "Especialista en shohin",
+      "image": "/images/bonsai/team/team-2.jpg",
+      "alt": "Retrato de Julián Ortega, especialista en shohin"
+    },
+    {
+      "id": "team-3",
+      "name": "Lucía Navarro",
+      "role": "Asesora de cuidados",
+      "image": "/images/bonsai/team/team-3.jpg",
+      "alt": "Retrato de Lucía Navarro, asesora de cuidados"
+    },
+    {
+      "id": "team-4",
+      "name": "Diego Salas",
+      "role": "Diseñador de bosques",
+      "image": "/images/bonsai/team/team-4.jpg",
+      "alt": "Retrato de Diego Salas, diseñador de bosques"
+    }
+  ],
+  "partners": [
+    { "id": "par-1", "name": "Vivero Andino" },
+    { "id": "par-2", "name": "Cerámica Hiro" },
+    { "id": "par-3", "name": "Envíos Verdes" },
+    { "id": "par-4", "name": "Sustrato Natural" },
+    { "id": "par-5", "name": "Asociación Bonsái" }
+  ],
+  "contact": {
+    "description": "Bonsáis cultivados con calma, enviados con cuidado. Demo local de una tienda de bonsáis: todos los datos viven en tu navegador.",
+    "address": "Vivero demo · Envíos a todo el país",
+    "phone": "+1 (555) 010-2026",
+    "email": "hola@bonsaiyraiz.demo"
+  }
+}

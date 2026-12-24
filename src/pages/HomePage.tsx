@@ -1,8 +1,25 @@
-import { BonsaiCard } from '../components/BonsaiCard';
+import { useEffect } from 'react';
+import { BenefitsSection } from '../components/home/BenefitsSection';
+import { CategoriesSlider } from '../components/home/CategoriesSlider';
+import { CollectionSection } from '../components/home/CollectionSection';
+import { FeaturedTabs } from '../components/home/FeaturedTabs';
+import { HeroSlider } from '../components/home/HeroSlider';
+import { NewsSection } from '../components/home/NewsSection';
+import { PartnersSlider } from '../components/home/PartnersSlider';
+import { ServicesCounters } from '../components/home/ServicesCounters';
+import { TeamSection } from '../components/home/TeamSection';
+import { TestimonialsSlider } from '../components/home/TestimonialsSlider';
+import { useReveal } from '../hooks/useReveal';
 import { useStore } from '../state/StoreContext';
 
 export function HomePage() {
-  const { status, error, products, categories, settings, retry } = useStore();
+  const { status, error, products, categories, reviews, articles, content, settings, retry } = useStore();
+
+  useReveal([status, products, categories, reviews, articles, content]);
+
+  useEffect(() => {
+    document.title = `${settings.name} — Bonsáis`;
+  }, [settings.name]);
 
   if (status === 'loading') {
     return (
@@ -37,26 +54,20 @@ export function HomePage() {
   }
 
   return (
-    <section className="flat-section flat-recommended">
-      <div className="container">
-        <div className="text-center">
-          <div className="text-subtitle text-primary">Bonsáis de autor</div>
-          <h1 className="h4 mt-4">{settings.name}</h1>
-          <p className="mt-12 caption-1 text-variant-1">
-            Bonsáis cultivados con calma, enviados con cuidado.
-          </p>
-        </div>
-        <div className="row mt-4">
-          {products.map((product) => (
-            <div key={product.id} className="col-xl-4 col-lg-6 col-md-6">
-              <BonsaiCard
-                product={product}
-                category={categories.find((category) => category.id === product.categoryId)}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <>
+      <HeroSlider />
+      <FeaturedTabs products={products} categories={categories} />
+      <CategoriesSlider categories={categories} products={products} />
+      <ServicesCounters
+        services={content?.services ?? []}
+        counters={content?.counters ?? []}
+      />
+      <BenefitsSection benefits={content?.benefits ?? []} />
+      <CollectionSection products={products} categories={categories} />
+      <TestimonialsSlider reviews={reviews} />
+      <TeamSection team={content?.team ?? []} />
+      <NewsSection articles={articles} />
+      <PartnersSlider partners={content?.partners ?? []} />
+    </>
   );
 }

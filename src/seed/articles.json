@@ -1,0 +1,112 @@
+[
+  {
+    "id": "art-riego",
+    "slug": "guia-de-riego-para-bonsais",
+    "title": "Guía de riego para bonsáis: cuándo y cuánto agua",
+    "excerpt": "El riego es el cuidado que más dudas genera. Aprende a leer el sustrato y a regar según la estación.",
+    "image": "/images/bonsai/ficus-retusa.jpg",
+    "publishedAt": "2026-12-15",
+    "category": "Cuidados básicos",
+    "author": "Marta Ruiz",
+    "readTime": "6 min",
+    "featured": 1,
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Regar un bonsái no es seguir un calendario fijo: depende de la especie, del sustrato, de la maceta y del clima. La regla de oro es comprobar la humedad antes de coger la regadera."
+      },
+      {
+        "type": "heading",
+        "text": "Cómo comprobar el sustrato"
+      },
+      {
+        "type": "paragraph",
+        "text": "Introduce el dedo un centímetro en la tierra o usa un palillo de madera. Si sale seco, es momento de regar. Si aún está fresco, espera unas horas."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Riega por la mañana o al atardecer, nunca con el sol en lo alto.",
+          "Aplica agua hasta que salga por los agujeros de drenaje.",
+          "Vacía la bandeja para evitar que las raíces queden encharcadas."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Riego en cada estación"
+      },
+      {
+        "type": "paragraph",
+        "text": "En primavera y otoño el riego suele ser moderado. En verano, con altas temperaturas, puede ser diario. En invierno, muchas especies caducas apenas necesitan agua."
+      }
+    ]
+  },
+  {
+    "id": "art-poda",
+    "slug": "poda-de-formacion-paso-a-paso",
+    "title": "Poda de formación paso a paso: da forma a tu bonsái",
+    "excerpt": "Descubre cuándo podar, qué herramientas usar y cómo mantener la silueta sin estresar al árbol.",
+    "image": "/images/bonsai/arce-japones.jpg",
+    "publishedAt": "2026-12-11",
+    "category": "Técnicas",
+    "author": "Julián Ortega",
+    "readTime": "8 min",
+    "featured": 1,
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "La poda de formación define la estructura del bonsái. Conviene trabajarla en el momento adecuado y con herramientas limpias y afiladas."
+      },
+      {
+        "type": "heading",
+        "text": "Cuándo podar"
+      },
+      {
+        "type": "paragraph",
+        "text": "La poda de estructura se realiza al final del invierno, antes de la brotación. La poda de mantenimiento se hace en primavera y verano, retirando brotes mal orientados."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Usa tijeras de poda o alambre de cobre según el objetivo.",
+          "Corta siempre por encima de un par de yemas.",
+          "Sella los cortes grandes para proteger la madera."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "art-trasplante",
+    "slug": "trasplante-y-sustrato-para-bonsais",
+    "title": "Trasplante y sustrato: el secreto de unas raíces sanas",
+    "excerpt": "Qué mezcla usar, cada cuánto trasplantar y cómo revisar las raíces sin dañar el árbol.",
+    "image": "/images/bonsai/pino-negro.jpg",
+    "publishedAt": "2026-12-07",
+    "category": "Sustratos",
+    "author": "Lucía Navarro",
+    "readTime": "5 min",
+    "featured": 0,
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Un buen sustrato debe retener humedad y, a la vez, drenar rápido. La mayor parte de los problemas de raíces vienen de mezclas demasiado compactas."
+      },
+      {
+        "type": "heading",
+        "text": "Mezcla recomendada"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Akadama o arcilla calcinada para la estructura.",
+          "Piedra pómez o grava volcánica para el drenaje.",
+          "Sustrato orgánico en pequeña proporción para especies de hoja caduca."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Trasplanta cada dos o tres años en primavera, justo antes de la brotación, y no riegues en exceso los primeros días."
+      }
+    ]
+  }
+]

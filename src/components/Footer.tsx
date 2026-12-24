@@ -9,9 +9,17 @@ function preventNavigation(event: MouseEvent<HTMLAnchorElement>): void {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function Footer() {
-  const { settings } = useStore();
+  const { settings, content } = useStore();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'ok' | 'error'>('idle');
+
+  const contact = content?.contact;
+  const description =
+    contact?.description ??
+    'Bonsáis cultivados con calma, enviados con cuidado. Demo local de una tienda de bonsáis: todos los datos viven en tu navegador.';
+  const address = contact?.address ?? 'Vivero demo · Envíos a todo el país';
+  const phone = contact?.phone ?? '+1 (555) 010-2026';
+  const emailContact = contact?.email ?? 'hola@bonsaiyraiz.demo';
 
   const handleSubscribe = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -24,7 +32,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="footer">
+    <footer className="footer" id="contacto">
       <div className="top-footer">
         <div className="container">
           <div className="content-footer-top">
@@ -69,24 +77,23 @@ export function Footer() {
           <div className="row">
             <div className="col-lg-4 col-md-6">
               <div className="footer-cl-1">
-                <p className="text-variant-2">
-                  Bonsáis cultivados con calma, enviados con cuidado. Demo local de una tienda de
-                  bonsáis: todos los datos viven en tu navegador.
-                </p>
+                <p className="text-variant-2">{description}</p>
                 <ul className="mt-12">
                   <li className="mt-12 d-flex align-items-center gap-8">
                     <i className="icon icon-mapPinLine fs-20 text-variant-2" />
-                    <p className="text-white">Vivero demo · Envíos a todo el país</p>
+                    <p className="text-white">{address}</p>
                   </li>
                   <li className="mt-12 d-flex align-items-center gap-8">
                     <i className="icon icon-phone2 fs-20 text-variant-2" />
-                    <a href="tel:+15550102026" className="text-white caption-1">
-                      +1 (555) 010-2026
+                    <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="text-white caption-1">
+                      {phone}
                     </a>
                   </li>
                   <li className="mt-12 d-flex align-items-center gap-8">
                     <i className="icon icon-mail fs-20 text-variant-2" />
-                    <p className="text-white">hola@bonsaiyraiz.demo</p>
+                    <a href={`mailto:${emailContact}`} className="text-white caption-1">
+                      {emailContact}
+                    </a>
                   </li>
                 </ul>
               </div>
@@ -101,19 +108,19 @@ export function Footer() {
                     </Link>
                   </li>
                   <li>
-                    <a href="#" className="caption-1 text-variant-2" onClick={preventNavigation}>
+                    <Link to="/catalogo" className="caption-1 text-variant-2">
                       Catálogo
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#" className="caption-1 text-variant-2" onClick={preventNavigation}>
+                    <Link to="/guias" className="caption-1 text-variant-2">
                       Guías
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#" className="caption-1 text-variant-2" onClick={preventNavigation}>
+                    <Link to="/#contacto" className="caption-1 text-variant-2">
                       Contacto
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -123,24 +130,24 @@ export function Footer() {
                 <div className="fw-7 text-white">Ayuda</div>
                 <ul className="mt-10 navigation-menu-footer">
                   <li>
-                    <a href="#" className="caption-1 text-variant-2" onClick={preventNavigation}>
-                      Envíos protegidos
-                    </a>
+                    <Link to="/guias" className="caption-1 text-variant-2">
+                      Guías de cuidado
+                    </Link>
                   </li>
                   <li>
-                    <a href="#" className="caption-1 text-variant-2" onClick={preventNavigation}>
-                      Garantía viva
-                    </a>
+                    <Link to="/#nosotros" className="caption-1 text-variant-2">
+                      Nuestro equipo
+                    </Link>
                   </li>
                   <li>
-                    <a href="#" className="caption-1 text-variant-2" onClick={preventNavigation}>
-                      Preguntas frecuentes
-                    </a>
+                    <Link to="/catalogo" className="caption-1 text-variant-2">
+                      Bonsáis destacados
+                    </Link>
                   </li>
                   <li>
-                    <a href="#" className="caption-1 text-variant-2" onClick={preventNavigation}>
+                    <Link to="/#contacto" className="caption-1 text-variant-2">
                       Asesoría
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -197,19 +204,13 @@ export function Footer() {
             <div className="copyright">©2026 {settings.name}. Demo local.</div>
             <ul className="menu-bottom">
               <li>
-                <a href="#" onClick={preventNavigation}>
-                  Términos del servicio
-                </a>
+                <Link to="/#contacto">Términos del servicio</Link>
               </li>
               <li>
-                <a href="#" onClick={preventNavigation}>
-                  Privacidad
-                </a>
+                <Link to="/#contacto">Privacidad</Link>
               </li>
               <li>
-                <a href="#" onClick={preventNavigation}>
-                  Cookies
-                </a>
+                <Link to="/#contacto">Cookies</Link>
               </li>
             </ul>
           </div>
