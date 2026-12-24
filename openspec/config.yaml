@@ -14,8 +14,10 @@ context: |
 
 rules:
   tasks:
-    - Cada tarea incluye su verificación (comando, prueba o comportamiento observable)
+    - Cada tarea incluye su verificación (comando, prueba o comportamiento
+      observable)
     - Tareas pequeñas, completables en una sesión
+skillsScope: project
 
 # Per-operation guidance (optional)
 # Add advisory guidance for how apply and archive work should be conducted.
