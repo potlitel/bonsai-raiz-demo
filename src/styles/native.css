@@ -32,6 +32,40 @@
   opacity: 1;
 }
 
+/* Proporción vertical de las imágenes de Location (referencia 440×587) */
+.bonsai-location-media {
+  aspect-ratio: 440 / 587;
+  overflow: hidden;
+}
+
+.bonsai-location-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Miniatura cuadrada de las tarjetas de lista de Top Properties (referencia 220×220) */
+.bonsai-property-list-card .images-group {
+  flex: 0 0 220px;
+  width: 220px;
+}
+
+.bonsai-property-list-card .images-style {
+  aspect-ratio: 1 / 1;
+}
+
+@media only screen and (max-width: 575px) {
+  .bonsai-property-list-card .images-group {
+    flex: none;
+    width: auto;
+  }
+
+  .bonsai-property-list-card .images-style {
+    aspect-ratio: auto;
+  }
+}
+
 /* Foco visible para navegación por teclado */
 :focus-visible {
   outline: 2px solid #ED2027;
@@ -60,43 +94,6 @@
 
 body.bonsai-modal-open {
   overflow: hidden;
-}
-
-/* Slider del hero con imágenes de bonsáis */
-.bonsai-hero-slider {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.bonsai-hero-slider .swiper-slide {
-  height: 100%;
-}
-
-.bonsai-hero-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.swiper-pagination.bonsai-hero-pagination {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 24px;
-  z-index: 2;
-}
-
-.bonsai-hero-pagination .swiper-pagination-bullet {
-  background-color: #ffffff;
-  opacity: 0.5;
-}
-
-.bonsai-hero-pagination .swiper-pagination-bullet-active {
-  opacity: 1;
-  background-color: #ED2027;
 }
 
 /* Pestañas del buscador: activa blanca unida a la barra, inactiva oscura translúcida */

@@ -168,7 +168,7 @@ export function BonsaiCard({ product, category, variant = 'default' }: BonsaiCar
         : flags.slice(0, 2);
 
     return (
-      <div className="homeya-box list-style-1 bonsai-card">
+      <div className="homeya-box list-style-1 bonsai-card bonsai-property-list-card">
         <div className="images-group">
           <Link to={detailLink} className="bonsai-card-cover" aria-label={`Ver detalle de ${title}`}>
             <div className="images-style">

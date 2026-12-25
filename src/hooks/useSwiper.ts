@@ -16,7 +16,7 @@ declare global {
   }
 }
 
-export type SwiperKind = 'location' | 'testimonial' | 'partner' | 'hero';
+export type SwiperKind = 'location' | 'testimonial' | 'partner';
 
 function toNumber(value: string | undefined, fallback: number): number {
   if (value === undefined || value === '') return fallback;
@@ -39,8 +39,9 @@ function buildOptions(kind: SwiperKind, el: HTMLElement): Record<string, unknown
       speed: 2000,
       navigation: {
         clickable: true,
-        nextEl: '.nav-next-location',
-        prevEl: '.nav-prev-location',
+        // En el template .nav-prev-* está en la flecha derecha; mismo cruce que carousel.js.
+        nextEl: '.nav-prev-location',
+        prevEl: '.nav-next-location',
       },
       slidesPerView: 1,
       loop,
@@ -60,8 +61,9 @@ function buildOptions(kind: SwiperKind, el: HTMLElement): Record<string, unknown
       spaceBetween: space,
       navigation: {
         clickable: true,
-        nextEl: '.nav-next-testimonial',
-        prevEl: '.nav-prev-testimonial',
+        // En el template .nav-prev-* está en la flecha derecha; mismo cruce que carousel.js.
+        nextEl: '.nav-prev-testimonial',
+        prevEl: '.nav-next-testimonial',
       },
       breakpoints: {
         768: { slidesPerView: previewSm, spaceBetween: 20 },
@@ -71,31 +73,18 @@ function buildOptions(kind: SwiperKind, el: HTMLElement): Record<string, unknown
     };
   }
 
-  if (kind === 'partner') {
-    const slidesCount = el.querySelectorAll('.swiper-slide').length;
-    return {
-      autoplay: { delay: 0, disableOnInteraction: false, pauseOnMouseEnter: true },
-      slidesPerView: 2,
-      loop: slidesCount > previewLg,
-      spaceBetween: 30,
-      speed: 3000,
-      breakpoints: {
-        450: { slidesPerView: previewSm, spaceBetween: 30 },
-        768: { slidesPerView: previewMd, spaceBetween: 30 },
-        992: { slidesPerView: previewLg, spaceBetween: space },
-      },
-    };
-  }
-
+  // partner
   return {
-    autoplay: { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true },
-    speed: 900,
-    effect: 'fade',
-    fadeEffect: { crossFade: true },
+    autoplay: { delay: 0, disableOnInteraction: false, pauseOnMouseEnter: true },
+    slidesPerView: 2,
     loop: true,
-    slidesPerView: 1,
-    spaceBetween: 0,
-    pagination: { el: '.swiper-pagination-hero', clickable: true },
+    spaceBetween: 30,
+    speed: 3000,
+    breakpoints: {
+      450: { slidesPerView: previewSm, spaceBetween: 30 },
+      768: { slidesPerView: previewMd, spaceBetween: 30 },
+      992: { slidesPerView: previewLg, spaceBetween: space },
+    },
   };
 }
 
@@ -117,7 +106,32 @@ export function useSwiper<T extends HTMLElement = HTMLDivElement>(
     if (!ready || !el || typeof SwiperCtor !== 'function') return;
 
     const swiper = new SwiperCtor(el, buildOptions(kind, el));
+
+    const handlePointerEnter = () => {
+      try {
+        swiper.autoplay?.stop();
+      } catch {
+        // Autoplay puede no estar disponible en una instancia degradada.
+      }
+    };
+    const handlePointerLeave = () => {
+      try {
+        swiper.autoplay?.start();
+      } catch {
+        // Autoplay puede no estar disponible en una instancia degradada.
+      }
+    };
+
+    if (kind === 'partner') {
+      el.addEventListener('pointerenter', handlePointerEnter);
+      el.addEventListener('pointerleave', handlePointerLeave);
+    }
+
     return () => {
+      if (kind === 'partner') {
+        el.removeEventListener('pointerenter', handlePointerEnter);
+        el.removeEventListener('pointerleave', handlePointerLeave);
+      }
       try {
         swiper.destroy(true, true);
       } catch {

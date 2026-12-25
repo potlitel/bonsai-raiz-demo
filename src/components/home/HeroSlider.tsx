@@ -1,32 +1,26 @@
-import { useSwiper } from '../../hooks/useSwiper';
+import { useRotatingWords } from '../../hooks/useRotatingWords';
 import { useStore } from '../../state/StoreContext';
 import { SearchForm } from './SearchForm';
+
+const FALLBACK_WORD = 'Bonsái ideal';
 
 export function HeroSlider() {
   const { content, categories } = useStore();
   const hero = content?.hero ?? [];
-  const swiperRef = useSwiper<HTMLDivElement>('hero', hero.length > 0);
   const first = hero[0];
   const title = first?.title ?? 'Encuentra tu';
-  const highlight = first?.highlight ?? 'Bonsái ideal';
   const subtitle =
     first?.subtitle ??
     'Bonsáis cultivados con calma y enviados con cuidado. Explora ejemplares únicos y recibe asesoría en cada paso.';
+  const highlights = hero
+    .map((slide) => slide.highlight)
+    .filter((word): word is string => Boolean(word));
+  const words = highlights.length > 0 ? highlights : [first?.highlight || FALLBACK_WORD];
+  const { activeIndex, wrapperRef } = useRotatingWords(words);
+  const backgroundImage = first?.image ? `url("${first.image}")` : undefined;
 
   return (
-    <section className="flat-slider home-1" style={{ backgroundImage: 'none' }}>
-      {hero.length > 0 && (
-        <div className="swiper tf-sw-hero bonsai-hero-slider" ref={swiperRef}>
-          <div className="swiper-wrapper">
-            {hero.map((slide) => (
-              <div className="swiper-slide" key={slide.id}>
-                <img className="bonsai-hero-img" src={slide.image} alt={slide.alt} />
-              </div>
-            ))}
-          </div>
-          <div className="swiper-pagination swiper-pagination-hero bonsai-hero-pagination" />
-        </div>
-      )}
+    <section className="flat-slider home-1" style={{ backgroundImage }}>
       <div className="container relative">
         <div className="row">
           <div className="col-lg-12">
@@ -34,8 +28,15 @@ export function HeroSlider() {
               <div className="heading text-center">
                 <h1 className="text-white animationtext slide">
                   {title}{' '}
-                  <span className="tf-text s1 cd-words-wrapper">
-                    <span className="item-text is-visible">{highlight}</span>
+                  <span className="tf-text s1 cd-words-wrapper" ref={wrapperRef}>
+                    {words.map((word, index) => (
+                      <span
+                        key={`${index}-${word}`}
+                        className={index === activeIndex ? 'item-text is-visible' : 'item-text is-hidden'}
+                      >
+                        {word}
+                      </span>
+                    ))}
                   </span>
                 </h1>
                 <p

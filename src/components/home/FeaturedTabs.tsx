@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { BonsaiCard } from '../BonsaiCard';
 import type { Category, Product } from '../../types';
 
@@ -10,13 +10,34 @@ interface FeaturedTabsProps {
 const ALL_TAB = 'todos';
 const MAX_CARDS = 6;
 
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 export function FeaturedTabs({ products, categories }: FeaturedTabsProps) {
   const tabs = useMemo(
     () => [{ id: ALL_TAB, name: 'Todos' }, ...categories.map((c) => ({ id: c.slug, name: c.name }))],
     [categories],
   );
   const [active, setActive] = useState(ALL_TAB);
+  const [shown, setShown] = useState(ALL_TAB);
   const tabRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+
+  useEffect(() => {
+    if (active === shown) return;
+    const frame = requestAnimationFrame(() => setShown(active));
+    return () => cancelAnimationFrame(frame);
+  }, [active, shown]);
+
+  const activate = (tabId: string) => {
+    if (tabId === active) return;
+    setActive(tabId);
+    if (prefersReducedMotion()) setShown(tabId);
+  };
 
   const featured = useMemo(() => products.filter((product) => product.featured === 1), [products]);
   const categoryById = (id: string) => categories.find((category) => category.id === id);
@@ -36,7 +57,7 @@ export function FeaturedTabs({ products, categories }: FeaturedTabsProps) {
     else if (event.key === 'End') next = tabs.length - 1;
     else return;
     event.preventDefault();
-    setActive(tabs[next].id);
+    activate(tabs[next].id);
     tabRefs.current[next]?.focus();
   };
 
@@ -68,7 +89,7 @@ export function FeaturedTabs({ products, categories }: FeaturedTabsProps) {
                   }}
                   onClick={(event) => {
                     event.preventDefault();
-                    setActive(tab.id);
+                    activate(tab.id);
                   }}
                   onKeyDown={(event) => onTabKeyDown(event, index)}
                 >
@@ -80,7 +101,9 @@ export function FeaturedTabs({ products, categories }: FeaturedTabsProps) {
           <div className="tab-content">
             {tabs.map((tab) => (
               <div
-                className={`tab-pane fade${active === tab.id ? ' active show' : ''}`}
+                className={`tab-pane fade${
+                  active === tab.id ? ` active${shown === tab.id ? ' show' : ''}` : ''
+                }`}
                 id={`tab-${tab.id}`}
                 role="tabpanel"
                 aria-labelledby={`tab-btn-${tab.id}`}

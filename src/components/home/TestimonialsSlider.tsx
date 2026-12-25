@@ -5,6 +5,8 @@ interface TestimonialsSliderProps {
   reviews: Review[];
 }
 
+const WOW_DELAYS = ['.2s', '.4s', '.6s', '.8s'] as const;
+
 export function TestimonialsSlider({ reviews }: TestimonialsSliderProps) {
   const swiperRef = useSwiper<HTMLDivElement>('testimonial', reviews.length > 0);
 
@@ -40,9 +42,13 @@ export function TestimonialsSlider({ reviews }: TestimonialsSliderProps) {
               ref={swiperRef}
             >
               <div className="swiper-wrapper">
-                {reviews.map((review) => (
+                {reviews.map((review, index) => (
                   <div className="swiper-slide" key={review.id}>
-                    <div className="box-tes-item wow fadeIn" data-wow-delay=".2s" data-wow-duration="2000ms">
+                    <div
+                      className="box-tes-item wow fadeIn"
+                      data-wow-delay={WOW_DELAYS[Math.min(index, WOW_DELAYS.length - 1)]}
+                      data-wow-duration="2000ms"
+                    >
                       <ul className="list-star" aria-label={`Valoración ${review.rating} de 5`}>
                         {Array.from({ length: 5 }).map((_, index) => (
                           <li key={index} className="icon icon-star" aria-hidden="true" />
