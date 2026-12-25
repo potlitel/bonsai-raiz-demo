@@ -9,14 +9,25 @@ interface NiceSelectProps {
   id?: string;
   name?: string;
   value: string;
-  options: NiceSelectOption[];
+  options: readonly NiceSelectOption[];
   onChange: (value: string) => void;
   ariaLabel?: string;
+  ariaLabelledBy?: string;
+  className?: string;
 }
 
 const NICE_SELECT_OPEN_EVENT = 'bonsai-nice-select-open';
 
-export function NiceSelect({ id, name, value, options, onChange, ariaLabel }: NiceSelectProps) {
+export function NiceSelect({
+  id,
+  name,
+  value,
+  options,
+  onChange,
+  ariaLabel,
+  ariaLabelledBy,
+  className,
+}: NiceSelectProps) {
   const instanceId = useId();
   const listId = `${instanceId}-list`;
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -142,13 +153,14 @@ export function NiceSelect({ id, name, value, options, onChange, ariaLabel }: Ni
       </select>
       <div
         ref={rootRef}
-        className={`nice-select${open ? ' open' : ''}`}
+        className={`nice-select${className ? ` ${className}` : ''}${open ? ' open' : ''}`}
         tabIndex={0}
         role="combobox"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
         aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
         onClick={handleRootClick}
         onKeyDown={handleKeyDown}
       >

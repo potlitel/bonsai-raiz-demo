@@ -6,7 +6,7 @@ import articlesData from './articles.json';
 import contentData from './content.json';
 import type { Article, Category, HomeContent, Product, Review, Settings } from '../types';
 
-export const SEED_VERSION = '2026-12-24.3';
+export const SEED_VERSION = '2026-12-25.1';
 
 export const seedProducts = productsData as unknown as Product[];
 export const seedCategories = categoriesData as unknown as Category[];

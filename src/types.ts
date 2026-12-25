@@ -128,6 +128,33 @@ export interface Settings {
   currency: 'USD';
 }
 
+export type ProductSort = 'relevancia' | 'precio-asc' | 'precio-desc' | 'novedades';
+
+export interface ProductQueryFilters {
+  categoryId?: string;
+  minCents?: number;
+  maxCents?: number;
+  difficulty?: Difficulty;
+  inStockOnly?: boolean;
+  q?: string;
+  sort?: ProductSort;
+}
+
+export interface CartItemRecord {
+  id: string;
+  ownerId: string;
+  productId: string;
+  qty: number;
+  addedAt: string;
+}
+
+export interface FavoriteRecord {
+  id: string;
+  ownerId: string;
+  productId: string;
+  addedAt: string;
+}
+
 export interface MetaRecord<T = unknown> {
   key: string;
   value: T;

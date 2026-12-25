@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState, type FormEvent, type MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useBodyMenuClass, useScrolled } from '../hooks/useUi';
+import { useCart } from '../state/CartContext';
+import { useFavorites } from '../state/FavoritesContext';
 import { useStore } from '../state/StoreContext';
 import { Modal } from './Modal';
 
@@ -20,6 +22,8 @@ function preventSubmit(event: FormEvent<HTMLFormElement>): void {
 
 export function Header() {
   const { settings } = useStore();
+  const { count: cartCount } = useCart();
+  const { count: favoritesCount } = useFavorites();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [modal, setModal] = useState<ModalKind>(null);
@@ -58,7 +62,7 @@ export function Header() {
       <div className="header-lower">
         <div className="row">
           <div className="col-lg-12">
-            <div className="inner-container d-flex justify-content-between align-items-center">
+            <div className="inner-container bonsai-header-inner d-flex justify-content-between align-items-center">
               <div className="logo-box">
                 <div className="logo">
                   <Link to="/" className="bonsai-wordmark" onClick={closeMenu}>
@@ -78,6 +82,36 @@ export function Header() {
                     </ul>
                   </div>
                 </nav>
+              </div>
+              <div className="bonsai-header-actions">
+                <span
+                  className="bonsai-header-action bonsai-header-favorite"
+                  title={`Favoritos guardados: ${favoritesCount}`}
+                >
+                  <span className="icon icon-heart" aria-hidden="true" />
+                  <span className="visually-hidden">
+                    Favoritos guardados: {favoritesCount}
+                  </span>
+                  {favoritesCount > 0 && (
+                    <span className="bonsai-header-badge" aria-hidden="true">
+                      {favoritesCount}
+                    </span>
+                  )}
+                </span>
+                <Link
+                  to="/carrito"
+                  className="bonsai-header-action"
+                  aria-label={`Carrito de compras: ${cartCount} ${cartCount === 1 ? 'unidad' : 'unidades'}`}
+                  title="Ver carrito"
+                  onClick={closeMenu}
+                >
+                  <span className="icon icon-buy-home" aria-hidden="true" />
+                  {cartCount > 0 && (
+                    <span className="bonsai-header-badge" aria-hidden="true">
+                      {cartCount}
+                    </span>
+                  )}
+                </Link>
               </div>
               <div className="header-account">
                 <div className="register">

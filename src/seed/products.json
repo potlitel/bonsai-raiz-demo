@@ -17,7 +17,9 @@
     "pot": "Cerámica artesanal negra",
     "description": "Un clásico de interior con tronco grueso y raíces aéreas que descienden hasta el sustrato. Muy tolerante y perfecto para empezar en el cultivo de bonsáis.",
     "images": [
-      "/images/bonsai/ficus-retusa.jpg"
+      "/images/bonsai/ficus-retusa.jpg",
+      "/images/bonsai/ficus-retusa-2.jpg",
+      "/images/bonsai/ficus-retusa-3.jpg"
     ],
     "care": "Luz indirecta abundante, riego cuando el sustrato empiece a secarse y ambiente sin corrientes frías.",
     "featured": 1,
@@ -42,7 +44,9 @@
     "pot": "Óvalo esmaltado crema",
     "description": "Hojas pequeñas con bordes crema que iluminan cualquier rincón. Un ficus compacto y agradecido, ideal para escritorios y repisas con buena luz.",
     "images": [
-      "/images/bonsai/ficus-variegado.jpg"
+      "/images/bonsai/ficus-variegado.jpg",
+      "/images/bonsai/ficus-variegado-2.jpg",
+      "/images/bonsai/ficus-variegado-3.jpg"
     ],
     "care": "Luz indirecta clara para mantener el variegado, riego moderado cuando el sustrato pierda humedad y poda ligera en primavera.",
     "featured": 0,
@@ -67,7 +71,9 @@
     "pot": "Rectangular de celadón",
     "description": "También conocida como té de Fukien. Copa densa de hojas diminutas que se llena de pequeñas flores blancas varias veces al año.",
     "images": [
-      "/images/bonsai/carmona.jpg"
+      "/images/bonsai/carmona.jpg",
+      "/images/bonsai/carmona-2.jpg",
+      "/images/bonsai/carmona-3.jpg"
     ],
     "care": "Luz abundante sin sol directo fuerte, riego regular y humedad ambiental; agradece una poda de mantenimiento tras la floración.",
     "featured": 1,
@@ -91,7 +97,9 @@
     "pot": "Cerámica redonda carbón",
     "description": "Hojas palmeadas de un verde brillante sobre un tronco esbelto. Una especie robusta que perdona los descuidos de riego.",
     "images": [
-      "/images/bonsai/schefflera.jpg"
+      "/images/bonsai/schefflera.jpg",
+      "/images/bonsai/schefflera-2.jpg",
+      "/images/bonsai/schefflera-3.jpg"
     ],
     "care": "Luz indirecta o semisombra, riego cuando los primeros centímetros de sustrato estén secos y limpieza ocasional del follaje.",
     "featured": 0,
@@ -116,7 +124,9 @@
     "pot": "Óvalo esmaltado pizarra",
     "description": "Estilo literati de tronco sinuoso y copas aireadas, con flores blancas de aroma cítrico. Una pieza elegante para aficionados que buscan carácter.",
     "images": [
-      "/images/bonsai/murraya.jpg"
+      "/images/bonsai/murraya.jpg",
+      "/images/bonsai/murraya-2.jpg",
+      "/images/bonsai/murraya-3.jpg"
     ],
     "care": "Mucha luz, riego frecuente en verano y abono rico en fósforo en primavera para estimular la floración.",
     "featured": 0,
@@ -140,7 +150,9 @@
     "pot": "Cerámica redonda terracota",
     "description": "El árbol de jade: hojas carnosas color esmeralda y un tronco que gana presencia con los años. Muy resistente a la sequía.",
     "images": [
-      "/images/bonsai/crassula.jpg"
+      "/images/bonsai/crassula.jpg",
+      "/images/bonsai/crassula-2.jpg",
+      "/images/bonsai/crassula-3.jpg"
     ],
     "care": "Sol directo o luz muy clara, riego escaso dejando secar el sustrato por completo y protección frente a heladas.",
     "featured": 0,
@@ -164,7 +176,9 @@
     "pot": "Rectangular de gres",
     "description": "Ejemplar de ramificación fina y hoja pequeña, ideal para trabajar la silueta durante todo el año.",
     "images": [
-      "/images/bonsai/olmo-chino.jpg"
+      "/images/bonsai/olmo-chino.jpg",
+      "/images/bonsai/olmo-chino-2.jpg",
+      "/images/bonsai/olmo-chino-3.jpg"
     ],
     "care": "Sol directo suave por la mañana, riego frecuente en verano y poda de formación al final del invierno.",
     "featured": 1,
@@ -189,7 +203,9 @@
     "pot": "Óvalo esmaltado azul",
     "description": "Sus hojas palmeadas recorren del verde al naranja y al rojo con el frío. Un espectáculo de temporada para exteriores luminosos.",
     "images": [
-      "/images/bonsai/arce-japones.jpg"
+      "/images/bonsai/arce-japones.jpg",
+      "/images/bonsai/arce-japones-2.jpg",
+      "/images/bonsai/arce-japones-3.jpg"
     ],
     "care": "Semisombra en verano, protección del viento y riego constante sin encharcar la maceta.",
     "featured": 1,
@@ -213,7 +229,9 @@
     "pot": "Rectangular arenisca",
     "description": "Tronco retorcido y hojas plateadas que brillan al sol. Un olivo de porte literati que ya muestra pequeños frutos en verano.",
     "images": [
-      "/images/bonsai/olivo.jpg"
+      "/images/bonsai/olivo.jpg",
+      "/images/bonsai/olivo-2.jpg",
+      "/images/bonsai/olivo-3.jpg"
     ],
     "care": "Sol directo todo el año, riego moderado y sustrato muy drenante; trasplante cada tres o cuatro temporadas.",
     "featured": 1,
@@ -238,7 +256,9 @@
     "pot": "Rectangular de barro",
     "description": "Nubes de agujas compactas sobre un tronco de corteza rugosa. Un ejemplar de exterior con toda la fuerza del bonsái clásico japonés.",
     "images": [
-      "/images/bonsai/pino-negro.jpg"
+      "/images/bonsai/pino-negro.jpg",
+      "/images/bonsai/pino-negro-2.jpg",
+      "/images/bonsai/pino-negro-3.jpg"
     ],
     "care": "Sol directo, riego abundante y buen drenaje; pinzado de brotes en primavera y aclarado de agujas en otoño.",
     "featured": 1,
@@ -262,7 +282,9 @@
     "pot": "Óvalo esmaltado crema",
     "description": "Una explosión de flores rosas en primavera sobre una copa densa y redondeada. Alegre, perfumada y muy vistosa en la terraza.",
     "images": [
-      "/images/bonsai/azalea.jpg"
+      "/images/bonsai/azalea.jpg",
+      "/images/bonsai/azalea-2.jpg",
+      "/images/bonsai/azalea-3.jpg"
     ],
     "care": "Semisombra o sol suave de mañana, agua sin cal y sustrato ácido; retirar las flores marchitas para favorecer nuevos brotes.",
     "featured": 0,
@@ -286,7 +308,9 @@
     "pot": "Cerámica redonda carbón",
     "description": "Estilo barrido por el viento: el tronco se inclina y el follaje se ordena hacia un lado, como si soplara siempre la misma brisa.",
     "images": [
-      "/images/bonsai/haya.jpg"
+      "/images/bonsai/haya.jpg",
+      "/images/bonsai/haya-2.jpg",
+      "/images/bonsai/haya-3.jpg"
     ],
     "care": "Sol o semisombra, riego constante y protección del viento fuerte; poda de estructura a finales del invierno.",
     "featured": 0,
@@ -310,7 +334,9 @@
     "pot": "Maceta redonda de gres",
     "description": "Pequeño shohin con madera madura y follaje azulado denso. Toda la fuerza visual de un gran bonsái en formato de escritorio.",
     "images": [
-      "/images/bonsai/enebro-shohin.jpg"
+      "/images/bonsai/enebro-shohin.jpg",
+      "/images/bonsai/enebro-shohin-2.jpg",
+      "/images/bonsai/enebro-shohin-3.jpg"
     ],
     "care": "Sol directo, sustrato drenante y riego abundante cuando la superficie se seque. Tolera bien la poda de pinzado.",
     "featured": 1,
@@ -334,7 +360,9 @@
     "pot": "Maceta nanban azulada",
     "description": "Un pino de apenas 21 cm con copas planas muy bien definidas. Pequeño en tamaño y enorme en carácter para escritorios luminosos.",
     "images": [
-      "/images/bonsai/pino-shohin.jpg"
+      "/images/bonsai/pino-shohin.jpg",
+      "/images/bonsai/pino-shohin-2.jpg",
+      "/images/bonsai/pino-shohin-3.jpg"
     ],
     "care": "Exterior con sol directo, riego frecuente y pinzado fino de los brotes nuevos durante la primavera.",
     "featured": 0,
@@ -358,7 +386,9 @@
     "pot": "Maceta nanban crema",
     "description": "Ramificación fina y hoja diminuta en formato de bolsillo. Muy vigoroso y tolerante, perfecto como primer shohin.",
     "images": [
-      "/images/bonsai/olmo-shohin.jpg"
+      "/images/bonsai/olmo-shohin.jpg",
+      "/images/bonsai/olmo-shohin-2.jpg",
+      "/images/bonsai/olmo-shohin-3.jpg"
     ],
     "care": "Sol suave o semisombra, riego regular y podas ligeras durante toda la temporada de crecimiento.",
     "featured": 0,
@@ -383,7 +413,9 @@
     "pot": "Maceta nanban negra",
     "description": "Un arce japonés en miniatura que enciende su paleta de naranjas y rojos cada otoño. Un pequeño espectáculo de temporada.",
     "images": [
-      "/images/bonsai/arce-shohin.jpg"
+      "/images/bonsai/arce-shohin.jpg",
+      "/images/bonsai/arce-shohin-2.jpg",
+      "/images/bonsai/arce-shohin-3.jpg"
     ],
     "care": "Semisombra, riego frecuente y protección del viento; trasplante en primavera antes de la brotación.",
     "featured": 0,
@@ -407,7 +439,9 @@
     "pot": "Maceta nanban terracota",
     "description": "Diminuto pero muy florido: esta carmona cubre su copa de flores blancas casi todo el año. Fácil de cuidar y muy decorativa.",
     "images": [
-      "/images/bonsai/carmona-shohin.jpg"
+      "/images/bonsai/carmona-shohin.jpg",
+      "/images/bonsai/carmona-shohin-2.jpg",
+      "/images/bonsai/carmona-shohin-3.jpg"
     ],
     "care": "Luz abundante sin sol fuerte, riego regular y humedad ambiental; pinzado ligero tras cada floración.",
     "featured": 0,
@@ -429,7 +463,9 @@
     "pot": "Maceta nanban celadón",
     "description": "Hojas plateadas y tronco nudoso en una maceta de apenas 23 cm. Un trozo de mediterráneo para cualquier rincón soleado.",
     "images": [
-      "/images/bonsai/olivo-shohin.jpg"
+      "/images/bonsai/olivo-shohin.jpg",
+      "/images/bonsai/olivo-shohin-2.jpg",
+      "/images/bonsai/olivo-shohin-3.jpg"
     ],
     "care": "Sol directo, riego moderado con sustrato drenante y protección de heladas fuertes en invierno.",
     "featured": 0,
@@ -453,7 +489,9 @@
     "pot": "Maceta alta cilíndrica",
     "description": "Serissa en cascada con hojas diminutas y pequeñas flores blancas. Su caída sobre el borde de la maceta aporta un movimiento único.",
     "images": [
-      "/images/bonsai/serissa-cascada.jpg"
+      "/images/bonsai/serissa-cascada.jpg",
+      "/images/bonsai/serissa-cascada-2.jpg",
+      "/images/bonsai/serissa-cascada-3.jpg"
     ],
     "care": "Luz abundante sin sol fuerte de mediodía, riego frecuente y humedad ambiental moderada.",
     "featured": 1,
@@ -477,7 +515,9 @@
     "pot": "Maceta alta de gres marrón",
     "description": "Un enebro de follaje azulado que cae en cascada por el borde de la maceta, con madera muerta trabajada que añade dramatismo.",
     "images": [
-      "/images/bonsai/junipero-cascada.jpg"
+      "/images/bonsai/junipero-cascada.jpg",
+      "/images/bonsai/junipero-cascada-2.jpg",
+      "/images/bonsai/junipero-cascada-3.jpg"
     ],
     "care": "Sol directo, sustrato drenante y riego abundante; pinzado del follaje en primavera y verano.",
     "featured": 1,
@@ -501,7 +541,9 @@
     "pot": "Maceta alta de terracota",
     "description": "Ramas arqueadas con hojas brillantes y pequeñas bayas rojas en otoño. Muy resistente y agradecido, ideal para iniciarse en los estilos de caída.",
     "images": [
-      "/images/bonsai/cotoneaster-cascada.jpg"
+      "/images/bonsai/cotoneaster-cascada.jpg",
+      "/images/bonsai/cotoneaster-cascada-2.jpg",
+      "/images/bonsai/cotoneaster-cascada-3.jpg"
     ],
     "care": "Sol o semisombra, riego regular y poda después de la fructificación para mantener la forma.",
     "featured": 0,
@@ -527,7 +569,9 @@
     "pot": "Maceta alta azul tinta",
     "description": "Racimos violetas que cuelgan como cortinas sobre una estructura de tronco arqueado. Una pieza espectacular y muy aromática en primavera.",
     "images": [
-      "/images/bonsai/glicina-cascada.jpg"
+      "/images/bonsai/glicina-cascada.jpg",
+      "/images/bonsai/glicina-cascada-2.jpg",
+      "/images/bonsai/glicina-cascada-3.jpg"
     ],
     "care": "Sol directo, riego generoso en verano y podas en verde repetidas para controlar su vigor; florece sobre madera de un año.",
     "featured": 1,
@@ -549,7 +593,9 @@
     "pot": "Maceta alta crema",
     "description": "Un ficus de tronco flexible que se curva sobre la maceta y se cubre de hojas verdes brillantes: elegancia con cuidados sencillos.",
     "images": [
-      "/images/bonsai/ficus-cascada.jpg"
+      "/images/bonsai/ficus-cascada.jpg",
+      "/images/bonsai/ficus-cascada-2.jpg",
+      "/images/bonsai/ficus-cascada-3.jpg"
     ],
     "care": "Luz indirecta abundante, riego moderado y ambiente estable; tolera bien el interior y agradece la humedad.",
     "featured": 0,
@@ -573,7 +619,9 @@
     "pot": "Maceta alta celadón",
     "description": "Semicaída de líneas suaves y follaje fino que desborda la maceta con naturalidad. Un estilo intermedio entre el árbol clásico y la cascada.",
     "images": [
-      "/images/bonsai/olmo-cascada.jpg"
+      "/images/bonsai/olmo-cascada.jpg",
+      "/images/bonsai/olmo-cascada-2.jpg",
+      "/images/bonsai/olmo-cascada-3.jpg"
     ],
     "care": "Sol suave por la mañana, riego frecuente y poda de formación al final del invierno.",
     "featured": 0,
@@ -598,7 +646,9 @@
     "pot": "Bandeja ovalada de cerámica",
     "description": "Composición de varios troncos sobre musgo que evoca un bosque en miniatura. Requiere observación y dedicación para mantener su equilibrio.",
     "images": [
-      "/images/bonsai/bosque-zelkova.jpg"
+      "/images/bonsai/bosque-zelkova.jpg",
+      "/images/bonsai/bosque-zelkova-2.jpg",
+      "/images/bonsai/bosque-zelkova-3.jpg"
     ],
     "care": "Exterior con sol y semisombra, riego diario en época cálida y aclareo de brotes para mantener la luz entre troncos.",
     "featured": 1,
@@ -622,7 +672,9 @@
     "pot": "Bandeja ovalada pizarra",
     "description": "Un pequeño bosque otoñal de arces japoneses que pasa del verde al rojo carmesí. Cada año regala un paisaje distinto.",
     "images": [
-      "/images/bonsai/bosque-arces.jpg"
+      "/images/bonsai/bosque-arces.jpg",
+      "/images/bonsai/bosque-arces-2.jpg",
+      "/images/bonsai/bosque-arces-3.jpg"
     ],
     "care": "Exterior con semisombra, riego frecuente y protección del viento; aclarar brotes para mantener la aireación entre troncos.",
     "featured": 1,
@@ -644,7 +696,9 @@
     "pot": "Bandeja ovalada carbón",
     "description": "Troncos esbeltos y copas profundas que dibujan la penumbra de un hayedo. Muy bonito también en invierno, cuando se desnuda.",
     "images": [
-      "/images/bonsai/bosque-hayas.jpg"
+      "/images/bonsai/bosque-hayas.jpg",
+      "/images/bonsai/bosque-hayas-2.jpg",
+      "/images/bonsai/bosque-hayas-3.jpg"
     ],
     "care": "Semisombra o sol suave, riego constante y sustrato fresco; poda de estructura a finales del invierno.",
     "featured": 0,
@@ -668,7 +722,9 @@
     "pot": "Bandeja ovalada de barro",
     "description": "Pinos negros de troncos verticales y copas escalonadas que evocan un bosque de montaña. Una composición para coleccionistas.",
     "images": [
-      "/images/bonsai/bosque-pinos.jpg"
+      "/images/bonsai/bosque-pinos.jpg",
+      "/images/bonsai/bosque-pinos-2.jpg",
+      "/images/bonsai/bosque-pinos-3.jpg"
     ],
     "care": "Sol directo, riego abundante y drenaje impecable; pinzado de velas y aclarado de agujas en otoño.",
     "featured": 0,
@@ -693,7 +749,9 @@
     "pot": "Bandeja ovalada crema",
     "description": "Una composición luminosa de olmos chinos con troncos finos y follaje denso. Vigoroso, fácil de mantener y muy agradecido.",
     "images": [
-      "/images/bonsai/bosque-olmos.jpg"
+      "/images/bonsai/bosque-olmos.jpg",
+      "/images/bonsai/bosque-olmos-2.jpg",
+      "/images/bonsai/bosque-olmos-3.jpg"
     ],
     "care": "Sol suave, riego regular y podas periódicas para conservar la silueta; aclarar la copa para que entre luz a los troncos.",
     "featured": 0,
@@ -717,7 +775,9 @@
     "pot": "Bandeja ovalada arenisca",
     "description": "Cortezas blancas que contrastan con el verde tierno de las hojas. Un bosque ligero y muy gráfico, distinto a cualquier otro.",
     "images": [
-      "/images/bonsai/bosque-abedules.jpg"
+      "/images/bonsai/bosque-abedules.jpg",
+      "/images/bonsai/bosque-abedules-2.jpg",
+      "/images/bonsai/bosque-abedules-3.jpg"
     ],
     "care": "Sol o semisombra con riego abundante en verano; proteger del calor extremo y podar a finales del invierno.",
     "featured": 0,

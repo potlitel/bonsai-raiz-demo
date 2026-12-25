@@ -10,11 +10,13 @@ import {
 import { isIndexedDbAvailable, openDb } from '../db/database';
 import {
   articlesRepository,
+  bindRepositories,
   categoriesRepository,
   DEFAULT_SETTINGS,
   metaRepository,
   productsRepository,
   reviewsRepository,
+  type BoundRepositories,
 } from '../db/repositories';
 import { seedIfNeeded } from '../db/seed';
 import type { Article, Category, HomeContent, Product, Review, Settings } from '../types';
@@ -30,6 +32,7 @@ interface StoreContextValue {
   articles: Article[];
   content: HomeContent | null;
   settings: Settings;
+  repositories: BoundRepositories | null;
   retry: () => void;
 }
 
@@ -42,6 +45,7 @@ interface StoreState {
   articles: Article[];
   content: HomeContent | null;
   settings: Settings | null;
+  repositories: BoundRepositories | null;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -57,13 +61,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     articles: [],
     content: null,
     settings: null,
+    repositories: null,
   });
 
   useEffect(() => {
     let cancelled = false;
     let db: IDBDatabase | null = null;
 
-    setState((previous) => ({ ...previous, status: 'loading', error: null }));
+    setState((previous) => ({ ...previous, status: 'loading', error: null, repositories: null }));
 
     const load = async () => {
       try {
@@ -76,6 +81,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           return;
         }
         await seedIfNeeded(db);
+        const repositories = bindRepositories(db);
         const [products, categories, reviews, articles, content, settings] = await Promise.all([
           productsRepository.list(db),
           categoriesRepository.list(db),
@@ -97,6 +103,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           articles,
           content: content ?? null,
           settings,
+          repositories,
         });
       } catch (error) {
         if (cancelled) {
@@ -114,6 +121,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             error instanceof Error
               ? error.message
               : 'Error desconocido al abrir el almacenamiento local.',
+          repositories: null,
         }));
       }
     };
@@ -142,6 +150,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       articles: state.articles,
       content: state.content,
       settings: state.settings ?? DEFAULT_SETTINGS,
+      repositories: state.repositories,
       retry,
     }),
     [state, retry],

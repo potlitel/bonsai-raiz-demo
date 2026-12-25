@@ -1117,14 +1117,34 @@ POT_SIZES = {
 }
 
 
-def render(slug: str, spec: dict, out_dir: Path) -> Path:
-    rng = random.Random(spec["seed"])
-    img = make_background(spec["bg"], rng)
-    style = spec["style"]
-    shape = spec["pot_shape"]
-    base_y = spec.get("base_y", 705 if style == "forest" else (710 if style in ("cascade", "semicascade") else 700))
-    pot_cx = spec.get("pot_cx", 458 if style in ("cascade", "semicascade") else 600)
-    pw, ph = spec.get("pot_w", POT_SIZES[shape][0]), spec.get("pot_ph", POT_SIZES[shape][1])
+BACKGROUND_ORDER = list(BACKGROUNDS)
+
+
+def variant_spec(spec: dict, variant: int) -> dict:
+    """Devuelve una variante estable de la misma planta para la galería."""
+    if variant == 0:
+        return spec
+    variant_spec = dict(spec)
+    base_index = BACKGROUND_ORDER.index(spec["bg"])
+    variant_spec["bg"] = BACKGROUND_ORDER[(base_index + variant) % len(BACKGROUND_ORDER)]
+    if variant == 1:
+        variant_spec["mirror"] = not bool(spec.get("mirror"))
+    return variant_spec
+
+
+def variant_filename(slug: str, variant: int) -> str:
+    return f"{slug}.jpg" if variant == 0 else f"{slug}-{variant + 1}.jpg"
+
+
+def render(slug: str, spec: dict, out_dir: Path, variant: int = 0) -> Path:
+    active = variant_spec(spec, variant)
+    rng = random.Random(active["seed"])
+    img = make_background(active["bg"], rng)
+    style = active["style"]
+    shape = active["pot_shape"]
+    base_y = active.get("base_y", 705 if style == "forest" else (710 if style in ("cascade", "semicascade") else 700))
+    pot_cx = active.get("pot_cx", 458 if style in ("cascade", "semicascade") else 600)
+    pw, ph = active.get("pot_w", POT_SIZES[shape][0]), active.get("pot_ph", POT_SIZES[shape][1])
 
     shadow = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shadow)
@@ -1133,25 +1153,25 @@ def render(slug: str, spec: dict, out_dir: Path) -> Path:
     img = Image.alpha_composite(img.convert("RGBA"), shadow).convert("RGB")
 
     draw = ImageDraw.Draw(img, "RGBA")
-    pot = draw_pot(draw, pot_cx, base_y, shape, spec["pot"], pw, ph, rng)
-    palette = PALETTES[spec["palette"]]
+    pot = draw_pot(draw, pot_cx, base_y, shape, active["pot"], pw, ph, rng)
+    palette = PALETTES[active["palette"]]
 
     if style in ("upright", "shohin", "broom"):
-        draw_upright(img, draw, pot["soil_y"], pot_cx, spec, rng, palette, spec)
+        draw_upright(img, draw, pot["soil_y"], pot_cx, active, rng, palette, active)
     elif style == "windswept":
-        draw_windswept(img, draw, pot["soil_y"], pot_cx, spec, rng, palette, spec)
+        draw_windswept(img, draw, pot["soil_y"], pot_cx, active, rng, palette, active)
     elif style == "literati":
-        draw_literati(img, draw, pot["soil_y"], pot_cx, spec, rng, palette, spec)
+        draw_literati(img, draw, pot["soil_y"], pot_cx, active, rng, palette, active)
     elif style in ("cascade", "semicascade"):
-        draw_cascade(img, draw, pot["soil_y"], pot_cx, spec, rng, palette, spec)
+        draw_cascade(img, draw, pot["soil_y"], pot_cx, active, rng, palette, active)
     elif style == "forest":
-        draw_forest(img, draw, pot["soil_y"], pot_cx, spec, rng, palette, spec)
+        draw_forest(img, draw, pot["soil_y"], pot_cx, active, rng, palette, active)
 
     img = img.resize((W, H), Image.LANCZOS)
-    if spec.get("mirror"):
+    if active.get("mirror"):
         img = ImageOps.mirror(img)
     out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / f"{slug}.jpg"
+    target = out_dir / variant_filename(slug, variant)
     img.save(target, "JPEG", quality=90, optimize=True, progressive=True)
     return target
 
@@ -1160,14 +1180,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Genera ilustraciones de bonsáis")
     parser.add_argument("--only", default="", help="Lista de slugs separados por coma")
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="Carpeta de salida")
+    parser.add_argument(
+        "--variants",
+        type=int,
+        default=3,
+        help="Cantidad de imágenes por producto (por defecto 3: principal + 2 de galería)",
+    )
     args = parser.parse_args()
+    if args.variants < 1 or args.variants > 4:
+        raise SystemExit("--variants debe estar entre 1 y 4")
     out_dir = Path(args.out)
     selected = [s.strip() for s in args.only.split(",") if s.strip()] or list(SPECS)
     for slug in selected:
         if slug not in SPECS:
             raise SystemExit(f"Slug desconocido: {slug}")
-        target = render(slug, SPECS[slug], out_dir)
-        print(f"ok {slug} -> {target}")
+        for variant in range(args.variants):
+            target = render(slug, SPECS[slug], out_dir, variant)
+            print(f"ok {slug} (variante {variant + 1}) -> {target}")
 
 
 if __name__ == "__main__":
