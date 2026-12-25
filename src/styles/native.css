@@ -28,6 +28,16 @@
   opacity: 0;
 }
 
+/*
+ * Desactiva la animación de animate.css mientras el nodo espera su turno.
+ * Sin esto, el navegador crea la animación al montar el DOM con duración 0 y
+ * conserva ese origen de tiempo: al añadir .animated más tarde la animación
+ * aparece ya avanzada o terminada en lugar de empezar al revelarse.
+ */
+.wow.bonsai-reveal-init {
+  animation-name: none;
+}
+
 .bonsai-revealed {
   opacity: 1;
 }

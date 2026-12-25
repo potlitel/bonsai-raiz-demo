@@ -106,6 +106,12 @@ El CSS del template (`public/theme/css/styles.css`, `animate.css`, `bootstrap.mi
 - La especificación y las tareas de verificación cubren explícitamente estas animaciones para detectar regresiones futuras (clases auxiliares antes de `.wow`, cambios de CSS local o de estructura de tarjetas). Solo si la verificación encuentra una falla se corregirá con cambios locales aditivos en `src/styles/native.css`, nunca editando `public/theme/`.
 - Alternativa descartada: duplicar keyframes o transiciones en `native.css`; contradice la copia fiel del template y puede sobrescribir estados hover existentes.
 
+### D11. Inicio limpio de la animación al revelar
+
+- Los nodos `.wow` pendientes llevan `.bonsai-reveal-init` con `opacity: 0` y, mediante `.wow.bonsai-reveal-init { animation-name: none; }`, anulan temporalmente la clase de `animate.css` presente en el markup.
+- Motivo: `animate.css` define `animation-name` aunque falte `.animated` (duración 0s); si el navegador crea la animación al montar el DOM, conserva ese origen de tiempo y al añadir `.animated` varios segundos después la animación aparece ya avanzada o terminada. WOW.js evita esto con `animation-name: none` inline y lo restaura al revelar.
+- Al revelar se retira `.bonsai-reveal-init`, se añade `.animated`/`.bonsai-revealed` y se aplican `data-wow-delay`/`data-wow-duration`, por lo que la animación arranca en 0 y respeta el retardo configurado.
+
 ## Risks / Trade-offs
 
 - **[Medición del ancho con fuentes web tardías]** El ancho máximo podría calcularse antes de cargar la fuente y provocar salto → remedir en `document.fonts.ready` y en `resize`; si la medición es 0, dejar el ancho natural del wrapper.
@@ -118,4 +124,5 @@ El CSS del template (`public/theme/css/styles.css`, `animate.css`, `bootstrap.mi
 - **[Reglas responsive de Top Properties]** El CSS aditivo de la columna de 220 px podría pisar el apilado móvil o la altura de 220 px del template → resetear solo `flex`/`width` en `max-width: 575px`, no redefinir `height`, y verificar 360/768/1440 px.
 - **[Nombres cruzados de flechas]** Volver a “corregir” `nextEl`/`prevEl` según el nombre del icono re-invierte la dirección → dejar comentario en `useSwiper.ts` y probar ambas flechas en Location y Testimonios.
 - **[Clases auxiliares antes de `.wow`]** Si `getAnimationClass` cambia o se agregan utilidades después de `wow`, los reveals podrían quedar con `fadeIn` o sin animación → mantener la búsqueda posterior a `wow` y verificar las cinco secciones.
+- **[Animación creada al montar sin `.animated`]** La clase de `animate.css` ya activa `animation-name` con duración 0s antes del reveal; al añadir `.animated` más tarde la animación puede heredar el tiempo transcurrido y aparecer terminada → mantener `animation-name: none` en `.wow.bonsai-reveal-init` y verificar el arranque en tiempo 0 tras esperar varios segundos antes de hacer scroll.
 - **[Verificación original ya completada]** La tarea 4.1 validó solo el alcance inicial → la tarea 5.6 debe repetir typecheck, build, validate y la matriz de viewports con los nuevos comportamientos antes de cerrar el cambio.

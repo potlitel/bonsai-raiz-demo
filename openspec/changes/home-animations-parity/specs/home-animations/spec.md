@@ -183,6 +183,16 @@ Los elementos `.wow` de Recommended, Location, Services, Benefit y Top Propertie
 - **THEN** todos los `.wow` de las cinco secciones son visibles de inmediato sin animación
 - **AND** ninguno queda con opacidad 0
 
+### Requirement: Inicio de animación al revelar `.wow` pendientes
+
+Mientras un elemento `.wow` está pendiente con `.bonsai-reveal-init`, su `animation-name` SHALL ser `none` para que la animación de `animate.css` arranque en tiempo 0 al revelarse.
+
+#### Scenario: Elemento pendiente varios segundos
+
+- **WHEN** un elemento `.wow` permanece pendiente más tiempo que su duración configurada antes de entrar en viewport
+- **THEN** al retirar `.bonsai-reveal-init`, añadir `.animated` y aplicar `data-wow-delay`/`data-wow-duration`, la animación arranca en tiempo 0 y permanece en opacidad 0 durante el retardo
+- **AND** no aparece ya avanzada o terminada por haber tenido `animation-name` activo desde el montaje
+
 ### Requirement: Hover de Recommended, Location, Services, Benefit y Top Properties
 
 Las cinco secciones SHALL conservar los efectos hover definidos por el CSS del template sin nuevas animaciones que los sobrescriban: zoom y overlay en tarjetas de propiedades, transición de tarjeta de Location, giro de iconos y subrayado/enlace animado en Services, y giro de icono en Benefit.
