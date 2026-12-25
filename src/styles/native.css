@@ -278,25 +278,63 @@ body.bonsai-modal-open {
   box-shadow: 0 0 0 4px rgba(237, 32, 39, 0.25);
 }
 
-/* Logotipos textuales de partners (sustituyen los SVG del template) */
+/* Logotipos de partners: icono + nombre, en gris y rojo al pasar el mouse */
 .bonsai-partner-logo {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   height: 44px;
   color: #161e2d;
   opacity: 0.5;
   font-family: "Josefin Sans", sans-serif;
-  font-size: 22px;
+  font-size: 21px;
   line-height: 28px;
   font-weight: 700;
-  letter-spacing: 0.4px;
+  letter-spacing: 0;
   white-space: nowrap;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.bonsai-partner-logo .bonsai-partner-icon {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+}
+
+/* El template pinta de rojo los path del SVG en hover; aquí solo animamos trazos */
+.tf-sw-partner .partner-item:hover .bonsai-partner-logo svg path {
+  fill: none;
 }
 
 .partner-item:hover .bonsai-partner-logo {
   opacity: 1;
+  color: #ED2027;
+}
+
+@media (max-width: 991px) {
+  .bonsai-partner-logo {
+    gap: 7px;
+    font-size: 16px;
+  }
+
+  .bonsai-partner-logo .bonsai-partner-icon {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+@media (max-width: 575px) {
+  .bonsai-partner-logo {
+    gap: 5px;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .bonsai-partner-logo .bonsai-partner-icon {
+    width: 21px;
+    height: 21px;
+  }
 }
 
 /* Página provisional estilizada */
