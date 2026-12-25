@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { useNavigate } from 'react-router';
 import { formatUsd } from '../../lib/format';
 import type { Category } from '../../types';
+import { NiceSelect } from '../NiceSelect';
 
 interface SearchFormProps {
   categories: Category[];
@@ -26,6 +27,13 @@ const PRICE_STEP = 10;
 const HEIGHT_MIN = 20;
 const HEIGHT_MAX = 60;
 const HEIGHT_STEP = 1;
+
+const DIFFICULTY_OPTIONS: FilterOption[] = [
+  { value: '', label: 'Cualquiera' },
+  { value: 'principiante', label: 'Principiante' },
+  { value: 'intermedio', label: 'Intermedio' },
+  { value: 'avanzado', label: 'Avanzado' },
+];
 
 const AGE_OPTIONS: FilterOption[] = [
   { value: '', label: 'Cualquiera' },
@@ -161,6 +169,11 @@ export function SearchForm({ categories }: SearchFormProps) {
     tabRefs.current[next]?.focus();
   };
 
+  const categoryOptions: FilterOption[] = [
+    { value: '', label: 'Todas' },
+    ...categories.map((item) => ({ value: item.slug, label: item.name })),
+  ];
+
   const priceFromPct = ((minPrice - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
   const priceToPct = ((maxPrice - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
   const heightFromPct = ((heightMin - HEIGHT_MIN) / (HEIGHT_MAX - HEIGHT_MIN)) * 100;
@@ -220,38 +233,28 @@ export function SearchForm({ categories }: SearchFormProps) {
                   </div>
                   <div className="form-group-2 form-style">
                     <label htmlFor="hero-search-category">Categoría</label>
-                    <div className="group-ip">
-                      <select
+                    <div className="group-select">
+                      <NiceSelect
                         id="hero-search-category"
                         name="category"
-                        className="bonsai-select"
                         value={category}
-                        onChange={(event) => setCategory(event.target.value)}
-                      >
-                        <option value="">Todas</option>
-                        {categories.map((item) => (
-                          <option key={item.id} value={item.slug}>
-                            {item.name}
-                          </option>
-                        ))}
-                      </select>
+                        options={categoryOptions}
+                        onChange={setCategory}
+                        ariaLabel="Categoría"
+                      />
                     </div>
                   </div>
                   <div className="form-group-3 form-style">
                     <label htmlFor="hero-search-difficulty">Dificultad</label>
                     <div className="group-select">
-                      <select
+                      <NiceSelect
                         id="hero-search-difficulty"
                         name="difficulty"
-                        className="bonsai-select"
                         value={difficulty}
-                        onChange={(event) => setDifficulty(event.target.value)}
-                      >
-                        <option value="">Cualquiera</option>
-                        <option value="principiante">Principiante</option>
-                        <option value="intermedio">Intermedio</option>
-                        <option value="avanzado">Avanzado</option>
-                      </select>
+                        options={DIFFICULTY_OPTIONS}
+                        onChange={setDifficulty}
+                        ariaLabel="Dificultad"
+                      />
                     </div>
                   </div>
                   <div className="form-group-4 box-filter">
@@ -396,41 +399,27 @@ export function SearchForm({ categories }: SearchFormProps) {
                       <label className="title-select text-variant-1" htmlFor="hero-advanced-category">
                         Categoría
                       </label>
-                      <div className="bonsai-select-wrap">
-                        <select
-                          id="hero-advanced-category"
-                          name="category"
-                          className="bonsai-select"
-                          value={category}
-                          onChange={(event) => setCategory(event.target.value)}
-                        >
-                          <option value="">Todas</option>
-                          {categories.map((item) => (
-                            <option key={item.id} value={item.slug}>
-                              {item.name}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                      <NiceSelect
+                        id="hero-advanced-category"
+                        name="category"
+                        value={category}
+                        options={categoryOptions}
+                        onChange={setCategory}
+                        ariaLabel="Categoría"
+                      />
                     </div>
                     <div className="box-select">
                       <label className="title-select text-variant-1" htmlFor="hero-advanced-difficulty">
                         Dificultad
                       </label>
-                      <div className="bonsai-select-wrap">
-                        <select
-                          id="hero-advanced-difficulty"
-                          name="difficulty"
-                          className="bonsai-select"
-                          value={difficulty}
-                          onChange={(event) => setDifficulty(event.target.value)}
-                        >
-                          <option value="">Cualquiera</option>
-                          <option value="principiante">Principiante</option>
-                          <option value="intermedio">Intermedio</option>
-                          <option value="avanzado">Avanzado</option>
-                        </select>
-                      </div>
+                      <NiceSelect
+                        id="hero-advanced-difficulty"
+                        name="difficulty"
+                        value={difficulty}
+                        options={DIFFICULTY_OPTIONS}
+                        onChange={setDifficulty}
+                        ariaLabel="Dificultad"
+                      />
                     </div>
                   </div>
                   <div className="group-select grid-2">
