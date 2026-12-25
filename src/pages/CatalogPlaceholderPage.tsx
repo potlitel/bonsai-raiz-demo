@@ -14,10 +14,21 @@ export function CatalogPlaceholderPage() {
   const q = searchParams.get('q');
   const min = searchParams.get('min');
   const max = searchParams.get('max');
+  const heightMin = searchParams.get('heightMin');
+  const heightMax = searchParams.get('heightMax');
+  const age = searchParams.get('age');
+  const pot = searchParams.get('pot');
+  const species = searchParams.get('species');
   if (category) filters.push({ label: 'Categoría', value: category });
   if (difficulty) filters.push({ label: 'Dificultad', value: difficulty });
   if (q) filters.push({ label: 'Búsqueda', value: q });
   if (min || max) filters.push({ label: 'Precio (USD)', value: `${min ?? '—'} – ${max ?? '—'}` });
+  if (heightMin || heightMax) {
+    filters.push({ label: 'Altura (cm)', value: `${heightMin ?? '—'} – ${heightMax ?? '—'}` });
+  }
+  if (age) filters.push({ label: 'Edad', value: age });
+  if (pot) filters.push({ label: 'Maceta', value: pot });
+  if (species) filters.push({ label: 'Especies', value: species });
 
   return (
     <section className="flat-section">

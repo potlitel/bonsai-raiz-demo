@@ -123,88 +123,15 @@ body.bonsai-modal-open {
   backdrop-filter: none;
 }
 
-/* Botón Filtros con estado activo */
+/* Botón Filtros: reset de button para igualar el enlace del template */
 .wd-find-select .inner-group .box-filter .filter-advanced {
   border: 0;
   padding: 0;
   background-color: transparent;
   cursor: pointer;
-  transition: color 0.3s ease;
 }
 
-.wd-find-select .inner-group .box-filter .filter-advanced:hover,
-.wd-find-select .inner-group .box-filter .filter-advanced.is-active {
-  color: #ED2027;
-}
-
-/* Barra superior sin esquinas inferiores cuando el panel está abierto */
-.flat-tab-form.bonsai-search-open .wd-find-select {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-/* Panel de filtros avanzados acoplado bajo la barra (patrón Advanced de Homzen) */
-.wd-search-form.bonsai-advanced-panel {
-  display: none;
-  position: relative;
-  z-index: 9;
-  width: 100%;
-  opacity: 1;
-  visibility: visible;
-  margin-top: 0;
-  padding: 24px 20px 26px;
-  background-color: #ffffff;
-  border: 1px solid #e4e4e4;
-  border-top: 1px solid #e4e4e4;
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 18px 32px rgba(22, 30, 45, 0.12);
-  transition: none;
-}
-
-.wd-search-form.bonsai-advanced-panel.is-open {
-  display: block;
-}
-
-.wd-search-form.bonsai-advanced-panel .group-box {
-  gap: 40px;
-}
-
-.wd-search-form.bonsai-advanced-panel .group-price {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 0;
-}
-
-.wd-search-form.bonsai-advanced-panel .group-price.bonsai-price-single {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-}
-
-.bonsai-advanced-panel .box-title-price {
-  flex-wrap: wrap;
-  row-gap: 4px;
-  margin-bottom: 16px;
-}
-
-.bonsai-advanced-panel .box-title-price .title-price {
-  color: #64748b;
-}
-
-.bonsai-advanced-panel .caption-price {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: baseline;
-  color: #64748b;
-  font-size: 14px;
-  line-height: 24px;
-}
-
-.bonsai-advanced-panel .bonsai-price-value {
-  color: #0f172a;
-  font-weight: 600;
-}
-
-/* Selects nativos estilizados dentro del buscador */
+/* Selects nativos de la barra del buscador */
 .bonsai-select {
   width: 100%;
   border: 0;
@@ -222,29 +149,75 @@ body.bonsai-modal-open {
   outline: none;
 }
 
-.wd-search-form .bonsai-select {
-  font-size: 16px;
-  line-height: 26px;
-  font-weight: 500;
+/* Selects nativos del panel Advanced con la apariencia de .nice-select de Homzen */
+.wd-search-form .bonsai-select-wrap {
+  position: relative;
 }
 
-/* Rango de precio nativo con doble pulgar superpuesto (estilo Homzen) */
+.wd-search-form .bonsai-select-wrap .bonsai-select {
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 9px 40px 9px 12px;
+  border: 1px solid #e4e4e4;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #161e2d;
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  outline: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-transition: all linear 0.2s;
+  transition: all linear 0.2s;
+}
+
+.wd-search-form .bonsai-select-wrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 8px;
+  height: 8px;
+  margin-top: -6px;
+  border-bottom: 1.7px solid #161e2d;
+  border-right: 1.7px solid #161e2d;
+  pointer-events: none;
+  -webkit-transform-origin: 66% 66%;
+  transform-origin: 66% 66%;
+  -webkit-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+
+/* Rango nativo con doble pulgar superpuesto (espejo del noUiSlider de Homzen) */
 .bonsai-range {
   position: relative;
-  height: 24px;
-  padding: 0 11px;
+  height: 4px;
+}
+
+.bonsai-range-track {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  bottom: 0;
+  left: 0;
 }
 
 .bonsai-range input[type="range"] {
   position: absolute;
-  left: 11px;
-  top: 0;
-  width: calc(100% - 22px);
+  top: 50%;
+  left: 0;
+  width: 100%;
   height: 24px;
   margin: 0;
   padding: 0;
   background: transparent;
   pointer-events: none;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
   -webkit-appearance: none;
   appearance: none;
 }
@@ -255,67 +228,47 @@ body.bonsai-modal-open {
 
 .bonsai-range input[type="range"]::-moz-range-track {
   height: 4px;
-  background-color: #161e2d;
-  border-radius: 999px;
+  border: 0;
+  background-color: transparent;
 }
 
 .bonsai-range input[type="range"]::-webkit-slider-runnable-track {
   height: 4px;
-  background-color: #161e2d;
-  border-radius: 999px;
+  border: 0;
+  background-color: transparent;
 }
 
 .bonsai-range input[type="range"]::-moz-range-thumb {
   pointer-events: auto;
   box-sizing: border-box;
-  width: 20px;
-  height: 20px;
-  border: 3px solid #161e2d;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #161e2d;
   border-radius: 50%;
   background-color: #ffffff;
-  box-shadow: 0 1px 4px rgba(22, 30, 45, 0.2);
   cursor: pointer;
 }
 
 .bonsai-range input[type="range"]::-webkit-slider-thumb {
   pointer-events: auto;
-  -webkit-appearance: none;
-  appearance: none;
   box-sizing: border-box;
-  width: 20px;
-  height: 20px;
-  margin-top: -8px;
-  border: 3px solid #161e2d;
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border: 2px solid #161e2d;
   border-radius: 50%;
   background-color: #ffffff;
-  box-shadow: 0 1px 4px rgba(22, 30, 45, 0.2);
   cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.bonsai-range input[type="range"]:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgba(237, 32, 39, 0.25);
 }
 
 .bonsai-range input[type="range"]:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 4px rgba(237, 32, 39, 0.25);
-}
-
-.bonsai-range-limits {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 4px;
-  color: #64748b;
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 500;
-}
-
-@media only screen and (max-width: 767px) {
-  .wd-search-form.bonsai-advanced-panel {
-    padding: 20px 20px 22px;
-  }
-
-  .wd-search-form.bonsai-advanced-panel .group-price {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
 }
 
 /* Logotipos textuales de partners (sustituyen los SVG del template) */
