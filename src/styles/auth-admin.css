@@ -65,6 +65,9 @@
 }
 
 .bonsai-password-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   position: absolute;
   top: 50%;
   right: 6px;
@@ -107,50 +110,599 @@
   text-align: center;
 }
 
-/* Login / registro -------------------------------------------------- */
+/* Login / registro (premium) --------------------------------------- */
+.bonsai-auth-page {
+  position: relative;
+  overflow: hidden;
+}
+
+.bonsai-auth-page .container {
+  position: relative;
+  z-index: 1;
+}
+
+.bonsai-auth-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.bonsai-auth-blob.is-one {
+  width: 460px;
+  height: 460px;
+  top: -160px;
+  left: -120px;
+  background: radial-gradient(circle in oklab, rgba(46, 125, 70, 0.34), transparent 70%);
+}
+
+.bonsai-auth-blob.is-two {
+  width: 520px;
+  height: 520px;
+  top: 8%;
+  right: -180px;
+  background: radial-gradient(circle in oklab, rgba(237, 32, 39, 0.22), transparent 70%);
+}
+
+.bonsai-auth-blob.is-three {
+  width: 380px;
+  height: 380px;
+  bottom: -180px;
+  left: 38%;
+  background: radial-gradient(circle in oklab, rgba(232, 161, 58, 0.26), transparent 70%);
+}
+
 .bonsai-auth-header {
-  margin-bottom: 32px;
+  margin-bottom: 28px;
+}
+
+.bonsai-auth-subtitle {
+  margin-top: 10px;
+  color: #5c6368;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.bonsai-auth-gradient-text {
+  background: linear-gradient(90deg, #ED2027, #e8a13a);
+  background: linear-gradient(in oklab, #ED2027, #e8a13a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .bonsai-auth-box {
-  max-width: 520px;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  max-width: 1020px;
   margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e9e3d8;
+  border-radius: 24px;
+  background-color: #ffffff;
+  box-shadow:
+    0 24px 60px rgba(22, 30, 45, 0.16),
+    0 4px 16px rgba(22, 30, 45, 0.08);
+}
+
+.bonsai-auth-visual {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  background-color: #161e2d;
+}
+
+.bonsai-auth-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bonsai-auth-visual-overlay {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  height: 100%;
+  min-height: 520px;
+  padding: 32px;
+  background: linear-gradient(to top, rgba(10, 16, 26, 0.94) 0%, rgba(10, 16, 26, 0.78) 34%, rgba(10, 16, 26, 0.32) 64%, rgba(10, 16, 26, 0) 100%);
+  background: linear-gradient(to top in oklab, rgba(10, 16, 26, 0.94) 0%, rgba(10, 16, 26, 0.78) 34%, rgba(10, 16, 26, 0.32) 64%, rgba(10, 16, 26, 0) 100%);
+  color: #ffffff;
+}
+
+.bonsai-auth-visual-brand {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #ffd2c2;
+  text-shadow: 0 1px 8px rgba(10, 16, 26, 0.45);
+}
+
+.bonsai-auth-visual-title {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.bonsai-auth-visual-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.bonsai-auth-visual-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bonsai-auth-visual-list .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: color-mix(in oklab, #ffffff 16%, transparent);
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.bonsai-auth-visual-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.bonsai-auth-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1px solid color-mix(in oklab, #ffffff 35%, transparent);
+  border-radius: 999px;
+  background-color: color-mix(in oklab, #ffffff 14%, transparent);
+  backdrop-filter: blur(6px);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.bonsai-auth-motion-toggle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in oklab, #ffffff 40%, transparent);
+  border-radius: 999px;
+  background-color: color-mix(in oklab, #0a101a 72%, transparent);
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.3s ease;
+}
+
+.bonsai-auth-motion-toggle:hover,
+.bonsai-auth-motion-toggle:focus-visible {
+  background-color: color-mix(in oklab, #0a101a 88%, transparent);
+}
+
+.bonsai-auth-panel {
+  padding: 36px 40px;
+  min-width: 0;
 }
 
 .bonsai-auth-tabs {
+  position: relative;
   display: flex;
-  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background-color: #f1eee6;
+}
+
+.bonsai-auth-tab-thumb {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / 2);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #161e2d, #243447);
+  background: linear-gradient(in oklab, #161e2d, #243447);
+  box-shadow: 0 6px 16px rgba(22, 30, 45, 0.35);
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.bonsai-auth-tabs[data-active='register'] .bonsai-auth-tab-thumb {
+  transform: translateX(100%);
 }
 
 .bonsai-auth-tab {
+  position: relative;
+  z-index: 1;
   flex: 1;
   padding: 12px 16px;
-  border: 1px solid #e4e4e4;
-  border-radius: 8px;
-  background-color: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   color: #161e2d;
   font-family: "Josefin Sans", sans-serif;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  transition: color 0.3s ease;
 }
 
 .bonsai-auth-tab:hover,
 .bonsai-auth-tab:focus-visible {
-  border-color: #161e2d;
+  color: #ED2027;
 }
 
 .bonsai-auth-tab.is-active {
-  border-color: #161e2d;
-  background-color: #161e2d;
   color: #ffffff;
+}
+
+.bonsai-auth-tab.is-active:hover {
+  color: #ffffff;
+}
+
+.bonsai-auth-box .form-contact.style-1 {
+  border-radius: 10px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bonsai-auth-box .form-contact.style-1:focus-visible,
+.bonsai-auth-box .form-contact.style-1:focus {
+  border-color: #ED2027;
+  box-shadow: 0 0 0 4px color-mix(in oklab, #ED2027 16%, transparent);
+  outline: none;
+}
+
+.bonsai-auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ED2027, #c8102e);
+  background: linear-gradient(in oklab, #ED2027, #c8102e);
+  box-shadow: 0 12px 26px rgba(237, 32, 39, 0.32);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bonsai-auth-submit::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-180%) skewX(-20deg);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+.bonsai-auth-submit:hover:not(:disabled),
+.bonsai-auth-submit:focus-visible:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(237, 32, 39, 0.4);
+}
+
+.bonsai-auth-submit:hover:not(:disabled)::after {
+  transform: translateX(280%) skewX(-20deg);
+}
+
+.bonsai-password-strength {
+  margin: -4px 0 14px;
+}
+
+.bonsai-password-strength-track {
+  height: 8px;
+  border-radius: 999px;
+  background-color: #edeae2;
+  overflow: hidden;
+}
+
+.bonsai-password-strength-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.bonsai-password-strength-fill.is-weak {
+  background-color: #ED2027;
+}
+
+.bonsai-password-strength-fill.is-fair {
+  background-color: #e8a13a;
+}
+
+.bonsai-password-strength-fill.is-good {
+  background-color: #3d9970;
+}
+
+.bonsai-password-strength-fill.is-excellent {
+  background-color: #1d7a4f;
+}
+
+.bonsai-password-strength-label {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 19px;
+  color: #5c6368;
+}
+
+.bonsai-password-strength-label.is-weak {
+  color: #b4232a;
+}
+
+.bonsai-password-strength-label.is-fair {
+  color: #8a5a12;
+}
+
+.bonsai-password-strength-label.is-good {
+  color: #23704c;
+}
+
+.bonsai-password-strength-label.is-excellent {
+  color: #1d7a4f;
+  font-weight: 600;
 }
 
 .bonsai-demo-creds {
   padding-top: 16px;
   border-top: 1px solid #e4e4e4;
   text-align: center;
+}
+
+.bonsai-demo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.bonsai-demo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px dashed #b9b2a4;
+  border-radius: 999px;
+  background-color: #fbfaf7;
+  color: #161e2d;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.bonsai-demo-chip:hover,
+.bonsai-demo-chip:focus-visible {
+  border-color: #161e2d;
+  background-color: #161e2d;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.bonsai-auth-box :is(input, button, a) {
+  scroll-margin-top: 110px;
+  scroll-margin-bottom: 24px;
+}
+
+.bonsai-auth-page .bonsai-auth-tab:focus-visible,
+.bonsai-auth-page .bonsai-auth-motion-toggle:focus-visible,
+.bonsai-auth-page .bonsai-password-toggle:focus-visible,
+.bonsai-auth-page .bonsai-demo-chip:focus-visible,
+.bonsai-auth-page .bonsai-auth-submit:focus-visible {
+  outline: 2px solid #ED2027;
+  outline-offset: 2px;
+}
+
+/* Animaciones de entrada y ambiente (solo con motion permitido) */
+@media (prefers-reduced-motion: no-preference) {
+  .bonsai-auth-header {
+    animation: bonsai-auth-fade 0.6s ease both;
+  }
+
+  .bonsai-auth-box {
+    animation: bonsai-auth-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+
+  .bonsai-auth-form-swap {
+    animation: bonsai-auth-swap 0.45s ease both;
+  }
+
+  .bonsai-auth-blob.is-one {
+    animation: bonsai-auth-drift 14s ease-in-out infinite alternate;
+  }
+
+  .bonsai-auth-blob.is-two {
+    animation: bonsai-auth-drift 18s ease-in-out infinite alternate-reverse;
+  }
+
+  .bonsai-auth-blob.is-three {
+    animation: bonsai-auth-drift 16s ease-in-out infinite alternate;
+  }
+
+  .bonsai-auth-visual img {
+    animation: bonsai-auth-zoom 20s ease-in-out infinite alternate;
+  }
+
+  .bonsai-auth-chip {
+    animation: bonsai-auth-float 6s ease-in-out infinite alternate;
+  }
+
+  .bonsai-auth-chip:last-child {
+    animation-delay: 1.2s;
+  }
+}
+
+.bonsai-auth-page.is-motion-paused .bonsai-auth-blob,
+.bonsai-auth-page.is-motion-paused .bonsai-auth-visual img,
+.bonsai-auth-page.is-motion-paused .bonsai-auth-chip {
+  animation-play-state: paused;
+}
+
+/* Sin movimiento: quitar transiciones que desplacen o escalen */
+@media (prefers-reduced-motion: reduce) {
+  .bonsai-auth-tab-thumb,
+  .bonsai-auth-tab,
+  .bonsai-auth-submit,
+  .bonsai-auth-submit::after,
+  .bonsai-auth-motion-toggle,
+  .bonsai-password-toggle,
+  .bonsai-password-strength-fill,
+  .bonsai-demo-chip,
+  .bonsai-auth-box .form-contact.style-1 {
+    transition: none;
+  }
+
+  .bonsai-auth-submit:hover:not(:disabled),
+  .bonsai-auth-submit:focus-visible:not(:disabled),
+  .bonsai-demo-chip:hover,
+  .bonsai-demo-chip:focus-visible {
+    transform: none;
+  }
+
+  .bonsai-auth-submit:hover:not(:disabled)::after {
+    transform: translateX(-180%) skewX(-20deg);
+  }
+}
+
+@keyframes bonsai-auth-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bonsai-auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bonsai-auth-swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bonsai-auth-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(36px, 28px) scale(1.08);
+  }
+}
+
+@keyframes bonsai-auth-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes bonsai-auth-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  .bonsai-auth-box {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bonsai-auth-visual-overlay {
+    min-height: 0;
+    padding: 64px 24px 22px;
+    background: linear-gradient(to top, rgba(10, 16, 26, 0.92) 0%, rgba(10, 16, 26, 0.78) 45%, rgba(10, 16, 26, 0.62) 100%);
+    background: linear-gradient(to top in oklab, rgba(10, 16, 26, 0.92) 0%, rgba(10, 16, 26, 0.78) 45%, rgba(10, 16, 26, 0.62) 100%);
+  }
+
+  .bonsai-auth-visual {
+    min-height: 240px;
+  }
+
+  .bonsai-auth-visual img {
+    position: absolute;
+  }
+
+  .bonsai-auth-visual-title {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .bonsai-auth-panel {
+    padding: 28px 24px 32px;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .bonsai-auth-visual {
+    min-height: 200px;
+  }
+
+  .bonsai-auth-visual-overlay {
+    padding: 64px 20px 18px;
+    gap: 10px;
+  }
+
+  .bonsai-auth-visual-list {
+    display: none;
+  }
+
+  .bonsai-auth-panel {
+    padding: 24px 18px 28px;
+  }
 }
 
 /* Checkout ---------------------------------------------------------- */

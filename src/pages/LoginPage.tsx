@@ -9,6 +9,26 @@ import { useToast } from '../state/ToastContext';
 
 type Tab = 'login' | 'register';
 
+interface PasswordStrength {
+  score: 0 | 1 | 2 | 3 | 4;
+  label: string;
+  className: string;
+}
+
+function passwordStrength(password: string): PasswordStrength {
+  if (!password) return { score: 0, label: 'Escribí una contraseña de al menos 8 caracteres.', className: '' };
+  let score = 0;
+  if (password.length >= 8) score += 1;
+  if (password.length >= 12) score += 1;
+  if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score += 1;
+  if (/\d/.test(password) && /[^A-Za-z0-9]/.test(password)) score += 1;
+  if (score === 0) return { score: 0, label: 'Muy débil: usá al menos 8 caracteres.', className: 'is-weak' };
+  if (score === 1) return { score: 1, label: 'Débil: agregá mayúsculas, números o símbolos.', className: 'is-weak' };
+  if (score === 2) return { score: 2, label: 'Regular: sumá un símbolo para reforzarla.', className: 'is-fair' };
+  if (score === 3) return { score: 3, label: 'Buena contraseña.', className: 'is-good' };
+  return { score: 4, label: 'Excelente contraseña.', className: 'is-excellent' };
+}
+
 interface FieldErrors {
   name?: string;
   email?: string;
@@ -61,6 +81,7 @@ function PasswordField({
           aria-pressed={visible}
           onClick={() => setVisible((current) => !current)}
         >
+          <span className={`icon ${visible ? 'icon-eye-off' : 'icon-eye'}`} aria-hidden="true" />
           {visible ? 'Ocultar' : 'Mostrar'}
         </button>
       </div>
@@ -90,6 +111,16 @@ export function LoginPage() {
   const [confirm, setConfirm] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
+
+  const fillDemo = (demoEmail: string, demoPassword: string) => {
+    setTab('login');
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    setErrors({});
+  };
+
+  const strength = passwordStrength(password);
 
   useEffect(() => {
     document.title = `Entrar — ${settings.name}`;
@@ -150,15 +181,72 @@ export function LoginPage() {
   };
 
   return (
-    <section className="flat-section bonsai-auth-page">
+    <section
+      className={`flat-section bonsai-auth-page${motionPaused ? ' is-motion-paused' : ''}`}
+    >
+      <span className="bonsai-auth-blob is-one" aria-hidden="true" />
+      <span className="bonsai-auth-blob is-two" aria-hidden="true" />
+      <span className="bonsai-auth-blob is-three" aria-hidden="true" />
       <div className="container">
         <div className="text-center bonsai-auth-header">
           <div className="text-subtitle text-primary">Cuenta</div>
-          <h1 className="mt-4">Entrar a tu cuenta</h1>
+          <h1 className="mt-4">
+            Entrar a tu <span className="bonsai-auth-gradient-text">cuenta</span>
+          </h1>
+          <p className="bonsai-auth-subtitle">
+            Accedé a tus pedidos, favoritos y al checkout en segundos.
+          </p>
         </div>
 
         <div className="flat-account bg-surface bonsai-auth-box">
-          <div className="bonsai-auth-tabs" role="tablist" aria-label="Acceso a la cuenta">
+          <aside className="bonsai-auth-visual">
+            <img
+              src="/images/bonsai/bosque-zelkova.jpg"
+              alt="Bosque de zelkovas sobre bandeja ovalada de cerámica"
+            />
+            <div className="bonsai-auth-visual-overlay">
+              <p className="bonsai-auth-visual-brand">{settings.name}</p>
+              <h2 className="bonsai-auth-visual-title">Tu rincón verde, a un paso</h2>
+              <ul className="bonsai-auth-visual-list">
+                <li>
+                  <span className="icon icon-guarantee" aria-hidden="true" />
+                  Envío protegido, puerta a puerta
+                </li>
+                <li>
+                  <span className="icon icon-package" aria-hidden="true" />
+                  Embalaje pensado para cada especie
+                </li>
+                <li>
+                  <span className="icon icon-support" aria-hidden="true" />
+                  Asesoría de cuidados incluida
+                </li>
+              </ul>
+              <div className="bonsai-auth-visual-chips">
+                <span className="bonsai-auth-chip">
+                  <span className="icon icon-star" aria-hidden="true" /> 4.8 · +120 reseñas
+                </span>
+                <span className="bonsai-auth-chip">
+                  <span className="icon icon-heart" aria-hidden="true" /> Favoritos en tu cuenta
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="bonsai-auth-motion-toggle"
+              onClick={() => setMotionPaused((current) => !current)}
+            >
+              {motionPaused ? 'Reanudar animación' : 'Pausar animación'}
+            </button>
+          </aside>
+
+          <div className="bonsai-auth-panel">
+          <div
+            className="bonsai-auth-tabs"
+            role="tablist"
+            aria-label="Acceso a la cuenta"
+            data-active={tab}
+          >
+            <span className="bonsai-auth-tab-thumb" aria-hidden="true" />
             <button
               type="button"
               role="tab"
@@ -185,9 +273,15 @@ export function LoginPage() {
             </button>
           </div>
 
+          <div key={tab} className="bonsai-auth-form-swap">
           <h2 className="title text-center mt-20">
-            {tab === 'login' ? 'Iniciar sesión' : 'Crear cuenta'}
+            {tab === 'login' ? 'Qué bueno verte de nuevo' : 'Creá tu cuenta en segundos'}
           </h2>
+          <p className="text-center caption-1 text-variant-1 mt-8">
+            {tab === 'login'
+              ? 'Iniciá sesión para continuar con tu compra y seguir tus pedidos.'
+              : 'Registrate gratis y fusionamos tu carrito de invitado automáticamente.'}
+          </p>
 
           <p className="bonsai-demo-notice mt-12" role="note">
             Login local de demostración: tus datos quedan solo en este navegador (IndexedDB) y
@@ -241,7 +335,7 @@ export function LoginPage() {
                 id="auth-email"
                 name="email"
                 type="email"
-                autoComplete="email"
+                autoComplete="username"
                 className="form-contact style-1"
                 placeholder="tu@correo.demo"
                 value={email}
@@ -267,6 +361,20 @@ export function LoginPage() {
             />
 
             {tab === 'register' && (
+              <div className="bonsai-password-strength" aria-live="polite">
+                <div className="bonsai-password-strength-track">
+                  <div
+                    className={`bonsai-password-strength-fill ${strength.className}`}
+                    style={{ width: `${strength.score * 25}%` }}
+                  />
+                </div>
+                <p className={`bonsai-password-strength-label ${strength.className}`}>
+                  {strength.label}
+                </p>
+              </div>
+            )}
+
+            {tab === 'register' && (
               <PasswordField
                 id="auth-confirm"
                 label="Repite la contraseña"
@@ -280,23 +388,43 @@ export function LoginPage() {
 
             <button
               type="submit"
-              className="tf-btn primary w-100 mt-12"
+              className="tf-btn primary w-100 mt-12 bonsai-auth-submit"
               disabled={submitting || !cryptoAvailable}
               aria-busy={submitting}
             >
-              {submitting
-                ? 'Un momento…'
-                : tab === 'login'
-                  ? 'Iniciar sesión'
-                  : 'Crear cuenta'}
+              <span>
+                {submitting
+                  ? 'Un momento…'
+                  : tab === 'login'
+                    ? 'Iniciar sesión'
+                    : 'Crear cuenta'}
+              </span>
+              <span className="icon icon-arrow-right2" aria-hidden="true" />
             </button>
           </form>
+          </div>
 
           <div className="bonsai-demo-creds mt-20">
-            <p className="caption-1 text-variant-1">
-              <span className="fw-5 text-black">Cuentas demo:</span> admin@bonsai.local /
-              Admin1234! · cliente@bonsai.local / Cliente1234!
-            </p>
+            <p className="caption-1 text-variant-1">Cuentas demo · tocá para autocompletar</p>
+            <div className="bonsai-demo-chips">
+              <button
+                type="button"
+                className="bonsai-demo-chip"
+                onClick={() => fillDemo('admin@bonsai.local', 'Admin1234!')}
+              >
+                <span className="icon icon-lockbox" aria-hidden="true" />
+                Admin · admin@bonsai.local
+              </button>
+              <button
+                type="button"
+                className="bonsai-demo-chip"
+                onClick={() => fillDemo('cliente@bonsai.local', 'Cliente1234!')}
+              >
+                <span className="icon icon-lockbox" aria-hidden="true" />
+                Cliente · cliente@bonsai.local
+              </button>
+            </div>
+          </div>
           </div>
         </div>
       </div>
