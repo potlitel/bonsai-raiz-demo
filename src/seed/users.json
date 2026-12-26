@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Admin Demo",
+    "email": "admin@bonsai.local",
+    "password": "Admin1234!",
+    "role": "admin"
+  },
+  {
+    "name": "Cliente Demo",
+    "email": "cliente@bonsai.local",
+    "password": "Cliente1234!",
+    "role": "customer"
+  }
+]

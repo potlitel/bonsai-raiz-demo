@@ -33,6 +33,7 @@ interface StoreContextValue {
   content: HomeContent | null;
   settings: Settings;
   repositories: BoundRepositories | null;
+  db: IDBDatabase | null;
   retry: () => void;
 }
 
@@ -46,6 +47,7 @@ interface StoreState {
   content: HomeContent | null;
   settings: Settings | null;
   repositories: BoundRepositories | null;
+  db: IDBDatabase | null;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -62,13 +64,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     content: null,
     settings: null,
     repositories: null,
+    db: null,
   });
 
   useEffect(() => {
     let cancelled = false;
     let db: IDBDatabase | null = null;
 
-    setState((previous) => ({ ...previous, status: 'loading', error: null, repositories: null }));
+    setState((previous) => ({
+      ...previous,
+      status: 'loading',
+      error: null,
+      repositories: null,
+      db: null,
+    }));
 
     const load = async () => {
       try {
@@ -104,6 +113,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           content: content ?? null,
           settings,
           repositories,
+          db,
         });
       } catch (error) {
         if (cancelled) {
@@ -122,6 +132,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
               ? error.message
               : 'Error desconocido al abrir el almacenamiento local.',
           repositories: null,
+          db: null,
         }));
       }
     };
@@ -151,6 +162,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       content: state.content,
       settings: state.settings ?? DEFAULT_SETTINGS,
       repositories: state.repositories,
+      db: state.db,
       retry,
     }),
     [state, retry],

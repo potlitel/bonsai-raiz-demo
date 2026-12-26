@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState, type FormEvent, type MouseEvent } from 'react';
-import { Link, useLocation } from 'react-router';
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { useBodyMenuClass, useScrolled } from '../hooks/useUi';
 import { useCart } from '../state/CartContext';
 import { useFavorites } from '../state/FavoritesContext';
+import { useAuth } from '../state/AuthContext';
 import { useStore } from '../state/StoreContext';
-import { Modal } from './Modal';
 
 const NAV_ITEMS = [
   { label: 'Inicio', to: '/' },
@@ -14,20 +14,21 @@ const NAV_ITEMS = [
   { label: 'Contacto', to: '/#contacto' },
 ];
 
-type ModalKind = 'login' | 'register' | null;
-
-function preventSubmit(event: FormEvent<HTMLFormElement>): void {
-  event.preventDefault();
-}
-
 export function Header() {
   const { settings } = useStore();
   const { count: cartCount } = useCart();
   const { count: favoritesCount } = useFavorites();
   const location = useLocation();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [modal, setModal] = useState<ModalKind>(null);
   const scrolled = useScrolled(0);
+
+  const handleLogout = useCallback(async () => {
+    setMenuOpen(false);
+    await logout();
+    navigate('/');
+  }, [logout, navigate]);
 
   useBodyMenuClass(menuOpen);
 
@@ -45,17 +46,6 @@ export function Header() {
   }, [menuOpen]);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
-  const closeModal = useCallback(() => setModal(null), []);
-  const openLogin = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    setMenuOpen(false);
-    setModal('login');
-  }, []);
-  const openRegister = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    setMenuOpen(false);
-    setModal('register');
-  }, []);
 
   return (
     <header className={`main-header fixed-header${scrolled ? ' is-fixed' : ''}`}>
@@ -115,19 +105,45 @@ export function Header() {
               </div>
               <div className="header-account">
                 <div className="register">
-                  <ul className="d-flex">
-                    <li>
-                      <a href="#modalLogin" onClick={openLogin}>
-                        Entrar
-                      </a>
-                    </li>
-                    <li>/</li>
-                    <li>
-                      <a href="#modalRegister" onClick={openRegister}>
-                        Registro
-                      </a>
-                    </li>
-                  </ul>
+                  {user ? (
+                    <ul className="d-flex">
+                      <li>
+                        <Link to="/cuenta" onClick={closeMenu} title="Mi cuenta">
+                          {user.name}
+                        </Link>
+                      </li>
+                      {user.role === 'admin' && (
+                        <>
+                          <li>/</li>
+                          <li>
+                            <Link to="/admin" onClick={closeMenu}>
+                              Admin
+                            </Link>
+                          </li>
+                        </>
+                      )}
+                      <li>/</li>
+                      <li>
+                        <button type="button" className="bonsai-header-logout" onClick={handleLogout}>
+                          Salir
+                        </button>
+                      </li>
+                    </ul>
+                  ) : (
+                    <ul className="d-flex">
+                      <li>
+                        <Link to="/entrar" onClick={closeMenu}>
+                          Entrar
+                        </Link>
+                      </li>
+                      <li>/</li>
+                      <li>
+                        <Link to="/entrar?tab=registro" onClick={closeMenu}>
+                          Registro
+                        </Link>
+                      </li>
+                    </ul>
+                  )}
                 </div>
                 <div className="flat-bt-top">
                   <Link className="tf-btn primary" to="/catalogo">
@@ -182,13 +198,35 @@ export function Header() {
           </div>
           <div className="bottom-canvas">
             <div className="login-box flex align-items-center">
-              <a href="#modalLogin" onClick={openLogin}>
-                Entrar
-              </a>
-              <span>/</span>
-              <a href="#modalRegister" onClick={openRegister}>
-                Registro
-              </a>
+              {user ? (
+                <>
+                  <Link to="/cuenta" onClick={closeMenu}>
+                    {user.name}
+                  </Link>
+                  {user.role === 'admin' && (
+                    <>
+                      <span>/</span>
+                      <Link to="/admin" onClick={closeMenu}>
+                        Admin
+                      </Link>
+                    </>
+                  )}
+                  <span>/</span>
+                  <button type="button" className="bonsai-header-logout" onClick={handleLogout}>
+                    Cerrar sesión
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link to="/entrar" onClick={closeMenu}>
+                    Entrar
+                  </Link>
+                  <span>/</span>
+                  <Link to="/entrar?tab=registro" onClick={closeMenu}>
+                    Registro
+                  </Link>
+                </>
+              )}
             </div>
             <div className="menu-outer">
               <ul className="navigation clearfix">
@@ -210,171 +248,6 @@ export function Header() {
         </nav>
       </div>
 
-      <Modal open={modal === 'login'} id="modalLogin" titleId="modalLoginTitle" onClose={closeModal}>
-        <div className="flat-account bg-surface">
-          <h3 className="title text-center" id="modalLoginTitle">
-            Iniciar sesión
-          </h3>
-          <span
-            className="close-modal icon-close2"
-            role="button"
-            tabIndex={0}
-            aria-label="Cerrar"
-            onClick={closeModal}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' || event.key === ' ' || event.key === 'Escape') {
-                event.preventDefault();
-                closeModal();
-              }
-            }}
-          />
-          <form onSubmit={preventSubmit} noValidate>
-            <fieldset className="box-fieldset">
-              <label htmlFor="login-name">
-                Nombre o correo<span>*</span>:
-              </label>
-              <input
-                id="login-name"
-                name="name"
-                type="text"
-                autoComplete="username"
-                className="form-contact style-1"
-                placeholder="tu@correo.demo"
-              />
-            </fieldset>
-            <div className="box-fieldset">
-              <label htmlFor="login-pass">
-                Contraseña<span>*</span>:
-              </label>
-              <div className="box-password">
-                <input
-                  id="login-pass"
-                  name="password"
-                  type="password"
-                  autoComplete="current-password"
-                  className="form-contact style-1 password-field"
-                  placeholder="Contraseña"
-                />
-              </div>
-            </div>
-            <button type="submit" className="tf-btn primary w-100">
-              Entrar
-            </button>
-            <p className="mt-12 text-variant-1 text-center noti">
-              El inicio de sesión completo llega en la Fase 3.
-            </p>
-            <div className="mt-12 text-variant-1 text-center noti">
-              ¿Aún no tienes cuenta?{' '}
-              <a
-                href="#modalRegister"
-                className="text-black fw-5"
-                onClick={(event) => {
-                  event.preventDefault();
-                  setModal('register');
-                }}
-              >
-                Regístrate
-              </a>
-            </div>
-          </form>
-        </div>
-      </Modal>
-
-      <Modal
-        open={modal === 'register'}
-        id="modalRegister"
-        titleId="modalRegisterTitle"
-        onClose={closeModal}
-      >
-        <div className="flat-account bg-surface">
-          <h3 className="title text-center" id="modalRegisterTitle">
-            Registro
-          </h3>
-          <span
-            className="close-modal icon-close2"
-            role="button"
-            tabIndex={0}
-            aria-label="Cerrar"
-            onClick={closeModal}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' || event.key === ' ' || event.key === 'Escape') {
-                event.preventDefault();
-                closeModal();
-              }
-            }}
-          />
-          <form onSubmit={preventSubmit} noValidate>
-            <fieldset className="box-fieldset">
-              <label htmlFor="register-name">
-                Nombre o correo<span>*</span>:
-              </label>
-              <input
-                id="register-name"
-                name="name"
-                type="text"
-                autoComplete="username"
-                className="form-contact style-1"
-                placeholder="tu@correo.demo"
-              />
-            </fieldset>
-            <fieldset className="box-fieldset">
-              <label htmlFor="register-pass">
-                Contraseña<span>*</span>:
-              </label>
-              <div className="box-password">
-                <input
-                  id="register-pass"
-                  name="password"
-                  type="password"
-                  autoComplete="new-password"
-                  className="form-contact style-1 password-field"
-                  placeholder="Contraseña"
-                />
-              </div>
-            </fieldset>
-            <div className="box-fieldset">
-              <label htmlFor="register-confirm">
-                Repite la contraseña<span>*</span>:
-              </label>
-              <div className="box-password">
-                <input
-                  id="register-confirm"
-                  name="confirm"
-                  type="password"
-                  autoComplete="new-password"
-                  className="form-contact style-1 password-field2"
-                  placeholder="Contraseña"
-                />
-              </div>
-            </div>
-            <fieldset className="d-flex align-items-center gap-6">
-              <input type="checkbox" className="tf-checkbox style-2" id="cb-register-terms" />
-              <label htmlFor="cb-register-terms" className="caption-1 text-variant-1">
-                Acepto los <span className="fw-5 text-black">términos de uso</span>
-              </label>
-            </fieldset>
-            <button type="submit" className="tf-btn primary w-100">
-              Registrarse
-            </button>
-            <p className="mt-12 text-variant-1 text-center noti">
-              El registro completo llega en la Fase 3.
-            </p>
-            <div className="mt-12 text-variant-1 text-center noti">
-              ¿Ya tienes cuenta?{' '}
-              <a
-                href="#modalLogin"
-                className="text-black fw-5"
-                onClick={(event) => {
-                  event.preventDefault();
-                  setModal('login');
-                }}
-              >
-                Inicia sesión
-              </a>
-            </div>
-          </form>
-        </div>
-      </Modal>
     </header>
   );
 }

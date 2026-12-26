@@ -5,12 +5,11 @@ import { formatUsd } from '../lib/format';
 import { DEFAULT_PRODUCT_IMAGE, productImage } from '../lib/product';
 import { useCart, type CartItem } from '../state/CartContext';
 import { useStore } from '../state/StoreContext';
-import { useToast } from '../state/ToastContext';
+
 
 export function CartPage() {
   const { items, count, subtotalCents, loading, error, setQty, remove } = useCart();
   const { settings } = useStore();
-  const { toast } = useToast();
 
   useEffect(() => {
     document.title = `Carrito — ${settings.name}`;
@@ -215,15 +214,9 @@ export function CartPage() {
                 Los importes están en dólares y se calculan en centavos. El pago es simulado en
                 esta demo.
               </p>
-              <button
-                type="button"
-                className="tf-btn primary bonsai-cart-summary-cta"
-                onClick={() =>
-                  toast.info('El checkout estará disponible en la próxima fase del demo.')
-                }
-              >
+              <Link to="/checkout" className="tf-btn primary bonsai-cart-summary-cta">
                 Ir al checkout
-              </button>
+              </Link>
               <Link to="/catalogo" className="bonsai-cart-continue">
                 Seguir explorando bonsáis
               </Link>

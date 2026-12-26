@@ -159,3 +159,68 @@ export interface MetaRecord<T = unknown> {
   key: string;
   value: T;
 }
+
+export type UserRole = 'customer' | 'admin';
+
+export interface UserRecord {
+  id: string;
+  name: string;
+  email: string;
+  passHash: string;
+  salt: string;
+  role: UserRole;
+  createdAt: string;
+}
+
+export interface SessionRecord {
+  userId: string;
+  createdAt: string;
+}
+
+export interface CouponRecord {
+  code: string;
+  type: 'percent';
+  value: number;
+  active: boolean;
+}
+
+export type ShippingMethodId = 'standard' | 'express';
+
+export interface ShippingAddress {
+  name: string;
+  email: string;
+  phone: string;
+  street: string;
+  city: string;
+  postalCode: string;
+  country: string;
+}
+
+export type OrderStatus = 'pendiente' | 'confirmado' | 'enviado' | 'entregado' | 'cancelado';
+
+export interface OrderItemSnapshot {
+  productId: string;
+  name: string;
+  slug: string;
+  image: string;
+  priceCents: number;
+  qty: number;
+}
+
+export interface OrderRecord {
+  id: string;
+  ownerId: string;
+  status: OrderStatus;
+  items: OrderItemSnapshot[];
+  subtotalCents: number;
+  discountCents: number;
+  shippingCents: number;
+  totalCents: number;
+  shippingMethod: ShippingMethodId;
+  couponCode?: string;
+  paymentMethod: 'simulado';
+  shippingAddress: ShippingAddress;
+  customerName: string;
+  customerEmail: string;
+  createdAt: string;
+}

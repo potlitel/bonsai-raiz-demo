@@ -8,8 +8,8 @@ import {
   type ReactNode,
 } from 'react';
 import type { CartItemRecord, Product } from '../types';
+import { useAuth } from './AuthContext';
 import { commerceErrorMessage } from './commerceError';
-import { ACTIVE_OWNER_ID } from './owner';
 import { useStore } from './StoreContext';
 import { useToast } from './ToastContext';
 
@@ -34,6 +34,7 @@ interface CartContextValue {
   add: (productId: string, qty?: number) => Promise<CartItemRecord>;
   setQty: (productId: string, qty: number) => Promise<void>;
   remove: (productId: string) => Promise<void>;
+  refresh: () => Promise<void>;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -52,6 +53,7 @@ function upsertRecord(records: CartItemRecord[], record: CartItemRecord): CartIt
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const { status, products, repositories } = useStore();
+  const { owner: activeOwner } = useAuth();
   const { toast } = useToast();
   const [records, setRecords] = useState<CartItemRecord[]>([]);
   const [loadingRecords, setLoadingRecords] = useState(true);
@@ -72,7 +74,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setError(null);
 
     repositories.cart
-      .listByOwner(ACTIVE_OWNER_ID)
+      .listByOwner(activeOwner)
       .then((loaded) => {
         if (cancelled) return;
         setRecords(loaded);
@@ -88,7 +90,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [status, repositories]);
+  }, [status, repositories, activeOwner]);
 
   const productById = useMemo(
     () => new Map(products.map((product) => [product.id, product])),
@@ -121,6 +123,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [items],
   );
 
+  const refresh = useCallback(async () => {
+    if (!repositories) return;
+    setLoadingRecords(true);
+    try {
+      const loaded = await repositories.cart.listByOwner(activeOwner);
+      setRecords(loaded);
+      setError(null);
+    } catch (loadError) {
+      setError(commerceErrorMessage(loadError, 'No se pudo cargar el carrito.'));
+    } finally {
+      setLoadingRecords(false);
+    }
+  }, [repositories, activeOwner]);
+
   const requireRepositories = useCallback(() => {
     if (!repositories) {
       const unavailable = new Error('El almacenamiento local aún no está listo. Intenta nuevamente.');
@@ -142,7 +158,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         throw new Error('El almacenamiento local aún no está listo. Intenta nuevamente.');
       }
       try {
-        const record = await repos.cart.add(ACTIVE_OWNER_ID, productId, qty);
+        const record = await repos.cart.add(activeOwner, productId, qty);
         setRecords((previous) => upsertRecord(previous, record));
         return record;
       } catch (mutationError) {
@@ -152,7 +168,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         throw mutationError;
       }
     },
-    [requireRepositories, toast],
+    [requireRepositories, toast, activeOwner],
   );
 
   const setQty = useCallback(
@@ -167,8 +183,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         throw new Error('El almacenamiento local aún no está listo. Intenta nuevamente.');
       }
       try {
-        const record = await repos.cart.setQty(ACTIVE_OWNER_ID, productId, qty);
-        const id = recordKey(ACTIVE_OWNER_ID, productId);
+        const record = await repos.cart.setQty(activeOwner, productId, qty);
+        const id = recordKey(activeOwner, productId);
         setRecords((previous) => {
           if (!record) return previous.filter((item) => item.id !== id);
           return upsertRecord(previous, record);
@@ -180,7 +196,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         throw mutationError;
       }
     },
-    [requireRepositories, toast],
+    [requireRepositories, toast, activeOwner],
   );
 
   const remove = useCallback(
@@ -190,8 +206,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         throw new Error('El almacenamiento local aún no está listo. Intenta nuevamente.');
       }
       try {
-        await repos.cart.remove(ACTIVE_OWNER_ID, productId);
-        const id = recordKey(ACTIVE_OWNER_ID, productId);
+        await repos.cart.remove(activeOwner, productId);
+        const id = recordKey(activeOwner, productId);
         setRecords((previous) => previous.filter((item) => item.id !== id));
       } catch (mutationError) {
         toast.error(
@@ -200,7 +216,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         throw mutationError;
       }
     },
-    [requireRepositories, toast],
+    [requireRepositories, toast, activeOwner],
   );
 
   const loading = status === 'loading' || loadingRecords;
@@ -215,8 +231,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       add,
       setQty,
       remove,
+      refresh,
     }),
-    [items, count, subtotalCents, loading, error, add, setQty, remove],
+    [items, count, subtotalCents, loading, error, add, setQty, remove, refresh],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

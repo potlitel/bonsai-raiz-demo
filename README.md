@@ -2,7 +2,7 @@
 
 Tienda demostrativa de bonsáis construida sobre el tema visual **Homzen** (copia fiel de estilos y markup), con datos 100 % locales en IndexedDB y sin backend. Este repositorio implementa la **Fase 0 (fundaciones)** del plan `docs/plan-bonsai-demo.md`; las fases 1–5 se agregan con los cambios OpenSpec de `openspec/changes/`.
 
-**Estado actual:** Fase 0 terminada (16/18 tareas). Las tareas 6.4 y 6.5 (deploy en Vercel) quedan postergadas al cierre de la Fase 5. El siguiente cambio a aplicar es `port-home-theme` (Fase 1).
+**Estado actual:** Fases 0–3 implementadas (fundaciones, home, catálogo/detalle/carrito y `checkout-account-admin`: cuenta demo, checkout simulado, pedidos y panel admin local). Las tareas 6.4 y 6.5 (deploy en Vercel) quedan postergadas al cierre de la Fase 5. El siguiente cambio a aplicar es `content-and-polish` (Fase 4).
 
 ## Requisitos
 
@@ -91,6 +91,22 @@ Object.defineProperty(window, 'indexedDB', { value: undefined, configurable: tru
 
 Al recargar (o ejecutar en consola tras borrar la propiedad) la app muestra el aviso en español con botón “Reintentar”.
 
+## Cuenta demo, checkout y admin (Fase 3)
+
+- **Entrar / registrarse:** `/entrar` (tabs «Iniciar sesión» / «Registro»). El login es **local y demostrativo**: verifica la contraseña con PBKDF2-SHA-256 (Web Crypto) contra el hash guardado en IndexedDB y persiste la sesión en `meta.session`. No hay servidor, recuperación de contraseña ni seguridad real; `crypto.subtle` requiere HTTPS o `http://localhost`.
+- **Cuentas demo sembradas:**
+
+  | Rol | Email | Contraseña |
+  | --- | --- | --- |
+  | Administrador | `admin@bonsai.local` | `Admin1234!` |
+  | Cliente | `cliente@bonsai.local` | `Cliente1234!` |
+
+- **Rutas protegidas:** `/cuenta`, `/checkout` y `/pedido/:id` requieren sesión (sin sesión redirigen a `/entrar?next=...` y vuelven tras el login). `/admin` requiere rol admin; un cliente ve «Acceso denegado». Al iniciar sesión, el carrito y los favoritos de invitado se fusionan con los de la cuenta (con tope de stock).
+- **Checkout simulado:** `/checkout` pide contacto, dirección y método de envío (**estándar 15,00 USD** / **exprés 30,00 USD**). El **cupón demo `BONSAI10`** descuenta el 10%. No se piden datos de tarjeta: el pago es simulado. Al confirmar se crea el pedido `BNS-XXXX` de forma atómica (valida y descuenta stock, guarda snapshot, vacía el carrito); la confirmación queda en `/pedido/BNS-XXXX` con botones para compartir el resumen por WhatsApp o email.
+- **Mi cuenta:** `/cuenta` muestra perfil, favoritos e historial de pedidos con estado.
+- **Panel admin:** `/admin` (solo admin) con tabs **Productos** (CRUD con validación de slug/precio/stock/categoría), **Pedidos** (cambiar estado; cancelar repone el stock y es terminal) y **Datos** («Restablecer datos demo» conservando usuarios y pedidos, y exportar/importar un respaldo JSON completo con validación; la sesión no viaja en el archivo).
+- **Limitaciones:** todo vive en el IndexedDB de **este navegador**: borrar datos del navegador, usar otro navegador/dispositivo o abrir en modo privado pierde cuentas, pedidos y carrito. Para volver al estado inicial: botón «Restablecer datos demo» en `/admin` → Datos, o eliminar la base (ver «Resetear IndexedDB» arriba) y recargar.
+
 ## Alcance de la Fase 0
 
 Incluido:
@@ -108,7 +124,7 @@ Pendiente o fuera de alcance (fases siguientes):
 - Deploy en Vercel: tareas 6.4 y 6.5, postergadas al cierre de la Fase 5
 - Fase 1 (`port-home-theme`): Home completa espejo (hero, tabs, sliders, testimonios, equipo, guías, partners), Swiper vendor, comportamientos nativos (preloader, header fijo, modales, animaciones), rutas provisionales `/catalogo` y `/guias`
 - Fase 2 (`catalog-detail-cart`): catálogo con filtros, detalle, favoritos, carrito, toasts
-- Fase 3 (`checkout-account-admin`): checkout, pedidos, login demo, admin local
+- Fase 3 (`checkout-account-admin`): implementada (cuenta demo, checkout/pedidos y admin local; ver la sección anterior)
 - Fase 4 (`content-and-polish`): guías, contacto/newsletter, banner de demo, SEO por ruta, accesibilidad, WebP y lazy
 - Fase 5 (`qa-deploy-commercial`): Playwright, Lighthouse, deploy de producción, guion comercial
 

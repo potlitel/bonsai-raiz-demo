@@ -8,8 +8,8 @@ import {
   type ReactNode,
 } from 'react';
 import type { FavoriteRecord } from '../types';
+import { useAuth } from './AuthContext';
 import { commerceErrorMessage } from './commerceError';
-import { ACTIVE_OWNER_ID } from './owner';
 import { useStore } from './StoreContext';
 import { useToast } from './ToastContext';
 
@@ -21,16 +21,18 @@ interface FavoritesContextValue {
   error: string | null;
   isFavorite: (productId: string) => boolean;
   toggle: (productId: string) => Promise<boolean>;
+  refresh: () => Promise<void>;
 }
 
 const FavoritesContext = createContext<FavoritesContextValue | null>(null);
 
-function recordId(productId: string): string {
-  return `${ACTIVE_OWNER_ID}:${productId}`;
+function recordId(owner: string, productId: string): string {
+  return `${owner}:${productId}`;
 }
 
 export function FavoritesProvider({ children }: { children: ReactNode }) {
   const { status, repositories } = useStore();
+  const { owner: activeOwner } = useAuth();
   const { toast } = useToast();
   const [favorites, setFavorites] = useState<FavoriteRecord[]>([]);
   const [loadingRecords, setLoadingRecords] = useState(true);
@@ -51,7 +53,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     setError(null);
 
     repositories.favorites
-      .listByOwner(ACTIVE_OWNER_ID)
+      .listByOwner(activeOwner)
       .then((loaded) => {
         if (cancelled) return;
         setFavorites(loaded);
@@ -67,7 +69,21 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [status, repositories]);
+  }, [status, repositories, activeOwner]);
+
+  const refresh = useCallback(async () => {
+    if (!repositories) return;
+    setLoadingRecords(true);
+    try {
+      const loaded = await repositories.favorites.listByOwner(activeOwner);
+      setFavorites(loaded);
+      setError(null);
+    } catch (loadError) {
+      setError(commerceErrorMessage(loadError, 'No se pudieron cargar los favoritos.'));
+    } finally {
+      setLoadingRecords(false);
+    }
+  }, [repositories, activeOwner]);
 
   const favoriteIds = useMemo(
     () => new Set(favorites.map((record) => record.productId)),
@@ -91,11 +107,11 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
         throw unavailable;
       }
       try {
-        const favorited = await repositories.favorites.toggle(ACTIVE_OWNER_ID, productId);
+        const favorited = await repositories.favorites.toggle(activeOwner, productId);
         if (favorited) {
           const record: FavoriteRecord = {
-            id: recordId(productId),
-            ownerId: ACTIVE_OWNER_ID,
+            id: recordId(activeOwner, productId),
+            ownerId: activeOwner,
             productId,
             addedAt: new Date().toISOString(),
           };
@@ -114,7 +130,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
         throw mutationError;
       }
     },
-    [repositories, toast],
+    [repositories, toast, activeOwner],
   );
 
   const loading = status === 'loading' || loadingRecords;
@@ -128,8 +144,9 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
       error,
       isFavorite,
       toggle,
+      refresh,
     }),
-    [favorites, favoriteIds, count, loading, error, isFavorite, toggle],
+    [favorites, favoriteIds, count, loading, error, isFavorite, toggle, refresh],
   );
 
   return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>;

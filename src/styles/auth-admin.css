@@ -1,0 +1,579 @@
+/*
+ * Estilos aditivos mínimos de la Fase 3 (cuenta, checkout y admin).
+ * Solo clases nuevas con prefijo .bonsai-*; no se redefinen clases del template Homzen.
+ * Colores, tipografías, radios y sombras siguen la paleta de commerce.css / styles.css.
+ */
+
+/* Header: botón de logout con aspecto de enlace ------------------- */
+.bonsai-header-logout {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bonsai-header-logout:hover,
+.bonsai-header-logout:focus-visible {
+  color: #ED2027;
+}
+
+/* Formularios compartidos ------------------------------------------ */
+.bonsai-field-error {
+  margin-top: 6px;
+  color: #b4232a;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.bonsai-form-error {
+  padding: 10px 12px;
+  border: 1px solid #f0b4b6;
+  border-radius: 8px;
+  background-color: #fff5f5;
+}
+
+.bonsai-demo-notice {
+  padding: 12px 16px;
+  border: 1px solid #e4e4e4;
+  border-left: 4px solid #161e2d;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #5c6368;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bonsai-demo-notice.is-error {
+  border-color: #f0b4b6;
+  border-left-color: #b4232a;
+  background-color: #fff5f5;
+  color: #8a1c20;
+}
+
+.bonsai-inline-link {
+  color: #161e2d;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bonsai-inline-link:hover,
+.bonsai-inline-link:focus-visible {
+  color: #ED2027;
+}
+
+.bonsai-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #5c6368;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.bonsai-password-toggle:hover,
+.bonsai-password-toggle:focus-visible {
+  color: #ED2027;
+  background-color: #f7f7f7;
+}
+
+.bonsai-status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid #161e2d;
+  border-radius: 999px;
+  background-color: #161e2d;
+  color: #ffffff;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.bonsai-empty-state {
+  padding: 24px 0 8px;
+  text-align: center;
+}
+
+/* Login / registro -------------------------------------------------- */
+.bonsai-auth-header {
+  margin-bottom: 32px;
+}
+
+.bonsai-auth-box {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.bonsai-auth-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.bonsai-auth-tab {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #e4e4e4;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #161e2d;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.bonsai-auth-tab:hover,
+.bonsai-auth-tab:focus-visible {
+  border-color: #161e2d;
+}
+
+.bonsai-auth-tab.is-active {
+  border-color: #161e2d;
+  background-color: #161e2d;
+  color: #ffffff;
+}
+
+.bonsai-demo-creds {
+  padding-top: 16px;
+  border-top: 1px solid #e4e4e4;
+  text-align: center;
+}
+
+/* Checkout ---------------------------------------------------------- */
+.bonsai-checkout-header {
+  margin-bottom: 24px;
+}
+
+.bonsai-checkout-notice {
+  max-width: 860px;
+  margin: 0 auto 24px;
+}
+
+.bonsai-form-alert {
+  max-width: 860px;
+  margin: 0 auto 24px;
+  padding: 14px 18px;
+  border: 1px solid #f0b4b6;
+  border-radius: 8px;
+  background-color: #fff5f5;
+  color: #8a1c20;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bonsai-form-alert p {
+  margin: 0 0 6px;
+  color: inherit;
+}
+
+.bonsai-checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 32px;
+  align-items: start;
+}
+
+.bonsai-checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.bonsai-checkout-card .title {
+  margin-bottom: 16px;
+}
+
+.bonsai-shipping-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bonsai-shipping-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.bonsai-shipping-option:hover,
+.bonsai-shipping-option:focus-within {
+  border-color: #161e2d;
+}
+
+.bonsai-shipping-option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bonsai-coupon-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.bonsai-coupon-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.bonsai-coupon-applied {
+  margin-top: 10px;
+  color: #198754;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bonsai-checkout-summary-items {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-checkout-summary-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  color: #5c6368;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* Pedido / confirmación -------------------------------------------- */
+.bonsai-order-header {
+  margin-bottom: 32px;
+}
+
+.bonsai-order-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 32px;
+  align-items: start;
+}
+
+.bonsai-order-items-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-order-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e4e4e4;
+}
+
+.bonsai-order-item:last-child {
+  border-bottom: 0;
+}
+
+.bonsai-order-item img {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.bonsai-order-item-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bonsai-order-item-info a {
+  color: #161e2d;
+  font-weight: 600;
+}
+
+.bonsai-order-item-info a:hover {
+  color: #ED2027;
+}
+
+.bonsai-order-share {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bonsai-order-share .tf-btn {
+  text-align: center;
+}
+
+.bonsai-order-address {
+  max-width: 860px;
+  margin: 24px auto 0;
+}
+
+/* Cuenta ------------------------------------------------------------ */
+.bonsai-account-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.bonsai-account-card {
+  max-width: 860px;
+  margin: 0 auto 24px;
+}
+
+.bonsai-account-orders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-account-order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e4e4e4;
+  color: #161e2d;
+}
+
+.bonsai-account-order:hover,
+.bonsai-account-order:focus-visible {
+  color: #ED2027;
+}
+
+.bonsai-account-order-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bonsai-account-favorites {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-account-favorite {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e4e4e4;
+  color: #161e2d;
+}
+
+.bonsai-account-favorite:last-child,
+.bonsai-account-order:last-child {
+  border-bottom: 0;
+}
+
+.bonsai-account-favorite img {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.bonsai-account-favorite > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bonsai-account-favorite:hover,
+.bonsai-account-favorite:focus-visible {
+  color: #ED2027;
+}
+
+/* Admin ------------------------------------------------------------- */
+.bonsai-admin-header {
+  margin-bottom: 24px;
+}
+
+.bonsai-admin-notice {
+  max-width: 860px;
+  margin: 0 auto 24px;
+}
+
+.bonsai-admin-tabs {
+  max-width: 640px;
+  margin: 0 auto 28px;
+}
+
+.bonsai-admin-section {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.bonsai-admin-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.bonsai-admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e4e4e4;
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+.bonsai-admin-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 22px;
+  color: #161e2d;
+}
+
+.bonsai-admin-table th,
+.bonsai-admin-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e4e4e4;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.bonsai-admin-table thead th {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  background-color: #f7f7f7;
+}
+
+.bonsai-admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bonsai-admin-table tbody tr:hover {
+  background-color: #fafafa;
+}
+
+.bonsai-admin-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bonsai-admin-product-cell img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.bonsai-admin-product-cell > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bonsai-admin-row-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bonsai-admin-row-actions .tf-btn {
+  padding: 8px 14px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.bonsai-admin-card {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bonsai-admin-datos {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.bonsai-admin-form-modal,
+.bonsai-admin-confirm {
+  max-width: 560px;
+}
+
+.bonsai-admin-form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bonsai-order-status-select {
+  min-width: 140px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* Responsive -------------------------------------------------------- */
+@media only screen and (max-width: 991px) {
+  .bonsai-checkout-layout,
+  .bonsai-order-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bonsai-checkout-summary {
+    position: static;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .bonsai-coupon-row {
+    flex-direction: column;
+  }
+
+  .bonsai-coupon-row .tf-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .bonsai-account-order {
+    flex-wrap: wrap;
+  }
+
+  .bonsai-admin-table {
+    min-width: 620px;
+  }
+
+  .bonsai-order-item img {
+    width: 56px;
+    height: 56px;
+  }
+}

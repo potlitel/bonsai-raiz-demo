@@ -1,0 +1,305 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { useNavigate, useSearchParams } from 'react-router';
+import { sanitizeNextPath } from '../components/ProtectedRoute';
+import { isValidEmail } from '../db/authRepository';
+import { commerceErrorMessage } from '../state/commerceError';
+import { useAuth } from '../state/AuthContext';
+import { useStore } from '../state/StoreContext';
+import { useToast } from '../state/ToastContext';
+
+type Tab = 'login' | 'register';
+
+interface FieldErrors {
+  name?: string;
+  email?: string;
+  password?: string;
+  confirm?: string;
+  form?: string;
+}
+
+function PasswordField({
+  id,
+  label,
+  value,
+  onChange,
+  autoComplete,
+  placeholder,
+  error,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  autoComplete: string;
+  placeholder: string;
+  error?: string;
+}) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <div className="box-fieldset">
+      <label htmlFor={id}>
+        {label}
+        <span>*</span>:
+      </label>
+      <div className="box-password">
+        <input
+          id={id}
+          name={id}
+          type={visible ? 'text' : 'password'}
+          autoComplete={autoComplete}
+          className="form-contact style-1 password-field"
+          placeholder={placeholder}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+        />
+        <button
+          type="button"
+          className="bonsai-password-toggle"
+          aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+          aria-pressed={visible}
+          onClick={() => setVisible((current) => !current)}
+        >
+          {visible ? 'Ocultar' : 'Mostrar'}
+        </button>
+      </div>
+      {error && (
+        <p className="bonsai-field-error" id={`${id}-error`}>
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function LoginPage() {
+  const { settings } = useStore();
+  const { login, register, cryptoAvailable } = useAuth();
+  const { toast } = useToast();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const next = sanitizeNextPath(searchParams.get('next'));
+
+  const [tab, setTab] = useState<Tab>(() =>
+    searchParams.get('tab') === 'registro' ? 'register' : 'login',
+  );
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    document.title = `Entrar — ${settings.name}`;
+  }, [settings.name]);
+
+  const validate = (mode: Tab): FieldErrors => {
+    const nextErrors: FieldErrors = {};
+    if (mode === 'register' && name.trim().length < 2) {
+      nextErrors.name = 'Escribe tu nombre (al menos 2 caracteres).';
+    }
+    if (!isValidEmail(email)) {
+      nextErrors.email = 'Escribe un correo válido, por ejemplo tu@correo.demo.';
+    }
+    if (mode === 'login' && !password) {
+      nextErrors.password = 'Escribe tu contraseña.';
+    }
+    if (mode === 'register' && password.length < 8) {
+      nextErrors.password = 'La contraseña debe tener al menos 8 caracteres.';
+    }
+    if (mode === 'register' && confirm !== password) {
+      nextErrors.confirm = 'Las contraseñas no coinciden.';
+    }
+    return nextErrors;
+  };
+
+  const handleSuccess = (userName: string, capped: string[]) => {
+    if (capped.length > 0) {
+      toast.info(
+        `Tu carrito de invitado se fusionó con tope de stock en: ${capped.join(', ')}.`,
+      );
+    }
+    toast.success(`Bienvenido${userName ? `, ${userName}` : ''}. Sesión iniciada.`);
+    navigate(next, { replace: true });
+  };
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const fieldErrors = validate(tab);
+    setErrors(fieldErrors);
+    if (Object.keys(fieldErrors).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      if (tab === 'login') {
+        const result = await login(email, password);
+        handleSuccess(result.user.name, result.cappedProductNames);
+      } else {
+        const result = await register({ name, email, password });
+        handleSuccess(result.user.name, result.cappedProductNames);
+      }
+    } catch (error) {
+      setErrors({
+        form: commerceErrorMessage(error, 'No se pudo iniciar sesión. Intenta nuevamente.'),
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <section className="flat-section bonsai-auth-page">
+      <div className="container">
+        <div className="text-center bonsai-auth-header">
+          <div className="text-subtitle text-primary">Cuenta</div>
+          <h1 className="mt-4">Entrar a tu cuenta</h1>
+        </div>
+
+        <div className="flat-account bg-surface bonsai-auth-box">
+          <div className="bonsai-auth-tabs" role="tablist" aria-label="Acceso a la cuenta">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'login'}
+              className={`bonsai-auth-tab${tab === 'login' ? ' is-active' : ''}`}
+              onClick={() => {
+                setTab('login');
+                setErrors({});
+              }}
+            >
+              Iniciar sesión
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'register'}
+              className={`bonsai-auth-tab${tab === 'register' ? ' is-active' : ''}`}
+              onClick={() => {
+                setTab('register');
+                setErrors({});
+              }}
+            >
+              Registro
+            </button>
+          </div>
+
+          <h2 className="title text-center mt-20">
+            {tab === 'login' ? 'Iniciar sesión' : 'Crear cuenta'}
+          </h2>
+
+          <p className="bonsai-demo-notice mt-12" role="note">
+            Login local de demostración: tus datos quedan solo en este navegador (IndexedDB) y
+            no constituyen seguridad real ni se envían a ningún servidor.
+          </p>
+
+          {!cryptoAvailable && (
+            <p className="bonsai-demo-notice is-error mt-12" role="alert">
+              La criptografía del navegador (crypto.subtle) no está disponible en este contexto.
+              Usá la demo en HTTPS o en http://localhost para iniciar sesión.
+            </p>
+          )}
+
+          <form onSubmit={onSubmit} noValidate className="mt-20">
+            {errors.form && (
+              <p className="bonsai-field-error bonsai-form-error" role="alert">
+                {errors.form}
+              </p>
+            )}
+
+            {tab === 'register' && (
+              <fieldset className="box-fieldset">
+                <label htmlFor="auth-name">
+                  Nombre<span>*</span>:
+                </label>
+                <input
+                  id="auth-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  className="form-contact style-1"
+                  placeholder="Tu nombre"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'auth-name-error' : undefined}
+                />
+                {errors.name && (
+                  <p className="bonsai-field-error" id="auth-name-error">
+                    {errors.name}
+                  </p>
+                )}
+              </fieldset>
+            )}
+
+            <fieldset className="box-fieldset">
+              <label htmlFor="auth-email">
+                Correo<span>*</span>:
+              </label>
+              <input
+                id="auth-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                className="form-contact style-1"
+                placeholder="tu@correo.demo"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'auth-email-error' : undefined}
+              />
+              {errors.email && (
+                <p className="bonsai-field-error" id="auth-email-error">
+                  {errors.email}
+                </p>
+              )}
+            </fieldset>
+
+            <PasswordField
+              id="auth-password"
+              label="Contraseña"
+              value={password}
+              onChange={setPassword}
+              autoComplete={tab === 'login' ? 'current-password' : 'new-password'}
+              placeholder="Contraseña"
+              error={errors.password}
+            />
+
+            {tab === 'register' && (
+              <PasswordField
+                id="auth-confirm"
+                label="Repite la contraseña"
+                value={confirm}
+                onChange={setConfirm}
+                autoComplete="new-password"
+                placeholder="Contraseña"
+                error={errors.confirm}
+              />
+            )}
+
+            <button
+              type="submit"
+              className="tf-btn primary w-100 mt-12"
+              disabled={submitting || !cryptoAvailable}
+              aria-busy={submitting}
+            >
+              {submitting
+                ? 'Un momento…'
+                : tab === 'login'
+                  ? 'Iniciar sesión'
+                  : 'Crear cuenta'}
+            </button>
+          </form>
+
+          <div className="bonsai-demo-creds mt-20">
+            <p className="caption-1 text-variant-1">
+              <span className="fw-5 text-black">Cuentas demo:</span> admin@bonsai.local /
+              Admin1234! · cliente@bonsai.local / Cliente1234!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
