@@ -882,22 +882,873 @@
   margin: 24px auto 0;
 }
 
-/* Cuenta ------------------------------------------------------------ */
-.bonsai-account-header {
+/* Cuenta (premium) -------------------------------------------------- */
+.flat-section.bonsai-account-page {
+  --bonsai-acc-ink: #161e2d;
+  --bonsai-acc-muted: #5c6368;
+  --bonsai-acc-paper: #f7f4ee;
+  --bonsai-acc-card: #fffdf9;
+  --bonsai-acc-line: #e9e2d6;
+  position: relative;
+  padding: 56px 0 72px;
+  background:
+    radial-gradient(circle at 6% 4%, rgba(46, 125, 70, 0.1), transparent 32%),
+    radial-gradient(circle at 94% 8%, rgba(237, 32, 39, 0.08), transparent 28%),
+    linear-gradient(180deg, #fbf9f4 0%, #f4f0e7 100%);
+  overflow: clip;
+}
+
+.bonsai-account-page :is(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid #ED2027;
+  outline-offset: 3px;
+}
+
+/* Botones de la cuenta */
+.bonsai-account-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.bonsai-account-btn.is-small {
+  min-height: 36px;
+  padding: 7px 14px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.bonsai-account-btn.is-primary {
+  background: linear-gradient(135deg, #ED2027, #c8102e);
+  background: linear-gradient(in oklab, #ED2027, #c8102e);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(237, 32, 39, 0.24);
+}
+
+.bonsai-account-btn.is-primary:hover {
+  background: linear-gradient(135deg, #d81b22, #ae0d27);
+  background: linear-gradient(in oklab, #d81b22, #ae0d27);
+  color: #ffffff;
+}
+
+.bonsai-account-btn.is-secondary {
+  border-color: #d9d1c2;
+  background-color: #ffffff;
+  color: #161e2d;
+}
+
+.bonsai-account-btn.is-secondary:hover {
+  border-color: #161e2d;
+  background-color: #f7f4ee;
+  color: #161e2d;
+}
+
+.bonsai-account-btn.is-hero-primary {
+  min-height: 46px;
+  padding: 11px 22px;
+  border-color: transparent;
+  background: linear-gradient(135deg, #ED2027, #c8102e);
+  background: linear-gradient(in oklab, #ED2027, #c8102e);
+  color: #ffffff;
+  font-size: 15px;
+  box-shadow: 0 12px 26px rgba(237, 32, 39, 0.34);
+}
+
+.bonsai-account-btn.is-hero-primary:hover {
+  background: linear-gradient(135deg, #d81b22, #ae0d27);
+  background: linear-gradient(in oklab, #d81b22, #ae0d27);
+  color: #ffffff;
+}
+
+.bonsai-account-btn.is-hero-ghost {
+  min-height: 46px;
+  padding: 11px 20px;
+  border-color: rgba(255, 255, 255, 0.34);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 15px;
+  backdrop-filter: blur(8px);
+}
+
+.bonsai-account-btn.is-hero-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.bonsai-account-btn:disabled,
+.bonsai-account-btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.bonsai-account-btn:disabled:hover {
+  transform: none;
+}
+
+/* Hero */
+.bonsai-account-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 380px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  background-color: #101a26;
+  color: #ffffff;
+  box-shadow:
+    0 28px 64px rgba(16, 26, 38, 0.24),
+    0 6px 16px rgba(16, 26, 38, 0.14);
+}
+
+.bonsai-account-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      to top,
+      rgba(10, 16, 26, 0.92) 0%,
+      rgba(10, 16, 26, 0.32) 46%,
+      rgba(10, 16, 26, 0) 72%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(10, 16, 26, 0.97) 0%,
+      rgba(10, 16, 26, 0.86) 38%,
+      rgba(10, 16, 26, 0.48) 72%,
+      rgba(10, 16, 26, 0.26) 100%
+    );
+  pointer-events: none;
+}
+
+.bonsai-account-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bonsai-account-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.bonsai-account-hero-blob {
+  position: absolute;
+  z-index: 2;
+  border-radius: 50%;
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.bonsai-account-hero-blob.is-one {
+  width: 360px;
+  height: 360px;
+  top: -150px;
+  right: -70px;
+  background: radial-gradient(circle in oklab, rgba(46, 125, 70, 0.55), transparent 70%);
+}
+
+.bonsai-account-hero-blob.is-two {
+  width: 300px;
+  height: 300px;
+  bottom: -150px;
+  left: 34%;
+  background: radial-gradient(circle in oklab, rgba(232, 161, 58, 0.4), transparent 70%);
+}
+
+.bonsai-account-hero-blob.is-three {
+  width: 260px;
+  height: 260px;
+  top: 24%;
+  left: -110px;
+  background: radial-gradient(circle in oklab, rgba(237, 32, 39, 0.3), transparent 70%);
+}
+
+.bonsai-account-hero-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 380px;
+  padding: 30px 36px 94px;
+}
+
+.bonsai-account-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bonsai-account-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffe7c2;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.bonsai-account-hero-eyebrow .icon {
+  font-size: 13px;
+  color: #ffd166;
+}
+
+.bonsai-account-hero-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bonsai-account-hero-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  background-color: rgba(10, 16, 26, 0.4);
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.bonsai-account-hero-control:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  background-color: rgba(10, 16, 26, 0.62);
+}
+
+.bonsai-account-hero-control:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.bonsai-account-page .bonsai-account-hero :is(a, button):focus-visible {
+  outline-color: #ffd166;
+}
+
+.bonsai-account-hero-main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: auto;
+}
+
+.bonsai-account-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  border: 2px solid rgba(255, 255, 255, 0.36);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 209, 102, 0.42), transparent 52%),
+    linear-gradient(145deg, #2e7d46, #12331f 68%, #0e1b28);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.34),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.bonsai-account-hero-copy {
+  min-width: 0;
+}
+
+.bonsai-account-hero-title {
+  margin: 0;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 48px;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: #ffffff;
+}
+
+.bonsai-account-hero-title span {
+  background: linear-gradient(90deg, #ffd166, #ff9f6b);
+  background: linear-gradient(in oklab, #ffd166, #ff9f6b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bonsai-account-hero-lead {
+  max-width: 540px;
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 17px;
+  line-height: 27px;
+}
+
+.bonsai-account-hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-account-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bonsai-account-hero-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background-color: #ffd166;
+  color: #2b1c00;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+.bonsai-account-hero-chips {
+  position: absolute;
+  top: 108px;
+  right: 34px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.bonsai-account-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background-color: rgba(10, 16, 26, 0.52);
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.bonsai-account-hero-chip .icon {
+  font-size: 15px;
+  color: #ffd166;
+}
+
+.bonsai-account-hero.is-motion-paused .bonsai-account-hero-media img,
+.bonsai-account-hero.is-motion-paused .bonsai-account-hero-blob,
+.bonsai-account-hero.is-motion-paused .bonsai-account-hero-chip {
+  animation-play-state: paused;
+}
+
+/* Métricas */
+.bonsai-account-stats {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: -56px 20px 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-account-stats > li {
+  display: flex;
+  min-width: 0;
+}
+
+.bonsai-account-stat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid #eae2d5;
+  border-radius: 20px;
+  background-color: var(--bonsai-acc-card);
+  box-shadow:
+    0 14px 34px rgba(22, 30, 45, 0.1),
+    0 2px 6px rgba(22, 30, 45, 0.04);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.bonsai-account-stat-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bonsai-account-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+
+.bonsai-account-stat-icon.is-red {
+  background-color: #fdebec;
+  color: #c8102e;
+}
+
+.bonsai-account-stat-icon.is-green {
+  background-color: #e6f4ec;
+  color: #1d7a4f;
+}
+
+.bonsai-account-stat-icon.is-amber {
+  background-color: #fdf2df;
+  color: #9a6414;
+}
+
+.bonsai-account-stat-icon.is-navy {
+  background-color: #e9eef5;
+  color: #243447;
+}
+
+.bonsai-account-stat-label {
+  margin: 0;
+  color: var(--bonsai-acc-muted);
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 600;
+}
+
+.bonsai-account-stat-value {
+  margin: 2px 0 0;
+  color: var(--bonsai-acc-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.12;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-account-stat-value.is-money {
+  font-size: clamp(21px, 1.9vw, 26px);
+  line-height: 1.2;
+}
+
+.bonsai-account-stat-value.is-level {
+  font-size: clamp(21px, 1.9vw, 26px);
+  line-height: 1.2;
+}
+
+.bonsai-account-stat-hint {
+  margin: 0;
+  margin-top: auto;
+  color: var(--bonsai-acc-muted);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+/* Barra de nivel (progress nativo estilizado) */
+.bonsai-account-meter {
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  margin: 2px 0 0;
+  border: 0 solid;
+  border-radius: 999px;
+  overflow: clip;
+  background-color: #ece5d8;
+}
+
+.bonsai-account-meter::-webkit-progress-bar {
+  background-color: transparent;
+}
+
+.bonsai-account-meter::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2e7d46, #e8a13a);
+  background: linear-gradient(in oklab, #2e7d46, #e8a13a);
+}
+
+.bonsai-account-meter::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2e7d46, #e8a13a);
+  background: linear-gradient(in oklab, #2e7d46, #e8a13a);
+}
+
+/* Layout principal */
+.bonsai-account-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px;
+  align-items: start;
+}
+
+.bonsai-account-main,
+.bonsai-account-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.bonsai-account-aside {
+  gap: 24px;
+}
+
+.bonsai-account-panel,
+.bonsai-account-aside-card {
+  min-width: 0;
+  border: 1px solid #eae2d5;
+  background-color: var(--bonsai-acc-card);
+}
+
+.bonsai-account-panel {
+  padding: 28px;
+  border-radius: 24px;
+  box-shadow:
+    0 16px 40px rgba(22, 30, 45, 0.07),
+    0 2px 8px rgba(22, 30, 45, 0.04);
+}
+
+.bonsai-account-aside-card {
+  padding: 24px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(22, 30, 45, 0.06);
+}
+
+.bonsai-account-eyebrow {
+  margin: 0 0 4px;
+  color: #8f5c12;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.bonsai-account-panel-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 }
 
-.bonsai-account-card {
-  max-width: 860px;
-  margin: 0 auto 24px;
+.bonsai-account-panel-title {
+  margin: 0;
+  color: var(--bonsai-acc-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.bonsai-account-panel-sub {
+  max-width: 520px;
+  margin: 6px 0 0;
+  color: var(--bonsai-acc-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bonsai-account-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background-color: #161e2d;
+  color: #ffffff;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+/* Estados de carga, error y vacío */
+.bonsai-account-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 16px;
+  border-radius: 18px;
+  background-color: #faf7f1;
+  color: var(--bonsai-acc-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bonsai-account-loading p {
+  margin: 0;
+}
+
+.bonsai-account-spinner {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #e2d8c8;
+  border-top-color: #2e7d46;
+  border-radius: 50%;
+}
+
+.bonsai-account-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border: 1px solid #f0b4b6;
+  border-radius: 14px;
+  background-color: #fff5f5;
+  color: #8a1c20;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bonsai-account-alert p {
+  margin: 0;
+}
+
+.bonsai-account-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 30px 18px 24px;
+  border: 1px dashed #ddd3c2;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffdf9, #faf6ee);
+  text-align: center;
+}
+
+.bonsai-account-empty.is-compact {
+  padding: 22px 16px 20px;
+}
+
+.bonsai-account-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background-color: #fdecec;
+  color: #d61f26;
+  font-size: 24px;
+}
+
+.bonsai-account-empty-icon.is-green {
+  background-color: #e6f4ec;
+  color: #1d7a4f;
+}
+
+.bonsai-account-empty-icon.is-muted {
+  background-color: #f1ece2;
+  color: #5c6368;
+}
+
+.bonsai-account-empty h3 {
+  margin: 0;
+  color: var(--bonsai-acc-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+.bonsai-account-empty p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--bonsai-acc-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bonsai-account-empty .bonsai-account-btn {
+  margin-top: 8px;
+}
+
+/* Pedidos */
+.bonsai-account-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.bonsai-account-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bonsai-account-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid #e0d8ca;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #3b4656;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.bonsai-account-filter:hover {
+  border-color: #161e2d;
+  color: #161e2d;
+}
+
+.bonsai-account-filter[aria-pressed='true'] {
+  border-color: #161e2d;
+  background-color: #161e2d;
+  color: #ffffff;
+}
+
+.bonsai-account-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: #f1ece2;
+  color: #161e2d;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.bonsai-account-filter[aria-pressed='true'] .bonsai-account-filter-count {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.bonsai-account-search {
+  position: relative;
+  flex: 1 1 210px;
+  max-width: 270px;
+  min-width: 180px;
+}
+
+.bonsai-account-search .icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--bonsai-acc-muted);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.bonsai-account-search input {
+  width: 100%;
+  height: 40px;
+  padding: 8px 14px 8px 38px;
+  border: 1px solid #e0d8ca;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: var(--bonsai-acc-ink);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  transition: border-color 0.2s ease;
+}
+
+.bonsai-account-search input::placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+
+.bonsai-account-search input:focus-visible {
+  border-color: #ED2027;
 }
 
 .bonsai-account-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -905,62 +1756,1526 @@
 
 .bonsai-account-order {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid #e4e4e4;
-  color: #161e2d;
-}
-
-.bonsai-account-order:hover,
-.bonsai-account-order:focus-visible {
-  color: #ED2027;
-}
-
-.bonsai-account-order-main {
-  display: flex;
   flex-direction: column;
-  min-width: 0;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #eae2d5;
+  border-radius: 18px;
+  background-color: #ffffff;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.bonsai-account-favorites {
+.bonsai-account-order:hover {
+  border-color: #d8cdbb;
+  box-shadow: 0 10px 26px rgba(22, 30, 45, 0.07);
+}
+
+.bonsai-account-order-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bonsai-account-order-id {
+  margin: 0;
+  color: var(--bonsai-acc-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.bonsai-account-order-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 3px 0 0;
+  color: var(--bonsai-acc-muted);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.bonsai-account-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bonsai-account-status-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.bonsai-account-status.is-pendiente {
+  border-color: #f0d8a8;
+  background-color: #fdf3df;
+  color: #7a4b09;
+}
+
+.bonsai-account-status.is-confirmado {
+  border-color: #c6d8ec;
+  background-color: #e9f1fb;
+  color: #1c4f8a;
+}
+
+.bonsai-account-status.is-enviado {
+  border-color: #d8cdf2;
+  background-color: #efeafd;
+  color: #4c328f;
+}
+
+.bonsai-account-status.is-entregado {
+  border-color: #bddcc9;
+  background-color: #e6f4ec;
+  color: #1b6742;
+}
+
+.bonsai-account-status.is-cancelado {
+  border-color: #f0c0c2;
+  background-color: #fdecec;
+  color: #8a1c20;
+}
+
+.bonsai-account-order-products {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bonsai-account-order-thumbs {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.bonsai-account-favorite {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid #e4e4e4;
-  color: #161e2d;
+.bonsai-account-order-thumb,
+.bonsai-account-order-thumb-more {
+  width: 48px;
+  height: 48px;
+  margin-left: -10px;
+  border: 2px solid #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #f1ece2;
+  box-shadow: 0 2px 6px rgba(22, 30, 45, 0.14);
 }
 
-.bonsai-account-favorite:last-child,
-.bonsai-account-order:last-child {
-  border-bottom: 0;
+.bonsai-account-order-thumb:first-child {
+  margin-left: 0;
 }
 
-.bonsai-account-favorite img {
-  width: 64px;
-  height: 64px;
-  border-radius: 8px;
+.bonsai-account-order-thumb a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bonsai-account-order-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  flex-shrink: 0;
 }
 
-.bonsai-account-favorite > span {
+.bonsai-account-order-thumb-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bonsai-acc-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bonsai-account-order-items {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #3d4654;
+  font-size: 14px;
+  line-height: 21px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.bonsai-account-order-total {
+  flex-shrink: 0;
+  margin: 0;
+  color: var(--bonsai-acc-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.bonsai-account-order-total span {
+  display: block;
+  color: var(--bonsai-acc-muted);
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.bonsai-account-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-account-track-step {
+  position: relative;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.bonsai-account-track-step::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background-color: #e7dfd2;
+}
+
+.bonsai-account-track-step:first-child::before {
+  display: none;
+}
+
+.bonsai-account-track-step.is-done::before,
+.bonsai-account-track-step.is-current::before {
+  background-color: #2e7d46;
+}
+
+.bonsai-account-track-dot {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #e0d8ca;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #6b7280;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.bonsai-account-track-step.is-done .bonsai-account-track-dot {
+  border-color: #2e7d46;
+  background-color: #2e7d46;
+  color: #ffffff;
+  font-size: 10px;
+}
+
+.bonsai-account-track-step.is-current .bonsai-account-track-dot {
+  border-color: #ED2027;
+  background-color: #ffffff;
+  color: #b0171d;
+  box-shadow: 0 0 0 4px rgba(237, 32, 39, 0.14);
+}
+
+.bonsai-account-track-label {
+  color: #6b7280;
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 600;
+}
+
+.bonsai-account-track-step.is-done .bonsai-account-track-label {
+  color: #3d4654;
+}
+
+.bonsai-account-track-step.is-current .bonsai-account-track-label {
+  color: var(--bonsai-acc-ink);
+  font-weight: 700;
+}
+
+.bonsai-account-order-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+
+.bonsai-account-order-hint {
+  margin: 0;
+  color: var(--bonsai-acc-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.bonsai-account-order-eta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #f7f4ee;
+  color: #3d4654;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bonsai-account-order-eta .icon {
+  color: #9a6414;
+  font-size: 13px;
+}
+
+.bonsai-account-order-cancelled {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: #fdf1f1;
+  color: #8a1c20;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.bonsai-account-order-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed #ebe3d5;
+}
+
+/* Favoritos */
+.bonsai-account-favorites {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-account-favorites > li {
+  display: flex;
   min-width: 0;
 }
 
-.bonsai-account-favorite:hover,
-.bonsai-account-favorite:focus-visible {
+.bonsai-account-fav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eae2d5;
+  border-radius: 18px;
+  background-color: #ffffff;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.bonsai-account-fav:hover {
+  border-color: #d8cdbb;
+  box-shadow: 0 12px 28px rgba(22, 30, 45, 0.08);
+}
+
+.bonsai-account-fav-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #f1ece2;
+}
+
+.bonsai-account-fav-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bonsai-account-fav-flag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 35, 0.82);
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(4px);
+}
+
+.bonsai-account-fav-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.bonsai-account-fav-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bonsai-account-fav-title {
+  margin: 0;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 19px;
+  line-height: 25px;
+  font-weight: 700;
+}
+
+.bonsai-account-fav-title a {
+  color: var(--bonsai-acc-ink);
+  text-decoration: none;
+}
+
+.bonsai-account-fav-title a:hover,
+.bonsai-account-fav-title a:focus-visible {
   color: #ED2027;
+}
+
+.bonsai-account-fav-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #eadfd5;
+  border-radius: 50%;
+  background-color: #fff5f5;
+  color: #d61f26;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.bonsai-account-fav-remove:hover {
+  border-color: #ED2027;
+  background-color: #ED2027;
+  color: #ffffff;
+}
+
+.bonsai-account-fav-meta {
+  margin: 0;
+  color: var(--bonsai-acc-muted);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.bonsai-account-fav-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.bonsai-account-fav-price {
+  margin: 0;
+  color: var(--bonsai-acc-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+/* Sidebar: perfil */
+.bonsai-account-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bonsai-account-profile-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border: 2px solid #f1e6d2;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 209, 102, 0.45), transparent 54%),
+    linear-gradient(145deg, #2e7d46, #12331f 70%);
+  color: #ffffff;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(18, 51, 31, 0.22);
+}
+
+.bonsai-account-profile-copy {
+  min-width: 0;
+}
+
+.bonsai-account-aside-title {
+  margin: 0;
+  color: var(--bonsai-acc-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-account-profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 16px 0 0;
+}
+
+.bonsai-account-profile-list > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid #efe8dd;
+}
+
+.bonsai-account-profile-list dt {
+  color: var(--bonsai-acc-muted);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.bonsai-account-profile-list dd {
+  margin: 0;
+  color: var(--bonsai-acc-ink);
+  font-size: 14px;
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-account-address {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px dashed #e7dfd2;
+}
+
+.bonsai-account-address-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: var(--bonsai-acc-muted);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.bonsai-account-address-title .icon {
+  color: #9a6414;
+  font-size: 14px;
+}
+
+.bonsai-account-address-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #3d4654;
+  font-size: 14px;
+  line-height: 21px;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-account-address-name {
+  color: var(--bonsai-acc-ink);
+  font-weight: 600;
+}
+
+.bonsai-account-aside-action {
+  display: flex;
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* Sidebar: beneficios y cupón */
+.bonsai-account-coupons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.bonsai-account-coupon {
+  padding: 14px 16px 12px;
+  border: 1px solid #ecdcbf;
+  border-left: 4px solid #e8a13a;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #ffffff, #fdf8ee);
+}
+
+.bonsai-account-coupon-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bonsai-account-coupon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #8a5a12;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.bonsai-account-coupon-discount {
+  color: var(--bonsai-acc-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+.bonsai-account-coupon-code {
+  margin: 6px 0 2px;
+  color: var(--bonsai-acc-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.bonsai-account-coupon-desc {
+  margin: 0;
+  color: var(--bonsai-acc-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.bonsai-account-coupon-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.bonsai-account-coupon-feedback {
+  min-height: 18px;
+  margin: 6px 0 0;
+  color: #1b6742;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bonsai-account-coupon-feedback.is-error {
+  color: #8a1c20;
+}
+
+.bonsai-account-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid #efe6d8;
+  list-style: none;
+}
+
+.bonsai-account-perk {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.bonsai-account-perk-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background-color: #f4efe4;
+  color: #2e7d46;
+  font-size: 15px;
+}
+
+.bonsai-account-perk strong {
+  display: block;
+  color: var(--bonsai-acc-ink);
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 600;
+}
+
+.bonsai-account-perk span {
+  display: block;
+  color: var(--bonsai-acc-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* Sidebar: asesoría */
+.bonsai-account-support {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(232, 161, 58, 0.28), transparent 40%),
+    linear-gradient(145deg, #163527 0%, #0f2230 58%, #101a26 100%);
+  color: #ffffff;
+  box-shadow: 0 16px 36px rgba(15, 34, 48, 0.18);
+}
+
+.bonsai-account-support-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background-color: rgba(232, 161, 58, 0.22);
+  color: #ffd08a;
+  font-size: 19px;
+}
+
+.bonsai-account-support-eyebrow {
+  margin: 12px 0 4px;
+  color: #ffd08a;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.bonsai-account-support-title {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.bonsai-account-support-text {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bonsai-account-support-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.bonsai-account-support-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.bonsai-account-support-link:hover {
+  color: #ffe1b0;
+  text-decoration-color: #ffe1b0;
+}
+
+.bonsai-account-page .bonsai-account-support :is(a, button):focus-visible {
+  outline-color: #ffd166;
+}
+
+/* Cuidados y guías */
+.bonsai-account-section {
+  margin-top: 36px;
+}
+
+.bonsai-account-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.bonsai-account-section-title {
+  margin: 0;
+  color: var(--bonsai-acc-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+}
+
+.bonsai-account-section-lead {
+  max-width: 620px;
+  margin: 8px 0 0;
+  color: var(--bonsai-acc-muted);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.bonsai-account-care-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-account-care-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.bonsai-account-care-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #eae2d5;
+  border-radius: 18px;
+  background-color: var(--bonsai-acc-card);
+  box-shadow: 0 6px 18px rgba(22, 30, 45, 0.04);
+}
+
+.bonsai-account-care-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bonsai-account-care-head img {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.bonsai-account-care-head > div {
+  min-width: 0;
+}
+
+.bonsai-account-care-name {
+  margin: 0;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.bonsai-account-care-name a {
+  color: var(--bonsai-acc-ink);
+  text-decoration: none;
+}
+
+.bonsai-account-care-name a:hover,
+.bonsai-account-care-name a:focus-visible {
+  color: #ED2027;
+}
+
+.bonsai-account-care-species {
+  margin: 2px 0 0;
+  color: var(--bonsai-acc-muted);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.bonsai-account-care-text {
+  margin: 0;
+  color: #46505e;
+  font-size: 13px;
+  line-height: 21px;
+}
+
+.bonsai-account-care-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+.bonsai-account-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.bonsai-account-tag.is-difficulty {
+  background-color: #f4efe4;
+  color: #5a4a2f;
+}
+
+.bonsai-account-tag.is-owned {
+  background-color: #e6f4ec;
+  color: #1b6742;
+}
+
+.bonsai-account-tag.is-wish {
+  background-color: #fdecec;
+  color: #8a1c20;
+}
+
+.bonsai-account-guides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-account-guides > li {
+  display: flex;
+  min-width: 0;
+}
+
+.bonsai-account-guide {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eae2d5;
+  border-radius: 20px;
+  background-color: var(--bonsai-acc-card);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.bonsai-account-guide:hover {
+  border-color: #d8cdbb;
+  box-shadow: 0 12px 30px rgba(22, 30, 45, 0.08);
+}
+
+.bonsai-account-guide-media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #f1ece2;
+}
+
+.bonsai-account-guide-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bonsai-account-guide-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
+.bonsai-account-guide-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  color: #8f5c12;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.bonsai-account-guide-title {
+  margin: 0;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 20px;
+  line-height: 27px;
+  font-weight: 700;
+}
+
+.bonsai-account-guide-title a {
+  color: var(--bonsai-acc-ink);
+  text-decoration: none;
+}
+
+.bonsai-account-guide-title a:hover,
+.bonsai-account-guide-title a:focus-visible {
+  color: #ED2027;
+}
+
+.bonsai-account-guide-excerpt {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--bonsai-acc-muted);
+  font-size: 14px;
+  line-height: 22px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.bonsai-account-guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--bonsai-acc-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.bonsai-account-guide-link .icon {
+  font-size: 12px;
+}
+
+/* Movimiento (solo si el usuario no pidió reducirlo) */
+@media (prefers-reduced-motion: no-preference) {
+  .bonsai-account-hero {
+    animation: bonsai-account-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .bonsai-account-hero-media img {
+    animation: bonsai-account-zoom 24s ease-in-out infinite alternate;
+  }
+
+  .bonsai-account-hero-blob.is-one {
+    animation: bonsai-account-drift 16s ease-in-out infinite alternate;
+  }
+
+  .bonsai-account-hero-blob.is-two {
+    animation: bonsai-account-drift 20s ease-in-out infinite alternate-reverse;
+  }
+
+  .bonsai-account-hero-blob.is-three {
+    animation: bonsai-account-drift 18s ease-in-out infinite alternate;
+  }
+
+  .bonsai-account-hero-chip {
+    animation: bonsai-account-float 6s ease-in-out infinite alternate;
+  }
+
+  .bonsai-account-hero-chip:nth-child(2) {
+    animation-delay: 1.4s;
+  }
+
+  .bonsai-account-stats > li {
+    animation: bonsai-account-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .bonsai-account-stats > li:nth-child(1) {
+    animation-delay: 0.12s;
+  }
+
+  .bonsai-account-stats > li:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .bonsai-account-stats > li:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+
+  .bonsai-account-stats > li:nth-child(4) {
+    animation-delay: 0.36s;
+  }
+
+  .bonsai-account-panel,
+  .bonsai-account-aside-card,
+  .bonsai-account-support {
+    animation: bonsai-account-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  .bonsai-account-spinner {
+    animation: bonsai-account-spin 0.8s linear infinite;
+  }
+
+  .bonsai-account-meter::-webkit-progress-value {
+    transition: inline-size 0.5s ease;
+  }
+
+  .bonsai-account-meter::-moz-progress-bar {
+    transition: inline-size 0.5s ease;
+  }
+
+  .bonsai-account-btn,
+  .bonsai-account-hero-control,
+  .bonsai-account-stat {
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .bonsai-account-btn:hover:not(:disabled),
+  .bonsai-account-hero-control:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .bonsai-account-stat:hover {
+    border-color: #d8cdbb;
+    box-shadow:
+      0 20px 40px rgba(22, 30, 45, 0.13),
+      0 3px 8px rgba(22, 30, 45, 0.05);
+    transform: translateY(-3px);
+  }
+
+  .bonsai-account-fav-media img,
+  .bonsai-account-guide-media img,
+  .bonsai-account-guide-link .icon {
+    transition: transform 0.45s ease;
+  }
+
+  .bonsai-account-fav:hover .bonsai-account-fav-media img,
+  .bonsai-account-guide:hover .bonsai-account-guide-media img {
+    transform: scale(1.04);
+  }
+
+  .bonsai-account-guide:hover .bonsai-account-guide-link .icon {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes bonsai-account-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bonsai-account-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes bonsai-account-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(30px, 22px) scale(1.08);
+  }
+}
+
+@keyframes bonsai-account-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes bonsai-account-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bonsai-account-page :is(
+      .bonsai-account-btn,
+      .bonsai-account-hero-control,
+      .bonsai-account-filter,
+      .bonsai-account-fav,
+      .bonsai-account-fav-remove,
+      .bonsai-account-guide,
+      .bonsai-account-stat,
+      .bonsai-account-search input,
+      .bonsai-account-support-link
+    ) {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .bonsai-account-hero-title span {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+/* Responsive de la cuenta */
+@media only screen and (max-width: 1199px) {
+  .bonsai-account-hero-title {
+    font-size: 42px;
+  }
+
+  .bonsai-account-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 22px;
+  }
+
+  .bonsai-account-main,
+  .bonsai-account-aside {
+    gap: 22px;
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  .flat-section.bonsai-account-page {
+    padding: 40px 0 60px;
+  }
+
+  .bonsai-account-hero {
+    min-height: 360px;
+  }
+
+  .bonsai-account-hero-content {
+    min-height: 360px;
+    padding: 28px 28px 86px;
+  }
+
+  .bonsai-account-hero-chips {
+    display: none;
+  }
+
+  .bonsai-account-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: -48px 12px 24px;
+  }
+
+  .bonsai-account-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bonsai-account-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .bonsai-account-support {
+    grid-column: 1 / -1;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .flat-section.bonsai-account-page {
+    padding: 28px 0 52px;
+  }
+
+  .bonsai-account-hero {
+    border-radius: 22px;
+    min-height: 0;
+  }
+
+  .bonsai-account-hero::before {
+    background:
+      linear-gradient(
+        to top,
+        rgba(10, 16, 26, 0.96) 0%,
+        rgba(10, 16, 26, 0.82) 52%,
+        rgba(10, 16, 26, 0.58) 100%
+      );
+  }
+
+  .bonsai-account-hero-media img {
+    object-position: center 52%;
+  }
+
+  .bonsai-account-hero-content {
+    gap: 20px;
+    min-height: 0;
+    padding: 22px 20px 76px;
+  }
+
+  .bonsai-account-hero-control {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .bonsai-account-hero-main {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .bonsai-account-avatar {
+    width: 62px;
+    height: 62px;
+    font-size: 23px;
+  }
+
+  .bonsai-account-hero-title {
+    font-size: 34px;
+    line-height: 40px;
+  }
+
+  .bonsai-account-hero-lead {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .bonsai-account-hero-meta {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 19px;
+  }
+
+  .bonsai-account-btn.is-hero-primary,
+  .bonsai-account-btn.is-hero-ghost {
+    min-height: 42px;
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+
+  .bonsai-account-stats {
+    gap: 12px;
+    margin: -46px 8px 22px;
+  }
+
+  .bonsai-account-stat {
+    padding: 14px 16px;
+    border-radius: 16px;
+  }
+
+  .bonsai-account-panel {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .bonsai-account-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bonsai-account-aside-card,
+  .bonsai-account-support {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .bonsai-account-panel-title {
+    font-size: 23px;
+    line-height: 29px;
+  }
+
+  .bonsai-account-section {
+    margin-top: 30px;
+  }
+
+  .bonsai-account-section-title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .bonsai-account-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .bonsai-account-order {
+    padding: 16px;
+  }
+
+  .bonsai-account-favorites {
+    gap: 14px;
+  }
+
+  .bonsai-account-guides {
+    gap: 16px;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .bonsai-account-hero-top {
+    align-items: flex-start;
+  }
+
+  .bonsai-account-hero-controls {
+    width: 100%;
+  }
+
+  .bonsai-account-hero-main {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bonsai-account-hero-actions {
+    gap: 10px;
+  }
+
+  .bonsai-account-stats {
+    margin: -42px 4px 20px;
+  }
+
+  .bonsai-account-stat {
+    padding: 14px;
+  }
+
+  .bonsai-account-stat-top {
+    gap: 8px;
+  }
+
+  .bonsai-account-stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+
+  .bonsai-account-stat-label {
+    font-size: 12px;
+    line-height: 17px;
+  }
+
+  .bonsai-account-stat-value,
+  .bonsai-account-stat-value.is-money,
+  .bonsai-account-stat-value.is-level {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .bonsai-account-stat-hint {
+    font-size: 12px;
+    line-height: 17px;
+  }
+
+  .bonsai-account-order-products {
+    display: grid;
+    grid-template-areas:
+      "thumbs total"
+      "items items";
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 12px;
+    align-items: center;
+  }
+
+  .bonsai-account-order-thumbs {
+    grid-area: thumbs;
+  }
+
+  .bonsai-account-order-items {
+    grid-area: items;
+  }
+
+  .bonsai-account-order-total {
+    grid-area: total;
+  }
+
+  .bonsai-account-track-label {
+    font-size: 10px;
+  }
+
+  .bonsai-account-order-actions {
+    justify-content: stretch;
+  }
+
+  .bonsai-account-order-actions .bonsai-account-btn {
+    flex: 1 1 130px;
+  }
+
+  .bonsai-account-favorites {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bonsai-account-coupon-code {
+    font-size: 25px;
+  }
+
+  .bonsai-account-empty {
+    padding: 24px 14px 20px;
+  }
+
+  .bonsai-account-section-head {
+    align-items: flex-start;
+  }
 }
 
 /* Admin ------------------------------------------------------------- */

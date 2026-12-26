@@ -13,6 +13,14 @@ export const couponsRepository = {
     const coupon = (await requestToPromise(request)) as CouponRecord | undefined;
     return coupon && coupon.active ? coupon : undefined;
   },
+
+  async listActive(db: IDBDatabase): Promise<CouponRecord[]> {
+    const request = db.transaction('coupons', 'readonly').objectStore('coupons').getAll();
+    const coupons = (await requestToPromise(request)) as CouponRecord[];
+    return coupons
+      .filter((coupon) => coupon.active)
+      .sort((a, b) => a.code.localeCompare(b.code));
+  },
 };
 
 export function couponDiscountCents(subtotalCents: number, coupon: CouponRecord): number {
