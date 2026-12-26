@@ -76,12 +76,6 @@
   }
 }
 
-/* Foco visible para navegación por teclado */
-:focus-visible {
-  outline: 2px solid #ED2027;
-  outline-offset: 2px;
-}
-
 /* Modales nativos (sin Bootstrap JS) */
 .modal.is-open {
   display: block;

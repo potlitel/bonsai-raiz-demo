@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { BackToTop } from './BackToTop';
+import { DemoBanner } from './DemoBanner';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { Preloader } from './Preloader';
+import { SkipLink } from './SkipLink';
 
 export function StorefrontLayout() {
   const location = useLocation();
@@ -22,11 +24,13 @@ export function StorefrontLayout() {
 
   return (
     <>
+      <SkipLink />
       <Preloader />
       <div id="wrapper">
         <div id="pagee" className="clearfix">
+          <DemoBanner />
           <Header />
-          <main id="main">
+          <main id="main" tabIndex={-1}>
             <Outlet />
           </main>
           <Footer />

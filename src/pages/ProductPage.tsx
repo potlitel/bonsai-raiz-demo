@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { FavoriteButton } from '../components/FavoriteButton';
 import { ProductGallery } from '../components/ProductGallery';
 import { QuantityControl } from '../components/QuantityControl';
+import { EmptyState, ErrorState, LoadingState } from '../components/PageStates';
 import { BonsaiCard } from '../components/BonsaiCard';
 import { formatUsd } from '../lib/format';
 import {
@@ -11,6 +12,7 @@ import {
   productImages,
 } from '../lib/product';
 import { commerceErrorMessage } from '../state/commerceError';
+import { usePageMeta } from '../seo/usePageMeta';
 import { useCart } from '../state/CartContext';
 import { useStore } from '../state/StoreContext';
 import { useToast } from '../state/ToastContext';
@@ -20,7 +22,7 @@ type LoadStatus = 'loading' | 'ready' | 'notfound' | 'error';
 
 export function ProductPage() {
   const { slug = '' } = useParams<{ slug: string }>();
-  const { status: storeStatus, categories, repositories, settings, retry } = useStore();
+  const { status: storeStatus, categories, repositories, retry } = useStore();
   const { add } = useCart();
   const { toast } = useToast();
 
@@ -102,25 +104,29 @@ export function ProductPage() {
     };
   }, [slug, storeStatus, repositories, reloadTick]);
 
-  useEffect(() => {
-    if (loadStatus === 'ready' && product) {
-      document.title = `${product.name} — ${settings.name}`;
-    } else if (loadStatus === 'notfound') {
-      document.title = `Bonsái no encontrado — ${settings.name}`;
-    } else if (loadStatus === 'loading') {
-      document.title = `Cargando bonsái — ${settings.name}`;
-    } else {
-      document.title = `Error — ${settings.name}`;
-    }
-  }, [loadStatus, product, settings.name]);
+  usePageMeta({
+    title:
+      loadStatus === 'ready' && product
+        ? product.name
+        : loadStatus === 'notfound'
+          ? 'Bonsái no encontrado'
+          : loadStatus === 'loading'
+            ? 'Cargando bonsái'
+            : 'Error al cargar el bonsái',
+    description:
+      loadStatus === 'ready' && product
+        ? `${product.name}: ${product.species}, ${product.heightCm} cm de altura, maceta ${product.pot}. ${product.description}`
+        : 'Ficha de bonsái en la demo local de Bonsái & Raíz.',
+    path: `/producto/${slug}`,
+    image: loadStatus === 'ready' && product ? product.images[0] : undefined,
+    type: 'product',
+  });
 
   if (loadStatus === 'loading') {
     return (
       <section className="flat-section bonsai-product-page">
         <div className="container">
-          <div className="bonsai-loading" role="status" aria-live="polite">
-            <p className="h6 fw-5">Cargando bonsái…</p>
-          </div>
+          <LoadingState message="Cargando bonsái…" />
         </div>
       </section>
     );
@@ -130,17 +136,15 @@ export function ProductPage() {
     return (
       <section className="flat-section bonsai-product-page">
         <div className="container">
-          <div className="bonsai-notice" role="status">
-            <div className="text-subtitle text-primary">Producto no disponible</div>
-            <h1 className="h4 mt-4">Bonsái no encontrado</h1>
-            <p className="mt-12 text-variant-1">
-              No encontramos este bonsái en el catálogo. Puede que el enlace haya cambiado o que
-              el ejemplar ya no esté disponible.
-            </p>
-            <Link to="/catalogo" className="tf-btn primary mt-20">
-              Volver al catálogo
-            </Link>
-          </div>
+          <EmptyState
+            headingLevel="h1"
+            headingClassName="h4 mt-4"
+            eyebrow="Producto no disponible"
+            title="Bonsái no encontrado"
+            message="No encontramos este bonsái en el catálogo. Puede que el enlace haya cambiado o que el ejemplar ya no esté disponible."
+            actionLabel="Volver al catálogo"
+            actionTo="/catalogo"
+          />
         </div>
       </section>
     );
@@ -150,20 +154,16 @@ export function ProductPage() {
     return (
       <section className="flat-section bonsai-product-page">
         <div className="container">
-          <div className="bonsai-notice" role="alert">
-            <h1 className="h4">No se pudo cargar el bonsái</h1>
-            <p className="mt-12 text-variant-1">{loadError}</p>
-            <button
-              type="button"
-              className="tf-btn primary mt-20"
-              onClick={() => {
-                if (storeStatus === 'error') retry();
-                else setReloadTick((value) => value + 1);
-              }}
-            >
-              Reintentar
-            </button>
-          </div>
+          <ErrorState
+            headingLevel="h1"
+            headingClassName="h4"
+            title="No se pudo cargar el bonsái"
+            message={loadError}
+            onRetry={() => {
+              if (storeStatus === 'error') retry();
+              else setReloadTick((value) => value + 1);
+            }}
+          />
         </div>
       </section>
     );

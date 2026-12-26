@@ -1,6 +1,15 @@
 import { Link } from 'react-router';
+import { usePageMeta } from '../seo/usePageMeta';
 
 export function NotFoundPage() {
+  usePageMeta({
+    title: 'Página no encontrada',
+    description:
+      'La página que buscás no existe o cambió de lugar. Volvé al inicio de la demo local de Bonsái & Raíz.',
+    path: window.location.pathname,
+    noindex: true,
+  });
+
   return (
     <section className="flat-section">
       <div className="container">

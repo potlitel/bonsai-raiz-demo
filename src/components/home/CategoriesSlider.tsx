@@ -39,7 +39,14 @@ export function CategoriesSlider({ categories, products }: CategoriesSliderProps
                   <div className="swiper-slide" key={category.id}>
                     <Link to={`/catalogo?category=${category.slug}`} className="box-location">
                       <div className="image bonsai-location-media">
-                        <img src={category.image} alt={`Bonsáis de la categoría ${category.name}`} />
+                        <img
+                          src={category.image}
+                          alt={`Bonsáis de la categoría ${category.name}`}
+                          width={600}
+                          height={400}
+                          loading="lazy"
+                          decoding="async"
+                        />
                       </div>
                       <div className="content">
                         <span className="sub-title">{count} bonsáis</span>

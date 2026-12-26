@@ -2,7 +2,7 @@
   "hero": [
     {
       "id": "hero-1",
-      "image": "/images/bonsai/bosque-zelkova.jpg",
+      "image": "/images/bonsai/bosque-zelkova.webp",
       "title": "Encuentra tu",
       "highlight": "Bonsái ideal",
       "subtitle": "Bonsáis cultivados con calma y enviados con cuidado. Explora ejemplares únicos y recibe asesoría en cada paso.",
@@ -10,7 +10,7 @@
     },
     {
       "id": "hero-2",
-      "image": "/images/bonsai/arce-japones.jpg",
+      "image": "/images/bonsai/arce-japones.webp",
       "title": "Encuentra tu",
       "highlight": "Rincón verde",
       "subtitle": "Árboles de autor con historia propia, listos para llenar de vida tu casa, terraza o jardín.",
@@ -18,7 +18,7 @@
     },
     {
       "id": "hero-3",
-      "image": "/images/bonsai/pino-negro.jpg",
+      "image": "/images/bonsai/pino-negro.webp",
       "title": "Encuentra tu",
       "highlight": "Árbol de autor",
       "subtitle": "Piezas trabajadas durante años por cultivadores expertos, con guía de cuidados incluida en cada envío.",
@@ -88,28 +88,28 @@
       "id": "team-1",
       "name": "Marta Ruiz",
       "role": "Maestra cultivadora",
-      "image": "/images/bonsai/team/team-1.jpg",
+      "image": "/images/bonsai/team/team-1.webp",
       "alt": "Retrato de Marta Ruiz, maestra cultivadora"
     },
     {
       "id": "team-2",
       "name": "Julián Ortega",
       "role": "Especialista en shohin",
-      "image": "/images/bonsai/team/team-2.jpg",
+      "image": "/images/bonsai/team/team-2.webp",
       "alt": "Retrato de Julián Ortega, especialista en shohin"
     },
     {
       "id": "team-3",
       "name": "Lucía Navarro",
       "role": "Asesora de cuidados",
-      "image": "/images/bonsai/team/team-3.jpg",
+      "image": "/images/bonsai/team/team-3.webp",
       "alt": "Retrato de Lucía Navarro, asesora de cuidados"
     },
     {
       "id": "team-4",
       "name": "Diego Salas",
       "role": "Diseñador de bosques",
-      "image": "/images/bonsai/team/team-4.jpg",
+      "image": "/images/bonsai/team/team-4.webp",
       "alt": "Retrato de Diego Salas, diseñador de bosques"
     }
   ],

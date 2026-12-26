@@ -117,7 +117,7 @@ export function BonsaiCard({ product, category, variant = 'default' }: BonsaiCar
           <div className="images-group">
             <Link to={detailLink} className="bonsai-card-cover" aria-label={`Ver detalle de ${title}`}>
               <div className="images-style">
-                <img src={image} alt={title} width={1200} height={800} />
+                <img src={image} alt={title} width={1200} height={800} loading="lazy" decoding="async" />
               </div>
               <div className="bottom">
                 <span className="flag-tag style-2">{category?.name ?? 'Bonsái'}</span>
@@ -172,7 +172,7 @@ export function BonsaiCard({ product, category, variant = 'default' }: BonsaiCar
         <div className="images-group">
           <Link to={detailLink} className="bonsai-card-cover" aria-label={`Ver detalle de ${title}`}>
             <div className="images-style">
-              <img src={image} alt={title} width={600} height={400} />
+              <img src={image} alt={title} width={600} height={400} loading="lazy" decoding="async" />
             </div>
             <div className="bottom">
               <span className="flag-tag style-2">{category?.name ?? 'Bonsái'}</span>
@@ -222,7 +222,7 @@ export function BonsaiCard({ product, category, variant = 'default' }: BonsaiCar
         <div className="images-group">
           <Link to={detailLink} className="bonsai-card-cover" aria-label={`Ver detalle de ${title}`}>
             <div className="images-style">
-              <img src={image} alt={title} width={600} height={400} />
+              <img src={image} alt={title} width={600} height={400} loading="lazy" decoding="async" />
             </div>
             <div className="bottom">
               <span className="flag-tag style-2">{category?.name ?? 'Bonsái'}</span>

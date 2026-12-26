@@ -1,7 +1,9 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { sanitizeNextPath } from '../components/ProtectedRoute';
+import { Tabs } from '../components/Tabs';
 import { isValidEmail } from '../db/authRepository';
+import { usePageMeta } from '../seo/usePageMeta';
 import { commerceErrorMessage } from '../state/commerceError';
 import { useAuth } from '../state/AuthContext';
 import { useStore } from '../state/StoreContext';
@@ -96,6 +98,12 @@ function PasswordField({
 
 export function LoginPage() {
   const { settings } = useStore();
+  usePageMeta({
+    title: 'Entrar',
+    description:
+      'Iniciá sesión o creá tu cuenta demo en Bonsái & Raíz para guardar tus pedidos y favoritos en este navegador.',
+    path: '/entrar',
+  });
   const { login, register, cryptoAvailable } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -122,10 +130,6 @@ export function LoginPage() {
   };
 
   const strength = passwordStrength(password);
-
-  useEffect(() => {
-    document.title = `Entrar — ${settings.name}`;
-  }, [settings.name]);
 
   const validate = (mode: Tab): FieldErrors => {
     const nextErrors: FieldErrors = {};
@@ -207,8 +211,11 @@ export function LoginPage() {
         <div className="flat-account bg-surface bonsai-auth-box">
           <aside className="bonsai-auth-visual">
             <img
-              src="/images/bonsai/bosque-zelkova.jpg"
+              src="/images/bonsai/bosque-zelkova.webp"
               alt="Bosque de zelkovas sobre bandeja ovalada de cerámica"
+              width={1200}
+              height={800}
+              decoding="async"
             />
             <div className="bonsai-auth-visual-overlay">
               <p className="bonsai-auth-visual-brand">{settings.name}</p>
@@ -246,40 +253,28 @@ export function LoginPage() {
           </aside>
 
           <div className="bonsai-auth-panel">
-          <div
-            className="bonsai-auth-tabs"
-            role="tablist"
-            aria-label="Acceso a la cuenta"
-            data-active={tab}
+          <Tabs
+            items={[
+              { id: 'login', label: 'Iniciar sesión' },
+              { id: 'register', label: 'Registro' },
+            ]}
+            activeId={tab}
+            onChange={(id) => {
+              setTab(id);
+              setErrors({});
+            }}
+            ariaLabel="Acceso a la cuenta"
+            idPrefix="auth"
+            listAsList={false}
+            listClassName="bonsai-auth-tabs"
+            listDataActive
+            listPrefix={<span className="bonsai-auth-tab-thumb" aria-hidden="true" />}
+            tabClassName={(isActive) => `bonsai-auth-tab${isActive ? ' is-active' : ''}`}
+            panelId="auth-panel"
+            panelTabIndex={-1}
+            panelClassName="bonsai-auth-form-swap"
+            panelKey={tab}
           >
-            <span className="bonsai-auth-tab-thumb" aria-hidden="true" />
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === 'login'}
-              className={`bonsai-auth-tab${tab === 'login' ? ' is-active' : ''}`}
-              onClick={() => {
-                setTab('login');
-                setErrors({});
-              }}
-            >
-              Iniciar sesión
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === 'register'}
-              className={`bonsai-auth-tab${tab === 'register' ? ' is-active' : ''}`}
-              onClick={() => {
-                setTab('register');
-                setErrors({});
-              }}
-            >
-              Registro
-            </button>
-          </div>
-
-          <div key={tab} className="bonsai-auth-form-swap">
           <h2 className="title text-center mt-20">
             {tab === 'login' ? 'Qué bueno verte de nuevo' : 'Creá tu cuenta en segundos'}
           </h2>
@@ -408,7 +403,7 @@ export function LoginPage() {
               <span className="icon icon-arrow-right2" aria-hidden="true" />
             </button>
           </form>
-          </div>
+          </Tabs>
 
           <div className="bonsai-demo-creds mt-20">
             <p className="caption-1 text-variant-1">Cuentas demo · tocá para autocompletar</p>

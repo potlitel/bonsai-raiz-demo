@@ -129,6 +129,8 @@ export interface HomeContent {
   team: TeamMember[];
   partners: PartnerItem[];
   contact: ContactInfo;
+  /** Ids de productos sugeridos al pie de las guías (opcional). */
+  guideProducts?: string[];
 }
 
 export interface Settings {
@@ -167,6 +169,30 @@ export interface FavoriteRecord {
 export interface MetaRecord<T = unknown> {
   key: string;
   value: T;
+}
+
+export interface NewsletterLeadRecord {
+  id: string;
+  type: 'newsletter';
+  email: string;
+  createdAt: string;
+}
+
+export interface ContactLeadRecord {
+  id: string;
+  type: 'contact';
+  name: string;
+  email: string;
+  message: string;
+  createdAt: string;
+}
+
+export type LeadRecord = NewsletterLeadRecord | ContactLeadRecord;
+
+export interface ContactLeadInput {
+  name: string;
+  email: string;
+  message: string;
 }
 
 export type UserRole = 'customer' | 'admin';

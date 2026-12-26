@@ -19,6 +19,7 @@ import {
   OrderUnavailableError,
 } from '../db/ordersRepository';
 import { formatUsd } from '../lib/format';
+import { usePageMeta } from '../seo/usePageMeta';
 import type { CouponRecord, ShippingAddress, ShippingMethodId } from '../types';
 import { useAuth } from '../state/AuthContext';
 import { useCart } from '../state/CartContext';
@@ -38,7 +39,7 @@ const emptyAddress = (name: string, email: string): ShippingAddress => ({
 });
 
 export function CheckoutPage() {
-  const { settings, db, status } = useStore();
+  const { db, status } = useStore();
   const { user } = useAuth();
   const {
     items,
@@ -61,9 +62,12 @@ export function CheckoutPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => {
-    document.title = `Checkout — ${settings.name}`;
-  }, [settings.name]);
+  usePageMeta({
+    title: 'Finalizar compra',
+    description:
+      'Completá tus datos de envío y confirmá tu pedido simulado. Demo local: no se procesan pagos reales.',
+    path: '/checkout',
+  });
 
   useEffect(() => {
     if (user && !seeded) {
@@ -418,7 +422,7 @@ export function CheckoutPage() {
               disabled={submitting || unavailableCount > 0}
               aria-busy={submitting}
             >
-              {submitting ? 'Creando pedido…' : 'Confirmar pedido'}
+              {submitting ? 'Creando pedido simulado…' : 'Confirmar pedido simulado'}
             </button>
             <Link to="/carrito" className="bonsai-cart-continue">
               Volver al carrito

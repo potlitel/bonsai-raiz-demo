@@ -2,16 +2,21 @@ import type {
   Article,
   CartItemRecord,
   Category,
+  ContactLeadInput,
+  ContactLeadRecord,
   FavoriteRecord,
   HomeContent,
+  LeadRecord,
   MetaRecord,
+  NewsletterLeadRecord,
   Product,
   ProductQueryFilters,
   ProductSort,
   Review,
   Settings,
 } from '../types';
-import { compareArticles } from '../lib/editorial';
+import { newId, compareArticles, comparePublishedArticles } from '../lib/editorial';
+import { isValidEmail, normalizeEmail } from './authRepository';
 import { requestToPromise, runTx, txDone } from './database';
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -194,15 +199,20 @@ export const reviewsRepository = {
   },
 };
 
+function isPublicArticle(article: Article): boolean {
+  return article.status === 'publicado' && article.publishedAt !== null;
+}
+
 export const articlesRepository = {
-  /** Consulta pública: guías publicadas ordenadas por destacadas y fecha. */
+  /** Consulta pública: guías publicadas con fecha, más recientes primero. */
   async listPublished(db: IDBDatabase): Promise<Article[]> {
     const articles = await getAll<Article>(db, 'articles');
     return articles
-      .filter((article) => article.status === 'publicado')
-      .sort(compareArticles);
+      .filter(isPublicArticle)
+      .sort(comparePublishedArticles);
   },
 
+  /** Artículos del mismo tema; completa con otras guías publicadas si faltan. */
   async listRelatedPublished(
     db: IDBDatabase,
     category: string,
@@ -213,19 +223,45 @@ export const articlesRepository = {
     return articles
       .filter(
         (article) =>
-          article.status === 'publicado' &&
+          isPublicArticle(article) &&
           article.category === category &&
           article.id !== excludeArticleId,
       )
-      .sort(compareArticles)
+      .sort(comparePublishedArticles)
       .slice(0, Math.max(0, limit));
   },
 
-  /** Consulta pública por slug: oculta borradores. */
+  /** Consulta pública por slug: oculta borradores y guías sin fecha. */
   async getPublishedBySlug(db: IDBDatabase, slug: string): Promise<Article | undefined> {
     const index = db.transaction('articles', 'readonly').objectStore('articles').index('slug');
     const article = (await requestToPromise(index.get(slug))) as Article | undefined;
-    return article && article.status === 'publicado' ? article : undefined;
+    return article && isPublicArticle(article) ? article : undefined;
+  },
+
+  /** Alias público del detalle por slug. */
+  async getBySlug(db: IDBDatabase, slug: string): Promise<Article | undefined> {
+    return articlesRepository.getPublishedBySlug(db, slug);
+  },
+
+  /**
+   * Guías relacionadas para el detalle: mismas categoría primero y luego el
+   * resto de publicaciones recientes, excluyendo la guía actual.
+   */
+  async listRelated(db: IDBDatabase, slug: string, limit = 2): Promise<Article[]> {
+    const all = await getAll<Article>(db, 'articles');
+    const published = all.filter(isPublicArticle);
+    const current = published.find((article) => article.slug === slug);
+    const others = published
+      .filter((article) => article.id !== current?.id && article.slug !== slug)
+      .sort((a, b) => {
+        if (current) {
+          const sameA = a.category === current.category ? 0 : 1;
+          const sameB = b.category === current.category ? 0 : 1;
+          if (sameA !== sameB) return sameA - sameB;
+        }
+        return comparePublishedArticles(a, b);
+      });
+    return others.slice(0, Math.max(0, limit));
   },
 
   /** Consulta administrativa: todas las guías ordenadas por destacadas y fecha. */
@@ -238,6 +274,82 @@ export const articlesRepository = {
   async getById(db: IDBDatabase, id: string): Promise<Article | undefined> {
     const request = db.transaction('articles', 'readonly').objectStore('articles').get(id);
     return (await requestToPromise(request)) as Article | undefined;
+  },
+};
+
+export class LeadValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'LeadValidationError';
+    Object.setPrototypeOf(this, LeadValidationError.prototype);
+  }
+}
+
+export interface NewsletterResult {
+  /** `existing` cuando el email normalizado ya estaba suscripto. */
+  status: 'created' | 'existing';
+  lead: NewsletterLeadRecord;
+}
+
+export const leadsRepository = {
+  async listAll(db: IDBDatabase): Promise<LeadRecord[]> {
+    const request = db.transaction('leads', 'readonly').objectStore('leads').getAll();
+    return (await requestToPromise(request)) as LeadRecord[];
+  },
+
+  /**
+   * Suscribe un email al newsletter demo. Deduplica por email normalizado
+   * (minúsculas y sin espacios) recorriendo `leads`; el volumen demo es bajo.
+   */
+  async addNewsletter(db: IDBDatabase, email: string): Promise<NewsletterResult> {
+    if (!isValidEmail(email)) {
+      throw new LeadValidationError('Ingresá un correo electrónico válido.');
+    }
+    const normalized = normalizeEmail(email);
+    return runTx(db, 'leads', 'readwrite', async (tx) => {
+      const store = tx.objectStore('leads');
+      const leads = (await requestToPromise(store.getAll())) as LeadRecord[];
+      const existing = leads.find(
+        (lead): lead is NewsletterLeadRecord =>
+          lead.type === 'newsletter' &&
+          normalizeEmail(lead.email) === normalized,
+      );
+      if (existing) {
+        return { status: 'existing', lead: existing };
+      }
+      const record: NewsletterLeadRecord = {
+        id: newId('lead-newsletter'),
+        type: 'newsletter',
+        email: normalized,
+        createdAt: new Date().toISOString(),
+      };
+      await requestToPromise(store.add(record));
+      return { status: 'created', lead: record };
+    });
+  },
+
+  /** Guarda un mensaje de contacto demo en `leads`. No envía correo. */
+  async addContact(db: IDBDatabase, input: ContactLeadInput): Promise<ContactLeadRecord> {
+    const name = input.name.trim();
+    const email = normalizeEmail(input.email);
+    const message = input.message.trim();
+    if (!name) throw new LeadValidationError('Escribe tu nombre.');
+    if (!isValidEmail(email)) {
+      throw new LeadValidationError('Ingresá un correo electrónico válido.');
+    }
+    if (!message) throw new LeadValidationError('Escribe tu mensaje.');
+    const record: ContactLeadRecord = {
+      id: newId('lead-contact'),
+      type: 'contact',
+      name,
+      email,
+      message,
+      createdAt: new Date().toISOString(),
+    };
+    await runTx(db, 'leads', 'readwrite', async (tx) => {
+      await requestToPromise(tx.objectStore('leads').add(record));
+    });
+    return record;
   },
 };
 
@@ -416,6 +528,10 @@ export function bindRepositories(db: IDBDatabase) {
       listByOwner: (ownerId: string) => favoritesRepository.listByOwner(db, ownerId),
       toggle: (ownerId: string, productId: string) =>
         favoritesRepository.toggle(db, ownerId, productId),
+    },
+    leads: {
+      addNewsletter: (email: string) => leadsRepository.addNewsletter(db, email),
+      addContact: (input: ContactLeadInput) => leadsRepository.addContact(db, input),
     },
   };
 }

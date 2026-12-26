@@ -28,7 +28,14 @@ export function NewsSection({ articles }: NewsSectionProps) {
                 data-wow-duration="2000ms"
               >
                 <div className="img-style">
-                  <img src={article.image} alt={`Guía: ${article.title}`} width={600} height={400} />
+                  <img
+                    src={article.image}
+                    alt={`Portada de la guía: ${article.title}`}
+                    width={1200}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="date-post">{formatDate(articlePublishedDate(article))}</span>
                 </div>
                 <div className="content-box">
@@ -42,6 +49,11 @@ export function NewsSection({ articles }: NewsSectionProps) {
               </Link>
             </div>
           ))}
+        </div>
+        <div className="text-center mt-20">
+          <Link to="/guias" className="tf-btn secondary">
+            Ver todas las guías
+          </Link>
         </div>
       </div>
     </section>

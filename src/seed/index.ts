@@ -17,7 +17,7 @@ import type {
   UserRole,
 } from '../types';
 
-export const SEED_VERSION = '2026-12-25.2';
+export const SEED_VERSION = '2026-12-26.2';
 
 export interface SeedUser {
   name: string;

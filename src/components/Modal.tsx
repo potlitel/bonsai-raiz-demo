@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface ModalProps {
   open: boolean;
@@ -11,18 +12,13 @@ interface ModalProps {
   dialogClassName?: string;
 }
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 interface ModalEntry {
   dialog: () => HTMLElement | null;
-  onClose: () => void;
 }
 
 /**
- * Pila de diálogos abiertos. Solo el diálogo superior captura Tab/Escape y
- * mantiene el foco; los editores pueden abrir un selector encima sin que
- * ambos modales reaccionen a la vez.
+ * Pila de diálogos abiertos: controla la clase del body y qué backdrop puede
+ * cerrar. El foco y Escape los gestiona `useFocusTrap` (también en pila).
  */
 const modalStack: ModalEntry[] = [];
 
@@ -34,98 +30,22 @@ function topEntry(): ModalEntry | undefined {
   return modalStack[modalStack.length - 1];
 }
 
-function focusablesIn(dialog: HTMLElement | null): HTMLElement[] {
-  if (!dialog) return [];
-  return Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((element) => {
-    if (element.hasAttribute('disabled')) return false;
-    if (element.getAttribute('aria-hidden') === 'true') return false;
-    return element.getClientRects().length > 0;
-  });
-}
-
-function handleGlobalKeyDown(event: KeyboardEvent): void {
-  if (modalStack.length === 0) return;
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    event.stopPropagation();
-    topEntry()?.onClose();
-    return;
-  }
-  if (event.key !== 'Tab') return;
-
-  const top = topEntry();
-  const dialog = top?.dialog() ?? null;
-  if (!top || !dialog) return;
-
-  const items = focusablesIn(dialog);
-  if (items.length === 0) {
-    event.preventDefault();
-    dialog.focus();
-    return;
-  }
-
-  const first = items[0];
-  const last = items[items.length - 1];
-  const active = document.activeElement as HTMLElement | null;
-
-  if (!active || !dialog.contains(active)) {
-    event.preventDefault();
-    (event.shiftKey ? last : first).focus();
-    return;
-  }
-
-  if (event.shiftKey && active === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && active === last) {
-    event.preventDefault();
-    first.focus();
-  }
-}
-
-function attachGlobalKeyDown(): void {
-  document.addEventListener('keydown', handleGlobalKeyDown, true);
-}
-
-function detachGlobalKeyDownIfEmpty(): void {
-  if (modalStack.length === 0) {
-    document.removeEventListener('keydown', handleGlobalKeyDown, true);
-  }
-}
-
 export function Modal({ open, id, titleId, onClose, children, dialogClassName }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLElement | null>(null);
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
 
   useEffect(() => {
     if (!open) return undefined;
-
-    triggerRef.current = document.activeElement as HTMLElement | null;
-    const dialog = dialogRef.current;
-    const entry: ModalEntry = {
-      dialog: () => dialogRef.current,
-      onClose: () => closeRef.current(),
-    };
-    const wasEmpty = modalStack.length === 0;
+    const entry: ModalEntry = { dialog: () => dialogRef.current };
     modalStack.push(entry);
     syncBodyClass();
-    if (wasEmpty) attachGlobalKeyDown();
-
-    const preferred = dialog?.querySelector<HTMLElement>('[data-autofocus]');
-    const first = focusablesIn(dialog)[0];
-    (preferred ?? first ?? dialog)?.focus();
-
     return () => {
       const index = modalStack.indexOf(entry);
       if (index >= 0) modalStack.splice(index, 1);
       syncBodyClass();
-      detachGlobalKeyDownIfEmpty();
-      const trigger = triggerRef.current;
-      if (trigger && trigger.isConnected) trigger.focus();
     };
   }, [open]);
+
+  useFocusTrap(open, dialogRef, onClose);
 
   if (!open) return null;
 
@@ -145,7 +65,7 @@ export function Modal({ open, id, titleId, onClose, children, dialogClassName }:
         ref={dialogRef}
         tabIndex={-1}
         onMouseDown={(event) => {
-          if (event.target === event.currentTarget && isTop()) closeRef.current();
+          if (event.target === event.currentTarget && isTop()) onClose();
         }}
       >
         <div
@@ -159,7 +79,7 @@ export function Modal({ open, id, titleId, onClose, children, dialogClassName }:
       <div
         className="modal-backdrop fade show bonsai-modal-backdrop"
         onClick={() => {
-          if (isTop()) closeRef.current();
+          if (isTop()) onClose();
         }}
       />
     </>,

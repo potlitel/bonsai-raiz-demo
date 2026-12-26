@@ -156,8 +156,20 @@ export function compareArticles(a: Article, b: Article): number {
   );
 }
 
+function isPublicArticle(article: Article): boolean {
+  return article.status === 'publicado' && article.publishedAt !== null;
+}
+
+/** Orden público: solo publicadas con fecha, más recientes primero. */
+export function comparePublishedArticles(a: Article, b: Article): number {
+  return (
+    timestamp(b.publishedAt) - timestamp(a.publishedAt) ||
+    a.title.localeCompare(b.title, 'es')
+  );
+}
+
 export function sortPublishedArticles(articles: Article[]): Article[] {
-  return articles.filter((article) => article.status === 'publicado').sort(compareArticles);
+  return articles.filter(isPublicArticle).sort(comparePublishedArticles);
 }
 
 export function validateBlocksStructure(blocks: unknown): string | null {

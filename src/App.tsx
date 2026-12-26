@@ -1,33 +1,98 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router';
+import { LoadingState } from './components/PageStates';
 import { ProtectedRoute } from './components/ProtectedRoute';
-import { AccountPage } from './pages/AccountPage';
-import { AdminPage } from './pages/AdminPage';
-import { CartPage } from './pages/CartPage';
-import { CatalogPage } from './pages/CatalogPage';
-import { CheckoutPage } from './pages/CheckoutPage';
-import { GuideDetailPage } from './pages/GuideDetailPage';
-import { GuidesPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
-import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
-import { ProductPage } from './pages/ProductPage';
 import { StorefrontLayout } from './components/StorefrontLayout';
+
+const CatalogPage = lazy(() =>
+  import('./pages/CatalogPage').then((module) => ({ default: module.CatalogPage })),
+);
+const ProductPage = lazy(() =>
+  import('./pages/ProductPage').then((module) => ({ default: module.ProductPage })),
+);
+const CartPage = lazy(() =>
+  import('./pages/CartPage').then((module) => ({ default: module.CartPage })),
+);
+const LoginPage = lazy(() =>
+  import('./pages/LoginPage').then((module) => ({ default: module.LoginPage })),
+);
+const CheckoutPage = lazy(() =>
+  import('./pages/CheckoutPage').then((module) => ({ default: module.CheckoutPage })),
+);
+const OrderConfirmationPage = lazy(() =>
+  import('./pages/OrderConfirmationPage').then((module) => ({
+    default: module.OrderConfirmationPage,
+  })),
+);
+const AccountPage = lazy(() =>
+  import('./pages/AccountPage').then((module) => ({ default: module.AccountPage })),
+);
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage').then((module) => ({ default: module.AdminPage })),
+);
+const GuidesPage = lazy(() =>
+  import('./pages/GuidesPage').then((module) => ({ default: module.GuidesPage })),
+);
+const GuideDetailPage = lazy(() =>
+  import('./pages/GuideDetailPage').then((module) => ({ default: module.GuideDetailPage })),
+);
+
+function RouteFallback() {
+  return (
+    <section className="flat-section">
+      <div className="container">
+        <LoadingState message="Cargando página…" />
+      </div>
+    </section>
+  );
+}
 
 export default function App() {
   return (
     <Routes>
       <Route element={<StorefrontLayout />}>
         <Route index element={<HomePage />} />
-        <Route path="catalogo" element={<CatalogPage />} />
-        <Route path="producto/:slug" element={<ProductPage />} />
-        <Route path="carrito" element={<CartPage />} />
-        <Route path="entrar" element={<LoginPage />} />
+        <Route
+          path="catalogo"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <CatalogPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="producto/:slug"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <ProductPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="carrito"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <CartPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="entrar"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <LoginPage />
+            </Suspense>
+          }
+        />
         <Route
           path="checkout"
           element={
             <ProtectedRoute>
-              <CheckoutPage />
+              <Suspense fallback={<RouteFallback />}>
+                <CheckoutPage />
+              </Suspense>
             </ProtectedRoute>
           }
         />
@@ -35,7 +100,9 @@ export default function App() {
           path="pedido/:id"
           element={
             <ProtectedRoute>
-              <OrderConfirmationPage />
+              <Suspense fallback={<RouteFallback />}>
+                <OrderConfirmationPage />
+              </Suspense>
             </ProtectedRoute>
           }
         />
@@ -43,7 +110,9 @@ export default function App() {
           path="cuenta"
           element={
             <ProtectedRoute>
-              <AccountPage />
+              <Suspense fallback={<RouteFallback />}>
+                <AccountPage />
+              </Suspense>
             </ProtectedRoute>
           }
         />
@@ -51,12 +120,28 @@ export default function App() {
           path="admin"
           element={
             <ProtectedRoute requireAdmin>
-              <AdminPage />
+              <Suspense fallback={<RouteFallback />}>
+                <AdminPage />
+              </Suspense>
             </ProtectedRoute>
           }
         />
-        <Route path="guias" element={<GuidesPage />} />
-        <Route path="guias/:slug" element={<GuideDetailPage />} />
+        <Route
+          path="guias"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <GuidesPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="guias/:slug"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <GuideDetailPage />
+            </Suspense>
+          }
+        />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

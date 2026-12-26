@@ -22,7 +22,14 @@ export function TeamSection({ team }: TeamSectionProps) {
                   data-wow-duration="2000ms"
                 >
                   <div className="box-img img-style">
-                    <img src={member.image || undefined} alt={member.alt} />
+                    <img
+                      src={member.image || undefined}
+                      alt={member.alt}
+                      width={300}
+                      height={300}
+                      loading="lazy"
+                      decoding="async"
+                    />
                     <ul className="agent-social" aria-hidden="true">
                       <li>
                         <span className="icon icon-facebook" />

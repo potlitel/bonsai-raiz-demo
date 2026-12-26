@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { getShippingMethod } from '../checkout/shipping';
 import { ordersRepository } from '../db/ordersRepository';
 import { formatDate, formatUsd } from '../lib/format';
+import { usePageMeta } from '../seo/usePageMeta';
 import type { OrderRecord } from '../types';
 import { useAuth } from '../state/AuthContext';
 import { useStore } from '../state/StoreContext';
@@ -25,14 +26,17 @@ function orderSummaryLines(order: OrderRecord): string {
 
 export function OrderConfirmationPage() {
   const { id } = useParams<{ id: string }>();
-  const { db, status, settings } = useStore();
+  const { db, status } = useStore();
   const { user } = useAuth();
   const [order, setOrder] = useState<OrderRecord | null>(null);
   const [loaded, setLoaded] = useState(false);
 
-  useEffect(() => {
-    document.title = `Pedido ${id ?? ''} — ${settings.name}`;
-  }, [id, settings.name]);
+  usePageMeta({
+    title: id ? `Pedido ${id}` : 'Pedido',
+    description:
+      'Confirmación de pedido simulado en la demo local de Bonsái & Raíz. Tus datos quedan guardados en este navegador.',
+    path: `/pedido/${id ?? ''}`,
+  });
 
   useEffect(() => {
     if (status !== 'ready' || !db || !id) return undefined;

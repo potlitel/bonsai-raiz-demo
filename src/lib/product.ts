@@ -1,6 +1,6 @@
 import type { Difficulty, Product } from '../types';
 
-export const DEFAULT_PRODUCT_IMAGE = '/images/bonsai/ficus-retusa.jpg';
+export const DEFAULT_PRODUCT_IMAGE = '/images/bonsai/ficus-retusa.webp';
 
 export function difficultyLabel(difficulty: Difficulty): string {
   return difficulty.charAt(0).toUpperCase() + difficulty.slice(1);

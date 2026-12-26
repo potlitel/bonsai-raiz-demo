@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { formatUsd } from '../../lib/format';
+import { Tabs } from '../Tabs';
 import type { Category } from '../../types';
 import { NiceSelect } from '../NiceSelect';
 
@@ -103,7 +104,6 @@ export function SearchForm({ categories }: SearchFormProps) {
   const [heightMin, setHeightMin] = useState(HEIGHT_MIN);
   const [heightMax, setHeightMax] = useState(HEIGHT_MAX);
   const [advancedOpen, setAdvancedOpen] = useState(false);
-  const tabRefs = useRef<Array<HTMLAnchorElement | null>>([]);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const filterButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -157,18 +157,6 @@ export function SearchForm({ categories }: SearchFormProps) {
     );
   };
 
-  const onTabKeyDown = (event: KeyboardEvent<HTMLAnchorElement>, index: number) => {
-    let next = index;
-    if (event.key === 'ArrowRight') next = (index + 1) % TABS.length;
-    else if (event.key === 'ArrowLeft') next = (index - 1 + TABS.length) % TABS.length;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = TABS.length - 1;
-    else return;
-    event.preventDefault();
-    setTab(TABS[next].id);
-    tabRefs.current[next]?.focus();
-  };
-
   const categoryOptions: FilterOption[] = [
     { value: '', label: 'Todas' },
     ...categories.map((item) => ({ value: item.slug, label: item.name })),
@@ -183,38 +171,25 @@ export function SearchForm({ categories }: SearchFormProps) {
 
   return (
     <div className="flat-tab flat-tab-form">
-      <ul className="nav-tab-form style-1 justify-content-center" role="tablist" aria-label="Tipo de búsqueda">
-        {TABS.map((item, index) => (
-          <li className="nav-tab-item" role="presentation" key={item.id}>
-            <a
-              href={`#${item.id}`}
-              className={`nav-link-item${tab === item.id ? ' active' : ''}`}
-              role="tab"
-              id={`hero-tab-${item.id}`}
-              aria-selected={tab === item.id}
-              aria-controls="hero-search-panel"
-              tabIndex={tab === item.id ? 0 : -1}
-              ref={(el) => {
-                tabRefs.current[index] = el;
-              }}
-              onClick={(event) => {
-                event.preventDefault();
-                setTab(item.id);
-              }}
-              onKeyDown={(event) => onTabKeyDown(event, index)}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div className="tab-content">
-        <div
-          className="tab-pane fade active show"
-          id="hero-search-panel"
-          role="tabpanel"
-          aria-labelledby={`hero-tab-${tab}`}
-        >
+      <Tabs
+        items={TABS}
+        activeId={tab}
+        onChange={setTab}
+        ariaLabel="Tipo de búsqueda"
+        idPrefix="hero"
+        listClassName="nav-tab-form style-1 justify-content-center"
+        listItemClassName="nav-tab-item"
+        tabClassName={(isActive) => `nav-link-item${isActive ? ' active' : ''}`}
+        renderTab={(tabProps, item) => (
+          <a href={`#${item.id}`} {...tabProps}>
+            {item.label}
+          </a>
+        )}
+        panelId="hero-search-panel"
+        panelTabIndex={-1}
+        panelWrapperClassName="tab-content"
+        panelClassName="tab-pane fade active show"
+      >
           <div className="form-sl">
             <form method="get" onSubmit={handleSubmit} noValidate>
               <div className="wd-find-select">
@@ -499,8 +474,7 @@ export function SearchForm({ categories }: SearchFormProps) {
               </div>
             </form>
           </div>
-        </div>
-      </div>
+      </Tabs>
     </div>
   );
 }

@@ -1,20 +1,20 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { QuantityControl } from '../components/QuantityControl';
 import { formatUsd } from '../lib/format';
 import { DEFAULT_PRODUCT_IMAGE, productImage } from '../lib/product';
+import { usePageMeta } from '../seo/usePageMeta';
 import { useCart, type CartItem } from '../state/CartContext';
-import { useStore } from '../state/StoreContext';
-
 
 export function CartPage() {
   const { items, count, subtotalCents, unavailableCount, loading, error, setQty, remove } =
     useCart();
-  const { settings } = useStore();
 
-  useEffect(() => {
-    document.title = `Carrito — ${settings.name}`;
-  }, [settings.name]);
+  usePageMeta({
+    title: 'Carrito',
+    description:
+      'Revisá los bonsáis de tu carrito y sus cantidades antes de continuar. Tus productos se guardan en este navegador.',
+    path: '/carrito',
+  });
 
   const handleRemove = (item: CartItem) => {
     void remove(item.productId).catch(() => {

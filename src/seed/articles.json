@@ -1,19 +1,22 @@
 [
   {
     "id": "art-riego",
-    "slug": "guia-de-riego-para-bonsais",
-    "title": "Guía de riego para bonsáis: cuándo y cuánto agua",
-    "excerpt": "El riego es el cuidado que más dudas genera. Aprende a leer el sustrato y a regar según la estación.",
-    "image": "/images/bonsai/ficus-retusa.jpg",
-    "publishedAt": "2026-12-15",
+    "slug": "riego-del-bonsai-cuando-y-cuanto",
+    "title": "Riego del bonsái: cuándo y cuánto",
+    "excerpt": "El riego es el cuidado que más dudas genera. Aprendé a leer el sustrato y a regar según la estación sin encharcar las raíces.",
+    "image": "/images/bonsai/guias/riego-bonsai.webp",
+    "publishedAt": "2026-12-18T09:00:00.000Z",
     "category": "Cuidados básicos",
     "author": "Marta Ruiz",
     "readTime": "6 min",
     "featured": 1,
+    "status": "publicado",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "updatedAt": "2026-12-18T09:00:00.000Z",
     "body": [
       {
         "type": "paragraph",
-        "text": "Regar un bonsái no es seguir un calendario fijo: depende de la especie, del sustrato, de la maceta y del clima. La regla de oro es comprobar la humedad antes de coger la regadera."
+        "text": "Regar un bonsái no es seguir un calendario fijo: depende de la especie, del sustrato, del tamaño de la maceta y del clima de cada semana. La regla de oro es comprobar la humedad antes de agarrar la regadera."
       },
       {
         "type": "heading",
@@ -21,91 +24,162 @@
       },
       {
         "type": "paragraph",
-        "text": "Introduce el dedo un centímetro en la tierra o usa un palillo de madera. Si sale seco, es momento de regar. Si aún está fresco, espera unas horas."
+        "text": "Introducí un dedo un centímetro en la tierra o utilizá un palillo de madera. Si al retirarlo está seco, es momento de regar; si todavía se siente fresco, conviene esperar unas horas. El musgo superficial también ayuda como señal: se aclara cuando la maceta empieza a pedir agua."
+      },
+      {
+        "type": "heading",
+        "text": "Cuánta agua aplicar"
+      },
+      {
+        "type": "paragraph",
+        "text": "Regá de forma abundante hasta que el agua salga por los agujeros de drenaje. Ese recorrido renueva el aire de las raíces y arrastra sales acumuladas. Después retirá el agua que quedó en la bandeja para que las raíces no permanezcan sumergidas."
       },
       {
         "type": "list",
         "items": [
-          "Riega por la mañana o al atardecer, nunca con el sol en lo alto.",
-          "Aplica agua hasta que salga por los agujeros de drenaje.",
-          "Vacía la bandeja para evitar que las raíces queden encharcadas."
+          "Regá por la mañana o al atardecer, nunca con el sol fuerte sobre las hojas.",
+          "Usá agua a temperatura ambiente y deja reposar la del grifo unas horas si es muy dura.",
+          "Si el sustrato se separó de la maceta y el agua corre demasiado rápido, sumergí la maceta unos minutos para rehidratarlo.",
+          "En días calurosos puede hacer falta regar dos veces; revisá la humedad en lugar de repetir la rutina."
         ]
       },
       {
         "type": "heading",
-        "text": "Riego en cada estación"
+        "text": "El riego según la estación"
       },
       {
         "type": "paragraph",
-        "text": "En primavera y otoño el riego suele ser moderado. En verano, con altas temperaturas, puede ser diario. En invierno, muchas especies caducas apenas necesitan agua."
+        "text": "En primavera y otoño el riego suele ser moderado, porque el crecimiento es activo pero las temperaturas son suaves. Durante el verano el consumo aumenta y muchas especies necesitan agua a diario. En invierno, los caducos pierden la hoja y apenas beben: reducí la frecuencia y mantené el sustrato apenas húmedo, nunca empapado."
+      },
+      {
+        "type": "paragraph",
+        "text": "Si las hojas amarillean desde la base o el sustrato huele mal, probablemente haya exceso de agua. Si se secan las puntas y los brotes se caen, el árbol está pasando sed. Observar la planta cada mañana te dará más información que cualquier calendario."
       }
     ]
   },
   {
     "id": "art-poda",
-    "slug": "poda-de-formacion-paso-a-paso",
-    "title": "Poda de formación paso a paso: da forma a tu bonsái",
-    "excerpt": "Descubre cuándo podar, qué herramientas usar y cómo mantener la silueta sin estresar al árbol.",
-    "image": "/images/bonsai/arce-japones.jpg",
-    "publishedAt": "2026-12-11",
+    "slug": "poda-basica-para-mantener-la-forma",
+    "title": "Poda básica para mantener la forma",
+    "excerpt": "Cuándo podar, qué herramientas usar y cómo conservar la silueta de tu bonsái sin estresar al árbol.",
+    "image": "/images/bonsai/guias/poda-bonsai.webp",
+    "publishedAt": "2026-12-12T09:00:00.000Z",
     "category": "Técnicas",
     "author": "Julián Ortega",
     "readTime": "8 min",
     "featured": 1,
+    "status": "publicado",
+    "createdAt": "2026-12-12T09:00:00.000Z",
+    "updatedAt": "2026-12-12T09:00:00.000Z",
     "body": [
       {
         "type": "paragraph",
-        "text": "La poda de formación define la estructura del bonsái. Conviene trabajarla en el momento adecuado y con herramientas limpias y afiladas."
+        "text": "La poda mantiene la silueta y estimula la ramificación fina. Antes de cortar, observá el árbol desde varios ángulos y imaginá cómo crecerá cada rama en las próximas semanas. Es preferible hacer cortes pequeños y revisar el resultado que quitar demasiado de una sola vez."
       },
       {
         "type": "heading",
-        "text": "Cuándo podar"
+        "text": "Herramientas limpias y afiladas"
       },
       {
         "type": "paragraph",
-        "text": "La poda de estructura se realiza al final del invierno, antes de la brotación. La poda de mantenimiento se hace en primavera y verano, retirando brotes mal orientados."
+        "text": "Usá tijeras de poda cóncavas para ramas medianas, pinzas para madera seca y tijeras de ramificación para brotes tiernos. Desinfectá las hojas con alcohol antes y después de trabajar, sobre todo si pasás de un árbol a otro."
+      },
+      {
+        "type": "heading",
+        "text": "Poda de estructura y poda de mantenimiento"
+      },
+      {
+        "type": "paragraph",
+        "text": "La poda de estructura se realiza a finales del invierno, antes de que el árbol brote. Ahí se eliminan ramas mal orientadas, cruces y troncos secundarios que no aportan a la composición. La poda de mantenimiento se hace durante la primavera y el verano: se despuntan los brotes nuevos cuando ya tienen varias hojas y se aclara el interior de la copa para que entre luz."
       },
       {
         "type": "list",
         "items": [
-          "Usa tijeras de poda o alambre de cobre según el objetivo.",
-          "Corta siempre por encima de un par de yemas.",
-          "Sella los cortes grandes para proteger la madera."
+          "Cortá siempre un poco por encima de un par de yemas orientadas hacia afuera.",
+          "Eliminá primero las ramas secas, enfermas o que se cruzan; después decidí la forma.",
+          "No podés más de un tercio del follaje en una sola sesión.",
+          "Sellá los cortes grandes con pasta cicatrizante y evitá mojar la herida durante unos días.",
+          "En especies que sangran savia, como ciertos arces, podá cuando el árbol está en reposo."
         ]
+      },
+      {
+        "type": "heading",
+        "text": "Alambrado después de la poda"
+      },
+      {
+        "type": "paragraph",
+        "text": "Si necesitás dirigir una rama, coloca el alambre después de la poda y en la dirección del crecimiento deseado. Envolvé la rama con cuidado, fijá el extremo en la maceta o en una rama más gruesa y revisá el alambre cada pocas semanas para retirarlo antes de que marque la corteza."
+      },
+      {
+        "type": "paragraph",
+        "text": "Una poda bien hecha no se nota de inmediato: el árbol responde con yemas nuevas y una copa más densa en las semanas siguientes. Si una rama queda demasiado larga, esperá a que madure y volvé a despuntar con paciencia."
       }
     ]
   },
   {
     "id": "art-trasplante",
-    "slug": "trasplante-y-sustrato-para-bonsais",
-    "title": "Trasplante y sustrato: el secreto de unas raíces sanas",
-    "excerpt": "Qué mezcla usar, cada cuánto trasplantar y cómo revisar las raíces sin dañar el árbol.",
-    "image": "/images/bonsai/pino-negro.jpg",
-    "publishedAt": "2026-12-07",
+    "slug": "trasplante-y-sustrato-guia-para-principiantes",
+    "title": "Trasplante y sustrato: guía para principiantes",
+    "excerpt": "Qué mezcla usar, cada cuánto trasplantar y cómo revisar las raíces sin dañar un árbol joven o consolidado.",
+    "image": "/images/bonsai/guias/trasplante-bonsai.webp",
+    "publishedAt": "2026-12-05T09:00:00.000Z",
     "category": "Sustratos",
     "author": "Lucía Navarro",
-    "readTime": "5 min",
+    "readTime": "7 min",
     "featured": 0,
+    "status": "publicado",
+    "createdAt": "2026-12-05T09:00:00.000Z",
+    "updatedAt": "2026-12-05T09:00:00.000Z",
     "body": [
       {
         "type": "paragraph",
-        "text": "Un buen sustrato debe retener humedad y, a la vez, drenar rápido. La mayor parte de los problemas de raíces vienen de mezclas demasiado compactas."
+        "text": "Un buen sustrato tiene que retener la humedad justa y, al mismo tiempo, drenar rápido. La mayoría de los problemas de raíces en un bonsái empiezan con una mezcla demasiado compacta que deja el agua estancada y deja las raíces sin oxígeno."
       },
       {
         "type": "heading",
-        "text": "Mezcla recomendada"
+        "text": "Mezcla recomendada para empezar"
+      },
+      {
+        "type": "paragraph",
+        "text": "No existe una receta única: cada especie y cada clima piden proporciones distintas. Para un árbol joven de hoja caduca, una base equilibrada suele funcionar bien; para coníferas conviene más material drenante y menos orgánico."
       },
       {
         "type": "list",
         "items": [
-          "Akadama o arcilla calcinada para la estructura.",
-          "Piedra pómez o grava volcánica para el drenaje.",
-          "Sustrato orgánico en pequeña proporción para especies de hoja caduca."
+          "Akadama o arcilla calcinada para dar estructura y retener nutrientes.",
+          "Piedra pómez o grava volcánica para asegurar el drenaje.",
+          "Sustrato orgánico en pequeña proporción para especies de hoja caduca.",
+          "Musgo de sphagnum rehidratado solo como capa superior si el clima es seco."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Cuándo trasplantar"
+      },
+      {
+        "type": "paragraph",
+        "text": "El momento ideal es justo antes de la brotación de primavera, cuando las yemas empiezan a hincharse. Los árboles jóvenes y de crecimiento rápido se trasplantan cada uno o dos años; los ejemplares consolidados, cada tres o cuatro. Si las raíces salen por los agujeros de drenaje o el agua tarda en atravesar la maceta, es señal de que el trasplante no puede esperar una temporada más."
+      },
+      {
+        "type": "heading",
+        "text": "Paso a paso"
+      },
+      {
+        "type": "paragraph",
+        "text": "Retirá el árbol con cuidado, sacudí el sustrato viejo y abrí el cepellón con los dedos sin desgarrar las raíces finas. Recortá las raíces gruesas que crecen hacia abajo o rodean la maceta y conservá la mayor cantidad posible de raicillas. Colocá el árbol a la misma altura que antes, rellená con la mezcla nueva presionando apenas para eliminar bolsas de aire y regá abundantemente para asentar el sustrato."
+      },
+      {
+        "type": "list",
+        "items": [
+          "No fertilices las primeras semanas después del trasplante.",
+          "Mantené el árbol a la sombra clara y protegido del viento los primeros días.",
+          "Esperá a ver brotes nuevos antes de retomar la rutina de riego y abono.",
+          "Fijá el árbol con alambre si la maceta es nueva para que no se mueva."
         ]
       },
       {
         "type": "paragraph",
-        "text": "Trasplanta cada dos o tres años en primavera, justo antes de la brotación, y no riegues en exceso los primeros días."
+        "text": "Trasplantar da un poco de miedo la primera vez, pero con una mezcla aireada y un postoperatorio tranquilo el árbol recupera el ritmo en pocas semanas. Anotá la fecha del trasplante para saber cuándo volver a revisar las raíces."
       }
     ]
   }

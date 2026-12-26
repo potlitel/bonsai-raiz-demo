@@ -6,6 +6,7 @@ import { CartProvider } from './state/CartContext';
 import { FavoritesProvider } from './state/FavoritesContext';
 import { StoreProvider } from './state/StoreContext';
 import { ToastProvider } from './state/ToastContext';
+import './styles/a11y.css';
 import './styles/app.css';
 import './styles/native.css';
 import './styles/commerce.css';

@@ -4,7 +4,7 @@
     "slug": "interior",
     "name": "Interior",
     "description": "Bonsáis de interior que prosperan con luz indirecta y cuidados sencillos.",
-    "image": "/images/bonsai/ficus-retusa.jpg",
+    "image": "/images/bonsai/ficus-retusa.webp",
     "order": 1
   },
   {
@@ -12,7 +12,7 @@
     "slug": "exterior",
     "name": "Exterior",
     "description": "Especies resistentes para balcón o jardín, amantes del sol y del aire libre.",
-    "image": "/images/bonsai/arce-japones.jpg",
+    "image": "/images/bonsai/arce-japones.webp",
     "order": 2
   },
   {
@@ -20,7 +20,7 @@
     "slug": "shohin",
     "name": "Shohin",
     "description": "Pequeños ejemplares de gran carácter, perfectos para espacios reducidos.",
-    "image": "/images/bonsai/enebro-shohin.jpg",
+    "image": "/images/bonsai/enebro-shohin.webp",
     "order": 3
   },
   {
@@ -28,7 +28,7 @@
     "slug": "cascada",
     "name": "Cascada",
     "description": "Bonsáis con caída elegante que desbordan su maceta en busca de luz.",
-    "image": "/images/bonsai/serissa-cascada.jpg",
+    "image": "/images/bonsai/serissa-cascada.webp",
     "order": 4
   },
   {
@@ -36,7 +36,7 @@
     "slug": "bosque",
     "name": "Bosque",
     "description": "Composiciones de varios troncos que recrean un pequeño paisaje viviente.",
-    "image": "/images/bonsai/bosque-zelkova.jpg",
+    "image": "/images/bonsai/bosque-zelkova.webp",
     "order": 5
   }
 ]

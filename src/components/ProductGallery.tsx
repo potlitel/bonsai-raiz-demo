@@ -30,6 +30,8 @@ export function ProductGallery({ images, name, badges }: ProductGalleryProps) {
           alt={`${name} — imagen ${safeActive + 1} de ${list.length}`}
           width={1200}
           height={800}
+          decoding="async"
+          fetchPriority="high"
         />
       </div>
       {list.length > 1 && (
@@ -47,7 +49,7 @@ export function ProductGallery({ images, name, badges }: ProductGalleryProps) {
               aria-pressed={index === safeActive}
               onClick={() => setActive(index)}
             >
-              <img src={image} alt="" width={600} height={400} loading="lazy" />
+              <img src={image} alt="" width={600} height={400} loading="lazy" decoding="async" />
             </button>
           ))}
         </div>

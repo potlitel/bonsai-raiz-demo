@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { BonsaiCard } from '../components/BonsaiCard';
 import { CatalogFilters } from '../components/CatalogFilters';
 import { SortSelect } from '../components/SortSelect';
+import { EmptyState, ErrorState } from '../components/PageStates';
 import {
   PAGE_SIZE,
   SORT_OPTIONS,
@@ -12,13 +13,14 @@ import {
   parseCatalogSearchParams,
   type CatalogFilterPatch,
 } from '../lib/catalog';
+import { usePageMeta } from '../seo/usePageMeta';
 import { commerceErrorMessage } from '../state/commerceError';
 import { useStore } from '../state/StoreContext';
 import type { Product, ProductSort } from '../types';
 
 export function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { status, categories, products, repositories, retry, settings } = useStore();
+  const { status, categories, products, repositories, retry } = useStore();
   const query = useMemo(() => parseCatalogSearchParams(searchParams), [searchParams]);
 
   const [results, setResults] = useState<Product[]>([]);
@@ -26,9 +28,12 @@ export function CatalogPage() {
   const [error, setError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
 
-  useEffect(() => {
-    document.title = `Catálogo — ${settings.name}`;
-  }, [settings.name]);
+  usePageMeta({
+    title: 'Catálogo',
+    description:
+      'Explorá el catálogo de bonsáis: filtrá por categoría, precio, dificultad y disponibilidad. Demo local con envío protegido.',
+    path: '/catalogo',
+  });
 
   useEffect(() => {
     if (status === 'error') {
@@ -201,16 +206,14 @@ export function CatalogPage() {
     return (
       <section className="flat-section bonsai-catalog-page">
         <div className="container">
-          <div className="bonsai-notice" role="alert">
-            <div className="text-subtitle text-primary">Catálogo</div>
-            <h1 className="h4 mt-4">No se pudo cargar el catálogo</h1>
-            <p className="mt-12 text-variant-1">
-              Este demo necesita el almacenamiento local del navegador para mostrar los bonsáis.
-            </p>
-            <button type="button" className="tf-btn primary mt-20" onClick={retry}>
-              Reintentar
-            </button>
-          </div>
+          <ErrorState
+            headingLevel="h1"
+            headingClassName="h4 mt-4"
+            eyebrow="Catálogo"
+            title="No se pudo cargar el catálogo"
+            message="Este demo necesita el almacenamiento local del navegador para mostrar los bonsáis."
+            onRetry={retry}
+          />
         </div>
       </section>
     );
@@ -318,32 +321,22 @@ export function CatalogPage() {
               )}
 
               {!loading && error && (
-                <div className="bonsai-notice" role="alert">
-                  <h2 className="h5 fw-7">No se pudo cargar el catálogo</h2>
-                  <p className="mt-12 text-variant-1">{error}</p>
-                  <button
-                    type="button"
-                    className="tf-btn primary mt-20"
-                    onClick={() => setReloadTick((value) => value + 1)}
-                  >
-                    Reintentar
-                  </button>
-                </div>
+                <ErrorState
+                  title="No se pudo cargar el catálogo"
+                  message={error}
+                  onRetry={() => setReloadTick((value) => value + 1)}
+                />
               )}
 
               {!loading && !error && results.length === 0 && (
-                <div className="bonsai-notice bonsai-catalog-empty" role="status">
-                  <div className="bonsai-catalog-empty-icon" aria-hidden="true">
-                    <span className="icon icon-search" />
-                  </div>
-                  <h2 className="h5 fw-7">No encontramos bonsáis con esos filtros</h2>
-                  <p className="mt-12 text-variant-1">
-                    Probá ampliar el rango de precio, cambiar la dificultad o revisar la búsqueda.
-                  </p>
-                  <button type="button" className="tf-btn primary mt-20" onClick={clearFilters}>
-                    Limpiar filtros
-                  </button>
-                </div>
+                <EmptyState
+                  className="bonsai-notice bonsai-catalog-empty"
+                  iconClassName="icon icon-search"
+                  title="No encontramos bonsáis con esos filtros"
+                  message="Probá ampliar el rango de precio, cambiar la dificultad o revisar la búsqueda."
+                  actionLabel="Limpiar filtros"
+                  onAction={clearFilters}
+                />
               )}
 
               {!loading && !error && results.length > 0 && (

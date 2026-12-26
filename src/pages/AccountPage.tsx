@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { ContactSupportCard } from '../components/ContactSupportCard';
+import { LoadingState } from '../components/PageStates';
 import { couponsRepository } from '../db/couponsRepository';
 import { ordersRepository } from '../db/ordersRepository';
 import { articlePublishedDate, sortPublishedArticles } from '../lib/editorial';
@@ -11,6 +12,7 @@ import { commerceErrorMessage } from '../state/commerceError';
 import { useAuth } from '../state/AuthContext';
 import { useCart } from '../state/CartContext';
 import { useFavorites } from '../state/FavoritesContext';
+import { usePageMeta } from '../seo/usePageMeta';
 import { useStore } from '../state/StoreContext';
 import { useToast } from '../state/ToastContext';
 
@@ -374,7 +376,7 @@ function FavoriteCard({
 }
 
 export function AccountPage() {
-  const { settings, db, status, products, articles, content } = useStore();
+  const { db, status, products, articles, content } = useStore();
   const { user, logout } = useAuth();
   const {
     favorites,
@@ -403,9 +405,12 @@ export function AccountPage() {
   const copyTimer = useRef<number | null>(null);
   const userId = user?.id ?? null;
 
-  useEffect(() => {
-    document.title = `Mi cuenta — ${settings.name}`;
-  }, [settings.name]);
+  usePageMeta({
+    title: 'Mi cuenta',
+    description:
+      'Gestioná tus pedidos, favoritos, cupones y datos de perfil en la demo local de Bonsái & Raíz.',
+    path: '/cuenta',
+  });
 
   useEffect(() => {
     if (status !== 'ready' || !db || !userId) return undefined;
@@ -656,10 +661,12 @@ export function AccountPage() {
         >
           <div className="bonsai-account-hero-media" aria-hidden="true">
             <img
-              src="/images/bonsai/bosque-zelkova.jpg"
+              src="/images/bonsai/bosque-zelkova.webp"
               alt=""
               width={1200}
               height={800}
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <span className="bonsai-account-hero-blob is-one" aria-hidden="true" />
@@ -857,10 +864,12 @@ export function AccountPage() {
               </header>
 
               {ordersLoading && (
-                <div className="bonsai-account-loading" role="status" aria-live="polite">
-                  <span className="bonsai-account-spinner" aria-hidden="true" />
-                  <p>Cargando tus pedidos…</p>
-                </div>
+                <LoadingState
+                  className="bonsai-account-loading"
+                  spinnerClassName="bonsai-account-spinner"
+                  textClassName=""
+                  message="Cargando tus pedidos…"
+                />
               )}
 
               {!ordersLoading && ordersError && (
@@ -999,10 +1008,12 @@ export function AccountPage() {
               </header>
 
               {favoritesLoading && (
-                <div className="bonsai-account-loading" role="status" aria-live="polite">
-                  <span className="bonsai-account-spinner" aria-hidden="true" />
-                  <p>Cargando tus favoritos…</p>
-                </div>
+                <LoadingState
+                  className="bonsai-account-loading"
+                  spinnerClassName="bonsai-account-spinner"
+                  textClassName=""
+                  message="Cargando tus favoritos…"
+                />
               )}
 
               {!favoritesLoading && favoriteProducts.length === 0 && (

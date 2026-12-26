@@ -60,6 +60,10 @@ export function TestimonialsSlider({ reviews }: TestimonialsSliderProps) {
                           <img
                             src={review.avatar ?? '/theme/images/avatar/avt-5.jpg'}
                             alt={`Retrato de ${review.author}`}
+                            width={80}
+                            height={80}
+                            loading="lazy"
+                            decoding="async"
                           />
                         </div>
                         <div className="info">

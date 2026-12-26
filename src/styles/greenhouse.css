@@ -69,7 +69,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: url("/images/bonsai/bosque-zelkova.jpg");
+  background-image: url("/images/bonsai/bosque-zelkova.webp");
   background-position: center 58%;
   background-size: cover;
   opacity: 0.16;
@@ -2187,6 +2187,14 @@
 
 .bonsai-greenhouse-guide-not-found {
   text-align: center;
+}
+
+.bonsai-greenhouse-guide-products {
+  padding: 0 0 80px;
+}
+
+.bonsai-greenhouse-guide-products .box-title {
+  margin-bottom: 30px;
 }
 
 /* Listado y editor de guías en El invernadero ----------------------- */

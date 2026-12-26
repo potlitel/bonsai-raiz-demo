@@ -70,6 +70,26 @@ export function HeroSlider({ slides, slideIndex }: HeroSliderProps = {}) {
   const { activeIndex: activeWordIndex, wrapperRef } = useRotatingWords(words);
   const backgroundImage = active?.image ? `url("${active.image}")` : undefined;
 
+  // La imagen del hero es fondo CSS: la precargamos con prioridad alta.
+  useEffect(() => {
+    if (!active?.image) return undefined;
+    let link = document.head.querySelector<HTMLLinkElement>('#bonsai-hero-preload');
+    if (!link) {
+      link = document.createElement('link');
+      link.id = 'bonsai-hero-preload';
+      link.setAttribute('rel', 'preload');
+      link.setAttribute('as', 'image');
+      document.head.appendChild(link);
+    }
+    link.setAttribute('href', active.image);
+    link.setAttribute('fetchpriority', 'high');
+    return () => {
+      link?.remove();
+    };
+  }, [active?.image]);
+  // En la Home es el único h1; en la vista previa del admin debe ser h2.
+  const Heading = isPreview ? 'h2' : 'h1';
+
   return (
     <section
       className="flat-slider home-1"
@@ -84,7 +104,7 @@ export function HeroSlider({ slides, slideIndex }: HeroSliderProps = {}) {
           <div className="col-lg-12">
             <div className="slider-content">
               <div className="heading text-center">
-                <h1 className="text-white animationtext slide">
+                <Heading className="text-white animationtext slide">
                   {title}{' '}
                   <span className="tf-text s1 cd-words-wrapper" ref={wrapperRef}>
                     {words.map((word, index) => (
@@ -98,7 +118,7 @@ export function HeroSlider({ slides, slideIndex }: HeroSliderProps = {}) {
                       </span>
                     ))}
                   </span>
-                </h1>
+                </Heading>
                 <p
                   className="subtitle text-white body-1 wow fadeIn"
                   data-wow-delay=".8s"

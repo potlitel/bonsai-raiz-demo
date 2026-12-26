@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 import { useSearchParams } from 'react-router';
 import { CategoriesSection } from '../components/admin/CategoriesSection';
 import { ContentSection } from '../components/admin/ContentSection';
@@ -9,6 +9,7 @@ import { GreenhouseSummary } from '../components/admin/GreenhouseSummary';
 import { GuidesSection } from '../components/admin/GuidesSection';
 import { OrdersSection } from '../components/admin/OrdersSection';
 import { ProductsSection } from '../components/admin/ProductsSection';
+import { ErrorState, LoadingState } from '../components/PageStates';
 import { useGreenhouseData } from '../hooks/useGreenhouseData';
 import {
   GREENHOUSE_ACTION_SECTIONS,
@@ -18,11 +19,10 @@ import {
   type GreenhouseAction,
   type GreenhouseSectionId,
 } from '../lib/greenhouse';
+import { usePageMeta } from '../seo/usePageMeta';
 import { useAuth } from '../state/AuthContext';
-import { useStore } from '../state/StoreContext';
 
 export function AdminPage() {
-  const { settings } = useStore();
   const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -35,9 +35,12 @@ export function AdminPage() {
 
   const { status, error, data, kpis, reload, refreshAll, retry } = useGreenhouseData();
 
-  useEffect(() => {
-    document.title = `El invernadero — ${settings.name}`;
-  }, [settings.name]);
+  usePageMeta({
+    title: 'El invernadero',
+    description:
+      'Administrá productos, categorías, guías, pedidos, cupones y contenido del demo local de Bonsái & Raíz.',
+    path: '/admin',
+  });
 
   const navigateTo = useCallback(
     (nextSection: GreenhouseSectionId, action?: GreenhouseAction) => {
@@ -98,19 +101,21 @@ export function AdminPage() {
 
         <div className="bonsai-greenhouse-content">
           {status === 'loading' && (
-            <div className="bonsai-greenhouse-state" role="status" aria-live="polite">
-              <span className="bonsai-greenhouse-spinner" aria-hidden="true" />
-              <p>Cargando datos del invernadero…</p>
-            </div>
+            <LoadingState
+              className="bonsai-greenhouse-state"
+              spinnerClassName="bonsai-greenhouse-spinner"
+              textClassName=""
+              message="Cargando datos del invernadero…"
+            />
           )}
 
           {status === 'error' && (
-            <div className="bonsai-greenhouse-state is-error" role="alert">
-              <p>{error ?? 'No se pudieron cargar los datos del invernadero.'}</p>
-              <button type="button" className="tf-btn primary" onClick={retry}>
-                Reintentar
-              </button>
-            </div>
+            <ErrorState
+              className="bonsai-greenhouse-state is-error"
+              title="No se pudieron cargar los datos"
+              message={error ?? 'No se pudieron cargar los datos del invernadero.'}
+              onRetry={retry}
+            />
           )}
 
           {status === 'ready' && section === 'resumen' && (

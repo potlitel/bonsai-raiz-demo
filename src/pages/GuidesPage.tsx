@@ -1,24 +1,27 @@
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router';
+import { ErrorState, LoadingState } from '../components/PageStates';
 import { articlePublishedDate, sortPublishedArticles } from '../lib/editorial';
 import { formatDate } from '../lib/format';
+import { usePageMeta } from '../seo/usePageMeta';
 import { useStore } from '../state/StoreContext';
 
 export function GuidesPage() {
-  const { status, error, articles, settings, retry } = useStore();
+  const { status, error, articles, retry } = useStore();
   const published = useMemo(() => sortPublishedArticles(articles), [articles]);
 
-  useEffect(() => {
-    document.title = `Guías de cuidado — ${settings.name}`;
-  }, [settings.name]);
+  usePageMeta({
+    title: 'Guías de cuidado',
+    description:
+      'Guías prácticas de bonsái: riego, poda, trasplante y sustratos explicados paso a paso por cultivadores.',
+    path: '/guias',
+  });
 
   if (status === 'loading') {
     return (
       <section className="flat-section">
         <div className="container">
-          <div className="bonsai-loading" role="status" aria-live="polite">
-            <p className="h6 fw-5">Cargando guías de cuidado…</p>
-          </div>
+          <LoadingState message="Cargando guías de cuidado…" />
         </div>
       </section>
     );
@@ -28,13 +31,12 @@ export function GuidesPage() {
     return (
       <section className="flat-section">
         <div className="container">
-          <div className="bonsai-notice" role="alert">
-            <h1 className="h5 fw-7">No se pudieron cargar las guías</h1>
-            <p>{error ?? 'Ocurrió un error al leer el almacenamiento local.'}</p>
-            <button type="button" className="tf-btn primary" onClick={retry}>
-              Reintentar
-            </button>
-          </div>
+          <ErrorState
+            headingLevel="h1"
+            title="No se pudieron cargar las guías"
+            message={error ?? 'Ocurrió un error al leer el almacenamiento local.'}
+            onRetry={retry}
+          />
         </div>
       </section>
     );
@@ -70,59 +72,41 @@ export function GuidesPage() {
             </div>
           </div>
         ) : (
-          <ul className="bonsai-greenhouse-guides-grid">
+          <div className="row">
             {published.map((article) => (
-              <li key={article.id}>
-                <article
-                  className={`bonsai-greenhouse-guide-card${
-                    article.featured === 1 ? ' is-featured' : ''
-                  }`}
+              <div className="box col-lg-4 col-md-6" key={article.id}>
+                <Link
+                  to={`/guias/${article.slug}`}
+                  className="flat-blog-item hover-img"
+                  aria-label={`Leer guía: ${article.title}`}
                 >
-                  <Link
-                    to={`/guias/${article.slug}`}
-                    className="bonsai-greenhouse-guide-card-link"
-                  >
-                    <div className="bonsai-greenhouse-guide-card-media">
-                      <img
-                        src={article.image}
-                        alt={`Guía: ${article.title}`}
-                        width={600}
-                        height={400}
-                        loading="lazy"
-                      />
-                      <div className="bonsai-greenhouse-guide-card-badges">
-                        {article.featured === 1 && (
-                          <span className="bonsai-greenhouse-guide-featured-mark">
-                            <span className="icon icon-star" aria-hidden="true" />
-                            Destacada
-                          </span>
-                        )}
-                        <time
-                          className="bonsai-greenhouse-guide-card-date"
-                          dateTime={article.publishedAt ?? undefined}
-                        >
-                          {formatDate(articlePublishedDate(article))}
-                        </time>
-                      </div>
+                  <div className="img-style">
+                    <img
+                      src={article.image}
+                      alt={`Portada de la guía: ${article.title}`}
+                      width={1200}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="date-post">
+                      <time dateTime={article.publishedAt ?? undefined}>
+                        {formatDate(articlePublishedDate(article))}
+                      </time>
+                    </span>
+                  </div>
+                  <div className="content-box">
+                    <div className="post-author">
+                      <span className="fw-6">{article.author}</span>
+                      <span>{article.category}</span>
                     </div>
-                    <div className="bonsai-greenhouse-guide-card-body">
-                      <p className="bonsai-greenhouse-guide-card-meta">
-                        <span>{article.category}</span>
-                        <span>Por {article.author}</span>
-                        {article.readTime && <span>{article.readTime} de lectura</span>}
-                      </p>
-                      <h2 className="bonsai-greenhouse-guide-card-title">{article.title}</h2>
-                      <p className="bonsai-greenhouse-guide-card-excerpt">{article.excerpt}</p>
-                      <span className="bonsai-greenhouse-guide-card-cta">
-                        Leer guía
-                        <span className="icon icon-arrow-right2" aria-hidden="true" />
-                      </span>
-                    </div>
-                  </Link>
-                </article>
-              </li>
+                    <h6 className="title">{article.title}</h6>
+                    <p className="description">{article.excerpt}</p>
+                  </div>
+                </Link>
+              </div>
             ))}
-          </ul>
+          </div>
         )}
       </div>
     </section>

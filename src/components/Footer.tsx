@@ -1,31 +1,32 @@
-import { useState, type FormEvent, type MouseEvent } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { useStore } from '../state/StoreContext';
+import { useToast } from '../state/ToastContext';
 import { FooterContactDetails } from './ContactSupportCard';
+import { LegalModal, type LegalDocumentKey } from './LegalModal';
+import { NewsletterForm } from './NewsletterForm';
 
-function preventNavigation(event: MouseEvent<HTMLAnchorElement>): void {
-  event.preventDefault();
-}
+const SOCIAL_NETWORKS = [
+  { name: 'Facebook', icon: 'icon-facebook' },
+  { name: 'LinkedIn', icon: 'icon-linkedin' },
+  { name: 'Pinterest', icon: 'icon-pinterest' },
+  { name: 'Instagram', icon: 'icon-instagram' },
+  { name: 'YouTube', icon: 'icon-youtube' },
+];
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const LEGAL_LINKS: Array<{ key: LegalDocumentKey; label: string }> = [
+  { key: 'terms', label: 'Términos del demo' },
+  { key: 'privacy', label: 'Privacidad y datos locales' },
+  { key: 'storage', label: 'Almacenamiento local' },
+];
 
 export function Footer() {
   const { settings, content } = useStore();
-  const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'ok' | 'error'>('idle');
-
-  const handleSubscribe = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!EMAIL_PATTERN.test(email.trim())) {
-      setStatus('error');
-      return;
-    }
-    setStatus('ok');
-    setEmail('');
-  };
+  const { toast } = useToast();
+  const [legalDoc, setLegalDoc] = useState<LegalDocumentKey | null>(null);
 
   return (
-    <footer className="footer" id="contacto">
+    <footer className="footer">
       <div className="top-footer">
         <div className="container">
           <div className="content-footer-top">
@@ -35,31 +36,22 @@ export function Footer() {
             <div className="wd-social">
               <span>Seguinos:</span>
               <ul className="list-social d-flex align-items-center">
-                <li>
-                  <a href="#" className="box-icon w-40 social" aria-label="Facebook" onClick={preventNavigation}>
-                    <i className="icon icon-facebook" />
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="box-icon w-40 social" aria-label="LinkedIn" onClick={preventNavigation}>
-                    <i className="icon icon-linkedin" />
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="box-icon w-40 social" aria-label="Pinterest" onClick={preventNavigation}>
-                    <i className="icon icon-pinterest" />
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="box-icon w-40 social" aria-label="Instagram" onClick={preventNavigation}>
-                    <i className="icon icon-instagram" />
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="box-icon w-40 social" aria-label="YouTube" onClick={preventNavigation}>
-                    <i className="icon icon-youtube" />
-                  </a>
-                </li>
+                {SOCIAL_NETWORKS.map((network) => (
+                  <li key={network.name}>
+                    <button
+                      type="button"
+                      className="box-icon w-40 social bonsai-social-button"
+                      aria-label={`${network.name} (no disponible en el demo)`}
+                      onClick={() =>
+                        toast.info(
+                          `${network.name} es solo una referencia visual en este demo local.`,
+                        )
+                      }
+                    >
+                      <i className={`icon ${network.icon}`} aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -133,41 +125,7 @@ export function Footer() {
                 <p className="mt-12 text-variant-2">
                   Una dosis mensual de cuidados, inspiración y nuevos ejemplares.
                 </p>
-                <form className="mt-12" id="subscribe-form" onSubmit={handleSubscribe} noValidate>
-                  <div id="subscribe-content">
-                    <span className="icon-left icon-mail" />
-                    <input
-                      type="email"
-                      name="email"
-                      id="subscribe-email"
-                      placeholder="Tu correo electrónico"
-                      aria-label="Correo electrónico para el newsletter"
-                      value={email}
-                      onChange={(event) => {
-                        setEmail(event.target.value);
-                        if (status !== 'idle') setStatus('idle');
-                      }}
-                    />
-                    <button
-                      type="submit"
-                      id="subscribe-button"
-                      className="button-subscribe"
-                      aria-label="Suscribirse al newsletter"
-                    >
-                      <i className="icon icon-send" />
-                    </button>
-                  </div>
-                  <div id="subscribe-msg" role="status" aria-live="polite">
-                    {status === 'ok' && (
-                      <div className="notification_ok">
-                        ¡Gracias! Pronto recibirás noticias de {settings.name}.
-                      </div>
-                    )}
-                    {status === 'error' && (
-                      <div className="notification_error">Ingresá un correo electrónico válido.</div>
-                    )}
-                  </div>
-                </form>
+                <NewsletterForm />
               </div>
             </div>
           </div>
@@ -178,19 +136,23 @@ export function Footer() {
           <div className="content-footer-bottom">
             <div className="copyright">©2026 {settings.name}. Demo local.</div>
             <ul className="menu-bottom">
-              <li>
-                <Link to="/#contacto">Términos del servicio</Link>
-              </li>
-              <li>
-                <Link to="/#contacto">Privacidad</Link>
-              </li>
-              <li>
-                <Link to="/#contacto">Cookies</Link>
-              </li>
+              {LEGAL_LINKS.map((link) => (
+                <li key={link.key}>
+                  <button
+                    type="button"
+                    className="bonsai-legal-link"
+                    aria-haspopup="dialog"
+                    onClick={() => setLegalDoc(link.key)}
+                  >
+                    {link.label}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
       </div>
+      <LegalModal documentKey={legalDoc} onClose={() => setLegalDoc(null)} />
     </footer>
   );
 }

@@ -46,7 +46,13 @@ export function GuideArticleView({
 
       {article.image.trim() && (
         <figure className="bonsai-greenhouse-guide-article-figure">
-          <img src={article.image} alt={`Guía: ${article.title}`} />
+          <img
+            src={article.image}
+            alt={`Portada de la guía: ${article.title}`}
+            width={1200}
+            height={800}
+            decoding="async"
+          />
         </figure>
       )}
 

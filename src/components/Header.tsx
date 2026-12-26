@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useBodyMenuClass, useScrolled } from '../hooks/useUi';
 import { useCart } from '../state/CartContext';
 import { useFavorites } from '../state/FavoritesContext';
@@ -32,6 +33,7 @@ export function Header() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRegionRef = useRef<HTMLDivElement>(null);
   const scrolled = useScrolled(0);
 
   const handleLogout = useCallback(async () => {
@@ -46,16 +48,8 @@ export function Header() {
     setMenuOpen(false);
   }, [location.pathname, location.hash]);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [menuOpen]);
-
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  useFocusTrap(menuOpen, menuRegionRef, closeMenu);
 
   return (
     <header className={`main-header fixed-header${scrolled ? ' is-fixed' : ''}`}>
@@ -205,26 +199,36 @@ export function Header() {
         </div>
       </div>
 
-      <div
-        className="close-btn"
-        role="button"
-        tabIndex={0}
-        aria-label="Cerrar menú"
-        onClick={closeMenu}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ' || event.key === 'Escape') {
-            event.preventDefault();
-            closeMenu();
-          }
-        }}
-      >
-        <span className="icon flaticon-cancel-1" />
-      </div>
-      <div className="mobile-menu" id="mobile-menu-panel">
-        <div className="menu-backdrop" onClick={closeMenu} />
-        <nav className="menu-box" aria-label="Menú móvil">
+      <div ref={menuRegionRef}>
+        <div
+          className="close-btn"
+          role="button"
+          tabIndex={0}
+          aria-label="Cerrar menú"
+          onClick={closeMenu}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ' || event.key === 'Escape') {
+              event.preventDefault();
+              closeMenu();
+            }
+          }}
+        >
+          <span className="icon flaticon-cancel-1" aria-hidden="true" />
+        </div>
+        <div
+          className="mobile-menu"
+          id="mobile-menu-panel"
+          aria-hidden={!menuOpen}
+        >
+          <div className="menu-backdrop" onClick={closeMenu} />
+          <nav className="menu-box" aria-label="Menú móvil">
           <div className="nav-logo">
-            <Link to="/" className="bonsai-wordmark" onClick={closeMenu}>
+            <Link
+              to="/"
+              className="bonsai-wordmark"
+              onClick={closeMenu}
+              data-autofocus
+            >
               {settings.name}
             </Link>
           </div>
@@ -299,7 +303,8 @@ export function Header() {
               </Link>
             </div>
           </div>
-        </nav>
+          </nav>
+        </div>
       </div>
 
     </header>

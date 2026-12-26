@@ -1,0 +1,47 @@
+/*
+ * Accesibilidad: foco visible y enlace para saltar al contenido.
+ * Estilos mínimos y aditivos; no redefinen clases del template Homzen.
+ */
+
+:focus-visible {
+  outline: 2px solid #ED2027 !important;
+  outline-offset: 2px;
+}
+
+.bonsai-skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 1000000000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: #161e2d;
+  color: #ffffff;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: none;
+}
+
+a.bonsai-skip-link {
+  transition: none;
+}
+
+.bonsai-skip-link:focus,
+.bonsai-skip-link:focus-visible {
+  top: 16px;
+  color: #ffffff;
+  outline: 2px solid #ffffff !important;
+  outline-offset: 2px;
+}
+
+.bonsai-skip-link:hover {
+  color: #ffffff;
+}
+
+main#main:focus,
+main#main:focus-visible {
+  outline: none;
+}
