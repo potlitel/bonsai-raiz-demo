@@ -5,15 +5,18 @@ import type { CounterItem, ServiceItem } from '../../types';
 interface ServicesCountersProps {
   services: ServiceItem[];
   counters: CounterItem[];
+  /** La vista previa administrativa muestra el valor final sin animación. */
+  animateCounters?: boolean;
 }
 
-function Counter({ item }: { item: CounterItem }) {
+function Counter({ item, animate }: { item: CounterItem; animate: boolean }) {
   const { ref, value } = useCountUp(item.value, 2000);
+  const shown = animate ? value : item.value;
   return (
     <div className="counter-box">
       <div className="count-number">
         <div className="number" ref={ref} data-speed="2000" data-to={item.value} data-inviewport="yes">
-          {value}
+          {shown}
         </div>
       </div>
       <div className="title-count">{item.label}</div>
@@ -21,7 +24,11 @@ function Counter({ item }: { item: CounterItem }) {
   );
 }
 
-export function ServicesCounters({ services, counters }: ServicesCountersProps) {
+export function ServicesCounters({
+  services,
+  counters,
+  animateCounters = true,
+}: ServicesCountersProps) {
   if (services.length === 0 && counters.length === 0) return null;
 
   return (
@@ -57,7 +64,7 @@ export function ServicesCounters({ services, counters }: ServicesCountersProps) 
         {counters.length > 0 && (
           <div className="flat-counter tf-counter wrap-counter wow fadeInUpSmall" data-wow-delay=".4s" data-wow-duration="2000ms">
             {counters.map((item) => (
-              <Counter key={item.id} item={item} />
+              <Counter key={item.id} item={item} animate={animateCounters} />
             ))}
           </div>
         )}

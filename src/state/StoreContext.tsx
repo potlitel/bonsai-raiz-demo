@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -23,6 +24,15 @@ import type { Article, Category, HomeContent, Product, Review, Settings } from '
 
 export type StoreStatus = 'loading' | 'ready' | 'error';
 
+interface StoreData {
+  products: Product[];
+  categories: Category[];
+  reviews: Review[];
+  articles: Article[];
+  content: HomeContent | null;
+  settings: Settings;
+}
+
 interface StoreContextValue {
   status: StoreStatus;
   error: string | null;
@@ -35,25 +45,41 @@ interface StoreContextValue {
   repositories: BoundRepositories | null;
   db: IDBDatabase | null;
   retry: () => void;
+  refresh: () => Promise<void>;
 }
 
-interface StoreState {
+interface StoreState extends StoreData {
   status: StoreStatus;
   error: string | null;
-  products: Product[];
-  categories: Category[];
-  reviews: Review[];
-  articles: Article[];
-  content: HomeContent | null;
-  settings: Settings | null;
   repositories: BoundRepositories | null;
   db: IDBDatabase | null;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
+/** Carga las superficies públicas: solo productos y guías publicados. */
+async function loadStoreData(db: IDBDatabase): Promise<StoreData> {
+  const [products, categories, reviews, articles, content, settings] = await Promise.all([
+    productsRepository.list(db),
+    categoriesRepository.list(db),
+    reviewsRepository.listFeatured(db),
+    articlesRepository.listPublished(db),
+    metaRepository.getContent(db),
+    metaRepository.getSettings(db),
+  ]);
+  return {
+    products,
+    categories,
+    reviews,
+    articles,
+    content: content ?? null,
+    settings,
+  };
+}
+
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [attempt, setAttempt] = useState(0);
+  const dbRef = useRef<IDBDatabase | null>(null);
   const [state, setState] = useState<StoreState>({
     status: 'loading',
     error: null,
@@ -62,7 +88,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     reviews: [],
     articles: [],
     content: null,
-    settings: null,
+    settings: DEFAULT_SETTINGS,
     repositories: null,
     db: null,
   });
@@ -91,27 +117,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         }
         await seedIfNeeded(db);
         const repositories = bindRepositories(db);
-        const [products, categories, reviews, articles, content, settings] = await Promise.all([
-          productsRepository.list(db),
-          categoriesRepository.list(db),
-          reviewsRepository.listFeatured(db),
-          articlesRepository.listPublished(db),
-          metaRepository.getContent(db),
-          metaRepository.getSettings(db),
-        ]);
+        const data = await loadStoreData(db);
         if (cancelled) {
           db.close();
           return;
         }
+        dbRef.current = db;
         setState({
           status: 'ready',
           error: null,
-          products,
-          categories,
-          reviews,
-          articles,
-          content: content ?? null,
-          settings,
+          ...data,
           repositories,
           db,
         });
@@ -141,6 +156,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
     return () => {
       cancelled = true;
+      if (dbRef.current === db) dbRef.current = null;
       try {
         db?.close();
       } catch {
@@ -150,6 +166,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [attempt]);
 
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
+
+  /** Repite las consultas públicas sobre la misma conexión abierta. */
+  const refresh = useCallback(async () => {
+    const database = dbRef.current;
+    if (!database) return;
+    const data = await loadStoreData(database);
+    setState((previous) =>
+      previous.db === database
+        ? { ...previous, ...data, status: 'ready', error: null }
+        : previous,
+    );
+  }, []);
 
   const value = useMemo<StoreContextValue>(
     () => ({
@@ -164,8 +192,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       repositories: state.repositories,
       db: state.db,
       retry,
+      refresh,
     }),
-    [state, retry],
+    [state, retry, refresh],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

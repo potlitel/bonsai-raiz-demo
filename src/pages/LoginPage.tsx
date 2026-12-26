@@ -100,7 +100,8 @@ export function LoginPage() {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const next = sanitizeNextPath(searchParams.get('next'));
+  const rawNext = searchParams.get('next');
+  const next = rawNext ? sanitizeNextPath(rawNext, '') : '';
 
   const [tab, setTab] = useState<Tab>(() =>
     searchParams.get('tab') === 'registro' ? 'register' : 'login',
@@ -146,14 +147,19 @@ export function LoginPage() {
     return nextErrors;
   };
 
-  const handleSuccess = (userName: string, capped: string[]) => {
+  const handleSuccess = (
+    userName: string,
+    capped: string[],
+    role: 'admin' | 'customer',
+  ) => {
     if (capped.length > 0) {
       toast.info(
         `Tu carrito de invitado se fusionó con tope de stock en: ${capped.join(', ')}.`,
       );
     }
     toast.success(`Bienvenido${userName ? `, ${userName}` : ''}. Sesión iniciada.`);
-    navigate(next, { replace: true });
+    const fallback = role === 'admin' ? '/admin' : '/cuenta';
+    navigate(next || fallback, { replace: true });
   };
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -166,10 +172,10 @@ export function LoginPage() {
     try {
       if (tab === 'login') {
         const result = await login(email, password);
-        handleSuccess(result.user.name, result.cappedProductNames);
+        handleSuccess(result.user.name, result.cappedProductNames, result.user.role);
       } else {
         const result = await register({ name, email, password });
-        handleSuccess(result.user.name, result.cappedProductNames);
+        handleSuccess(result.user.name, result.cappedProductNames, result.user.role);
       }
     } catch (error) {
       setErrors({

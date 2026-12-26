@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { articlePublishedDate, sortPublishedArticles } from '../../lib/editorial';
 import { formatDate } from '../../lib/format';
 import type { Article } from '../../types';
 
@@ -7,7 +8,7 @@ interface NewsSectionProps {
 }
 
 export function NewsSection({ articles }: NewsSectionProps) {
-  const latest = articles.slice(0, 3);
+  const latest = sortPublishedArticles(articles).slice(0, 3);
   if (latest.length === 0) return null;
 
   return (
@@ -28,7 +29,7 @@ export function NewsSection({ articles }: NewsSectionProps) {
               >
                 <div className="img-style">
                   <img src={article.image} alt={`Guía: ${article.title}`} width={600} height={400} />
-                  <span className="date-post">{formatDate(article.publishedAt)}</span>
+                  <span className="date-post">{formatDate(articlePublishedDate(article))}</span>
                 </div>
                 <div className="content-box">
                   <div className="post-author">

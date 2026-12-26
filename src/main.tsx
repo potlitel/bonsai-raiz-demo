@@ -10,6 +10,7 @@ import './styles/app.css';
 import './styles/native.css';
 import './styles/commerce.css';
 import './styles/auth-admin.css';
+import './styles/greenhouse.css';
 
 const container = document.getElementById('root');
 if (!container) {

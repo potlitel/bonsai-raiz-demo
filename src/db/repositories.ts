@@ -11,6 +11,7 @@ import type {
   Review,
   Settings,
 } from '../types';
+import { compareArticles } from '../lib/editorial';
 import { requestToPromise, runTx, txDone } from './database';
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -78,16 +79,25 @@ function matchesText(product: Product, query: string): boolean {
   );
 }
 
+function isPublishedProduct(product: Product): boolean {
+  return product.status === 'publicado';
+}
+
 export const productsRepository = {
+  /** Consulta pública: solo productos publicados. */
   async list(db: IDBDatabase): Promise<Product[]> {
     const products = await getAll<Product>(db, 'products');
-    return products.sort((a, b) => b.featured - a.featured || a.name.localeCompare(b.name, 'es'));
+    return products
+      .filter(isPublishedProduct)
+      .sort((a, b) => b.featured - a.featured || a.name.localeCompare(b.name, 'es'));
   },
 
+  /** Consulta pública: búsqueda y filtros solo sobre productos publicados. */
   async query(db: IDBDatabase, filters: ProductQueryFilters = {}): Promise<Product[]> {
     const products = await getAll<Product>(db, 'products');
     const query = filters.q?.trim().toLocaleLowerCase('es') ?? '';
     const filtered = products.filter((product) => {
+      if (!isPublishedProduct(product)) return false;
       if (filters.categoryId && product.categoryId !== filters.categoryId) return false;
       if (
         typeof filters.minCents === 'number' &&
@@ -111,9 +121,11 @@ export const productsRepository = {
     return sortProducts(filtered, filters.sort);
   },
 
+  /** Consulta pública por slug: oculta borradores y archivados. */
   async getBySlug(db: IDBDatabase, slug: string): Promise<Product | undefined> {
     const index = db.transaction('products', 'readonly').objectStore('products').index('slug');
-    return (await requestToPromise(index.get(slug))) as Product | undefined;
+    const product = (await requestToPromise(index.get(slug))) as Product | undefined;
+    return product && isPublishedProduct(product) ? product : undefined;
   },
 
   async listRelated(
@@ -125,7 +137,10 @@ export const productsRepository = {
     const products = await getAll<Product>(db, 'products');
     return sortProducts(
       products.filter(
-        (product) => product.categoryId === categoryId && product.id !== excludeProductId,
+        (product) =>
+          isPublishedProduct(product) &&
+          product.categoryId === categoryId &&
+          product.id !== excludeProductId,
       ),
       'relevancia',
     ).slice(0, Math.max(0, limit));
@@ -134,10 +149,28 @@ export const productsRepository = {
   async getByIds(db: IDBDatabase, ids: string[]): Promise<Product[]> {
     if (ids.length === 0) return [];
     const products = await getAll<Product>(db, 'products');
-    const byId = new Map(products.map((product) => [product.id, product]));
+    const byId = new Map(
+      products.filter(isPublishedProduct).map((product) => [product.id, product]),
+    );
     return Array.from(new Set(ids))
       .map((id) => byId.get(id))
       .filter((product): product is Product => product !== undefined);
+  },
+
+  /** Consulta administrativa: todos los estados editoriales. */
+  async listAll(db: IDBDatabase): Promise<Product[]> {
+    const products = await getAll<Product>(db, 'products');
+    return products.sort(
+      (a, b) =>
+        (b.updatedAt ?? b.createdAt).localeCompare(a.updatedAt ?? a.createdAt) ||
+        a.name.localeCompare(b.name, 'es'),
+    );
+  },
+
+  /** Consulta administrativa por id: devuelve también borradores y archivados. */
+  async getById(db: IDBDatabase, id: string): Promise<Product | undefined> {
+    const request = db.transaction('products', 'readonly').objectStore('products').get(id);
+    return (await requestToPromise(request)) as Product | undefined;
   },
 };
 
@@ -162,18 +195,49 @@ export const reviewsRepository = {
 };
 
 export const articlesRepository = {
-  async list(db: IDBDatabase): Promise<Article[]> {
-    return getAll<Article>(db, 'articles');
-  },
-
+  /** Consulta pública: guías publicadas ordenadas por destacadas y fecha. */
   async listPublished(db: IDBDatabase): Promise<Article[]> {
     const articles = await getAll<Article>(db, 'articles');
-    return articles.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    return articles
+      .filter((article) => article.status === 'publicado')
+      .sort(compareArticles);
   },
 
-  async getBySlug(db: IDBDatabase, slug: string): Promise<Article | undefined> {
+  async listRelatedPublished(
+    db: IDBDatabase,
+    category: string,
+    excludeArticleId: string,
+    limit = 3,
+  ): Promise<Article[]> {
+    const articles = await getAll<Article>(db, 'articles');
+    return articles
+      .filter(
+        (article) =>
+          article.status === 'publicado' &&
+          article.category === category &&
+          article.id !== excludeArticleId,
+      )
+      .sort(compareArticles)
+      .slice(0, Math.max(0, limit));
+  },
+
+  /** Consulta pública por slug: oculta borradores. */
+  async getPublishedBySlug(db: IDBDatabase, slug: string): Promise<Article | undefined> {
     const index = db.transaction('articles', 'readonly').objectStore('articles').index('slug');
-    return (await requestToPromise(index.get(slug))) as Article | undefined;
+    const article = (await requestToPromise(index.get(slug))) as Article | undefined;
+    return article && article.status === 'publicado' ? article : undefined;
+  },
+
+  /** Consulta administrativa: todas las guías ordenadas por destacadas y fecha. */
+  async listAll(db: IDBDatabase): Promise<Article[]> {
+    const articles = await getAll<Article>(db, 'articles');
+    return articles.sort(compareArticles);
+  },
+
+  /** Consulta administrativa por id: incluye borradores. */
+  async getById(db: IDBDatabase, id: string): Promise<Article | undefined> {
+    const request = db.transaction('articles', 'readonly').objectStore('articles').get(id);
+    return (await requestToPromise(request)) as Article | undefined;
   },
 };
 
@@ -209,8 +273,8 @@ export const cartRepository = {
       const product = (await requestToPromise(
         tx.objectStore('products').get(productId),
       )) as Product | undefined;
-      if (!product) {
-        throw new Error('El producto ya no está disponible.');
+      if (!product || product.status !== 'publicado') {
+        throw new Error('El producto no está disponible para la venta.');
       }
       const cart = tx.objectStore('cartItems');
       const id = ownerProductKey(ownerId, productId);
@@ -248,8 +312,8 @@ export const cartRepository = {
       const product = (await requestToPromise(
         tx.objectStore('products').get(productId),
       )) as Product | undefined;
-      if (!product) {
-        throw new Error('El producto ya no está disponible.');
+      if (!product || product.status !== 'publicado') {
+        throw new Error('El producto no está disponible para la venta.');
       }
       if (product.stock <= 0 || qty > product.stock) {
         throw new StockError(product.stock);
@@ -280,13 +344,19 @@ export const favoritesRepository = {
   },
 
   async toggle(db: IDBDatabase, ownerId: string, productId: string): Promise<boolean> {
-    return runTx(db, 'favorites', 'readwrite', async (tx) => {
+    return runTx(db, ['favorites', 'products'], 'readwrite', async (tx) => {
       const favorites = tx.objectStore('favorites');
       const id = ownerProductKey(ownerId, productId);
       const existing = (await requestToPromise(favorites.get(id))) as FavoriteRecord | undefined;
       if (existing) {
         await requestToPromise(favorites.delete(id));
         return false;
+      }
+      const product = (await requestToPromise(
+        tx.objectStore('products').get(productId),
+      )) as Product | undefined;
+      if (!product || product.status !== 'publicado') {
+        throw new Error('Solo puedes guardar en favoritos productos publicados.');
       }
       const record: FavoriteRecord = {
         id,

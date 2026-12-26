@@ -5,6 +5,7 @@ import reviewsData from './reviews.json';
 import articlesData from './articles.json';
 import contentData from './content.json';
 import usersData from './users.json';
+import { migrateArticleRecord, migrateProductRecord } from '../lib/editorial';
 import type {
   Article,
   Category,
@@ -25,11 +26,16 @@ export interface SeedUser {
   role: UserRole;
 }
 
-export const seedProducts = productsData as unknown as Product[];
+/** Los JSON semilla se normalizan a v2 en memoria sin duplicar fechas por registro. */
+export const seedProducts: Product[] = (productsData as unknown[]).map((record) =>
+  migrateProductRecord(record),
+);
 export const seedCategories = categoriesData as unknown as Category[];
 export const seedSettings = settingsData as Settings;
 export const seedReviews = reviewsData as unknown as Review[];
-export const seedArticles = articlesData as unknown as Article[];
+export const seedArticles: Article[] = (articlesData as unknown[]).map((record) =>
+  migrateArticleRecord(record),
+);
 export const seedContent = contentData as unknown as HomeContent;
 export const seedUsers = usersData as unknown as SeedUser[];
 

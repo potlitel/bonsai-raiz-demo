@@ -1,5 +1,7 @@
+import { migrateArticleRecord, migrateProductRecord } from '../lib/editorial';
+
 export const DB_NAME = 'bonsai-store';
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 export const STORE_NAMES = [
   'products',
@@ -53,48 +55,113 @@ function ensureIndex(
 
 function ensureStore(
   db: IDBDatabase,
+  tx: IDBTransaction,
   name: StoreName,
   options: IDBObjectStoreParameters,
 ): IDBObjectStore {
   return db.objectStoreNames.contains(name)
-    ? db.transaction(name, 'versionchange').objectStore(name)
+    ? tx.objectStore(name)
     : db.createObjectStore(name, options);
 }
 
-function upgrade(db: IDBDatabase): void {
-  const products = ensureStore(db, 'products', { keyPath: 'id' });
+/**
+ * Migra un store dentro de la transacción `versionchange` encolando las
+ * peticiones de forma síncrona en callbacks (sin `await`), para que la
+ * transacción no se cierre antes de terminar. Cualquier error aborta toda la
+ * actualización de forma atómica.
+ */
+function migrateStoreInPlace(
+  tx: IDBTransaction,
+  storeName: 'products' | 'articles',
+  migrate: (record: unknown) => unknown,
+  onError: (error: Error) => void,
+): void {
+  const store = tx.objectStore(storeName);
+  const cursorRequest = store.openCursor();
+  cursorRequest.onerror = () => {
+    onError(
+      cursorRequest.error ??
+        new Error(`No se pudo leer el almacén “${storeName}” durante la migración.`),
+    );
+  };
+  cursorRequest.onsuccess = () => {
+    const cursor = cursorRequest.result;
+    if (!cursor) return;
+    try {
+      const updateRequest = cursor.update(migrate(cursor.value));
+      updateRequest.onerror = () => {
+        onError(
+          updateRequest.error ??
+            new Error(`No se pudo guardar un registro migrado de “${storeName}”.`),
+        );
+      };
+    } catch (error) {
+      const wrapped =
+        error instanceof Error
+          ? error
+          : new Error(`No se pudo migrar un registro de “${storeName}”.`);
+      onError(wrapped);
+      try {
+        tx.abort();
+      } catch {
+        // La transacción ya pudo haberse abortado.
+      }
+      return;
+    }
+    cursor.continue();
+  };
+}
+
+function setupStores(db: IDBDatabase, tx: IDBTransaction): void {
+  const products = ensureStore(db, tx, 'products', { keyPath: 'id' });
   ensureIndex(products, 'slug', 'slug', { unique: true });
   ensureIndex(products, 'categoryId', 'categoryId');
   ensureIndex(products, 'priceCents', 'priceCents');
   ensureIndex(products, 'difficulty', 'difficulty');
   ensureIndex(products, 'featured', 'featured');
+  ensureIndex(products, 'status', 'status');
 
-  const categories = ensureStore(db, 'categories', { keyPath: 'id' });
+  const categories = ensureStore(db, tx, 'categories', { keyPath: 'id' });
   ensureIndex(categories, 'slug', 'slug', { unique: true });
 
-  const users = ensureStore(db, 'users', { keyPath: 'id' });
+  const users = ensureStore(db, tx, 'users', { keyPath: 'id' });
   ensureIndex(users, 'email', 'email', { unique: true });
 
-  const cartItems = ensureStore(db, 'cartItems', { keyPath: 'id' });
+  const cartItems = ensureStore(db, tx, 'cartItems', { keyPath: 'id' });
   ensureIndex(cartItems, 'ownerId', 'ownerId');
 
-  const favorites = ensureStore(db, 'favorites', { keyPath: 'id' });
+  const favorites = ensureStore(db, tx, 'favorites', { keyPath: 'id' });
   ensureIndex(favorites, 'ownerId', 'ownerId');
 
-  const orders = ensureStore(db, 'orders', { keyPath: 'id' });
+  const orders = ensureStore(db, tx, 'orders', { keyPath: 'id' });
   ensureIndex(orders, 'ownerId', 'ownerId');
   ensureIndex(orders, 'createdAt', 'createdAt');
 
-  const reviews = ensureStore(db, 'reviews', { keyPath: 'id' });
+  const reviews = ensureStore(db, tx, 'reviews', { keyPath: 'id' });
   ensureIndex(reviews, 'productId', 'productId');
 
-  const articles = ensureStore(db, 'articles', { keyPath: 'id' });
+  const articles = ensureStore(db, tx, 'articles', { keyPath: 'id' });
   ensureIndex(articles, 'slug', 'slug', { unique: true });
   ensureIndex(articles, 'publishedAt', 'publishedAt');
+  ensureIndex(articles, 'status', 'status');
 
-  ensureStore(db, 'coupons', { keyPath: 'code' });
-  ensureStore(db, 'leads', { keyPath: 'id' });
-  ensureStore(db, 'meta', { keyPath: 'key' });
+  ensureStore(db, tx, 'coupons', { keyPath: 'code' });
+  ensureStore(db, tx, 'leads', { keyPath: 'id' });
+  ensureStore(db, tx, 'meta', { keyPath: 'key' });
+}
+
+function upgrade(
+  db: IDBDatabase,
+  tx: IDBTransaction,
+  oldVersion: number,
+  reportError: (error: Error) => void,
+): void {
+  setupStores(db, tx);
+
+  if (oldVersion < 2) {
+    migrateStoreInPlace(tx, 'products', (record) => migrateProductRecord(record), reportError);
+    migrateStoreInPlace(tx, 'articles', (record) => migrateArticleRecord(record), reportError);
+  }
 }
 
 export function openDb(): Promise<IDBDatabase> {
@@ -104,6 +171,12 @@ export function openDb(): Promise<IDBDatabase> {
 
   return new Promise<IDBDatabase>((resolve, reject) => {
     let request: IDBOpenDBRequest;
+    let upgradeError: Error | null = null;
+
+    const reportUpgradeError = (error: Error) => {
+      if (!upgradeError) upgradeError = error;
+    };
+
     try {
       request = indexedDB.open(DB_NAME, DB_VERSION);
     } catch (error) {
@@ -111,11 +184,37 @@ export function openDb(): Promise<IDBDatabase> {
       return;
     }
 
-    request.onupgradeneeded = () => {
-      upgrade(request.result);
+    request.onupgradeneeded = (event) => {
+      const tx = request.transaction;
+      if (!tx) {
+        upgradeError = new Error('No se pudo iniciar la migración de IndexedDB.');
+        request.result.close();
+        return;
+      }
+      const oldVersion = (event as IDBVersionChangeEvent).oldVersion ?? 0;
+      try {
+        upgrade(request.result, tx, oldVersion, reportUpgradeError);
+      } catch (error) {
+        reportUpgradeError(
+          error instanceof Error
+            ? error
+            : new Error('No se pudo actualizar la base de datos local.'),
+        );
+        try {
+          tx.abort();
+        } catch {
+          // La transacción ya pudo haberse abortado.
+        }
+      }
     };
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error('No se pudo abrir IndexedDB.'));
+    request.onerror = () => {
+      reject(
+        upgradeError ??
+          request.error ??
+          new Error('No se pudo abrir IndexedDB.'),
+      );
+    };
     request.onblocked = () => reject(new Error('IndexedDB está bloqueado por otra pestaña.'));
   });
 }

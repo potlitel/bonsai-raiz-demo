@@ -3,10 +3,13 @@ import { Link, Navigate, useLocation } from 'react-router';
 import { useAuth } from '../state/AuthContext';
 
 /** Solo permite rutas internas (empiezan con `/` y no con `//`). */
-export function sanitizeNextPath(next: string | null | undefined): string {
-  if (!next) return '/cuenta';
+export function sanitizeNextPath(
+  next: string | null | undefined,
+  fallback = '/cuenta',
+): string {
+  if (!next) return fallback;
   if (!next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) {
-    return '/cuenta';
+    return fallback;
   }
   return next;
 }

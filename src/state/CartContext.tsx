@@ -20,6 +20,7 @@ export interface CartItem {
   qty: number;
   addedAt: string;
   product: Product | null;
+  available: boolean;
   unitPriceCents: number;
   subtotalCents: number;
   exceedsStock: boolean;
@@ -29,6 +30,7 @@ interface CartContextValue {
   items: CartItem[];
   count: number;
   subtotalCents: number;
+  unavailableCount: number;
   loading: boolean;
   error: string | null;
   add: (productId: string, qty?: number) => Promise<CartItemRecord>;
@@ -101,7 +103,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     () =>
       records.map((record) => {
         const product = productById.get(record.productId) ?? null;
-        const unitPriceCents = product?.priceCents ?? 0;
+        const available = product !== null && product.status === 'publicado';
+        const unitPriceCents = available && product ? product.priceCents : 0;
         return {
           id: record.id,
           ownerId: record.ownerId,
@@ -109,9 +112,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
           qty: record.qty,
           addedAt: record.addedAt,
           product,
+          available,
           unitPriceCents,
-          subtotalCents: unitPriceCents * record.qty,
-          exceedsStock: product ? record.qty > product.stock : true,
+          subtotalCents: available ? unitPriceCents * record.qty : 0,
+          exceedsStock: available && product ? record.qty > product.stock : false,
         };
       }),
     [records, productById],
@@ -119,7 +123,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const count = useMemo(() => items.reduce((total, item) => total + item.qty, 0), [items]);
   const subtotalCents = useMemo(
-    () => items.reduce((total, item) => total + item.subtotalCents, 0),
+    () => items.reduce((total, item) => (item.available ? total + item.subtotalCents : total), 0),
+    [items],
+  );
+  const unavailableCount = useMemo(
+    () => items.reduce((total, item) => (item.available ? total : total + 1), 0),
     [items],
   );
 
@@ -226,6 +234,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       items,
       count,
       subtotalCents,
+      unavailableCount,
       loading,
       error,
       add,
@@ -233,7 +242,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       remove,
       refresh,
     }),
-    [items, count, subtotalCents, loading, error, add, setQty, remove, refresh],
+    [items, count, subtotalCents, unavailableCount, loading, error, add, setQty, remove, refresh],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

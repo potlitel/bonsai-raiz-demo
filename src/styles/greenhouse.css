@@ -1,0 +1,2993 @@
+/* El invernadero — estilos aditivos con prefijo propio (.bonsai-greenhouse-*).
+   No redefine clases del template Homzen ni de la cuenta. */
+
+.bonsai-greenhouse-page {
+  --bonsai-greenhouse-ink: #161e2d;
+  --bonsai-greenhouse-muted: #5c6368;
+  --bonsai-greenhouse-paper: #f7f4ee;
+  --bonsai-greenhouse-card: #fffdf9;
+  --bonsai-greenhouse-line: #e9e2d6;
+  --bonsai-greenhouse-red: #ed2027;
+  --bonsai-greenhouse-green: #2e7d46;
+  --bonsai-greenhouse-gold: #e8a13a;
+  --bonsai-greenhouse-dark: #101a26;
+  position: relative;
+  padding: 40px 0 76px;
+  background:
+    radial-gradient(circle at 4% 2%, rgba(46, 125, 70, 0.09), transparent 30%),
+    radial-gradient(circle at 96% 6%, rgba(232, 161, 58, 0.12), transparent 28%),
+    linear-gradient(180deg, #fbf9f4 0%, #f4f0e7 100%);
+  overflow: clip;
+  color: var(--bonsai-greenhouse-ink);
+}
+
+.bonsai-greenhouse-page :is(a, button, input, select, textarea, [tabindex]):focus-visible,
+.bonsai-greenhouse-modal :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--bonsai-greenhouse-red, #ed2027);
+  outline-offset: 3px;
+}
+
+.bonsai-greenhouse-header-link {
+  position: relative;
+  font-weight: 600;
+}
+
+.bonsai-greenhouse-header-link.is-active {
+  color: #ed2027;
+}
+
+.bonsai-greenhouse-header-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #ed2027;
+}
+
+/* Hero -------------------------------------------------------------- */
+.bonsai-greenhouse-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 34px 36px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  background-color: var(--bonsai-greenhouse-dark);
+  background-image:
+    linear-gradient(125deg, rgba(16, 26, 38, 0.98) 0%, rgba(18, 37, 40, 0.95) 48%, rgba(27, 52, 38, 0.92) 100%);
+  color: #ffffff;
+  box-shadow:
+    0 28px 64px rgba(16, 26, 38, 0.22),
+    0 6px 16px rgba(16, 26, 38, 0.12);
+}
+
+.bonsai-greenhouse-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("/images/bonsai/bosque-zelkova.jpg");
+  background-position: center 58%;
+  background-size: cover;
+  opacity: 0.16;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+
+.bonsai-greenhouse-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(232, 161, 58, 0.2), transparent 38%),
+    linear-gradient(90deg, rgba(16, 26, 38, 0.9) 0%, rgba(16, 26, 38, 0.38) 70%, rgba(16, 26, 38, 0.12) 100%);
+  pointer-events: none;
+}
+
+.bonsai-greenhouse-hero-orb {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(52px);
+  pointer-events: none;
+}
+
+.bonsai-greenhouse-hero-orb.is-one {
+  width: 280px;
+  height: 280px;
+  top: -130px;
+  right: -60px;
+  background: rgba(46, 125, 70, 0.42);
+}
+
+.bonsai-greenhouse-hero-orb.is-two {
+  width: 220px;
+  height: 220px;
+  bottom: -120px;
+  left: 26%;
+  background: rgba(237, 32, 39, 0.24);
+}
+
+.bonsai-greenhouse-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.bonsai-greenhouse-hero-copy {
+  max-width: 620px;
+  min-width: 0;
+}
+
+.bonsai-greenhouse-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.bonsai-greenhouse-eyebrow .icon {
+  color: #9ed7ad;
+  font-size: 16px;
+}
+
+.bonsai-greenhouse-title {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.bonsai-greenhouse-title span {
+  color: #b9e4c5;
+}
+
+.bonsai-greenhouse-greeting {
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  line-height: 25px;
+}
+
+.bonsai-greenhouse-quick-actions {
+  min-width: 260px;
+  max-width: 360px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.bonsai-greenhouse-quick-title {
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.bonsai-greenhouse-quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bonsai-greenhouse-quick-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bonsai-greenhouse-quick-action .icon {
+  font-size: 12px;
+}
+
+.bonsai-greenhouse-kpis {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-greenhouse-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 15px 14px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba(10, 16, 26, 0.42);
+  backdrop-filter: blur(8px);
+}
+
+.bonsai-greenhouse-kpi-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: rgba(158, 215, 173, 0.16);
+  color: #b9e4c5;
+  font-size: 14px;
+}
+
+.bonsai-greenhouse-kpi-label {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 600;
+}
+
+.bonsai-greenhouse-kpi-value {
+  color: #ffffff;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.18;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-greenhouse-kpi-detail {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+/* Aviso local y navegación ------------------------------------------ */
+.bonsai-greenhouse-local-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border: 1px solid #eadfc9;
+  border-left: 4px solid var(--bonsai-greenhouse-gold);
+  border-radius: 14px;
+  background-color: #fffaf0;
+  color: #4d4435;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.bonsai-greenhouse-local-notice .icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #b17412;
+  font-size: 15px;
+}
+
+.bonsai-greenhouse-nav-wrap {
+  margin: 20px 0 24px;
+}
+
+.bonsai-greenhouse-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-greenhouse-nav-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--bonsai-greenhouse-line);
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: var(--bonsai-greenhouse-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.bonsai-greenhouse-nav-item:hover {
+  border-color: #cfc5b4;
+  background-color: var(--bonsai-greenhouse-card);
+}
+
+.bonsai-greenhouse-nav-item.is-active {
+  border-color: var(--bonsai-greenhouse-ink);
+  background-color: var(--bonsai-greenhouse-ink);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(22, 30, 45, 0.2);
+}
+
+.bonsai-greenhouse-content {
+  min-width: 0;
+}
+
+/* Estados y secciones ----------------------------------------------- */
+.bonsai-greenhouse-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 44px 24px;
+  border: 1px solid var(--bonsai-greenhouse-line);
+  border-radius: 22px;
+  background-color: var(--bonsai-greenhouse-card);
+  color: var(--bonsai-greenhouse-muted);
+  text-align: center;
+}
+
+.bonsai-greenhouse-state.is-error {
+  border-color: #f0c2c0;
+  background-color: #fff6f5;
+  color: #8a1c1c;
+}
+
+.bonsai-greenhouse-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #e4dccd;
+  border-top-color: var(--bonsai-greenhouse-green);
+  border-radius: 50%;
+  animation: bonsai-greenhouse-spin 0.8s linear infinite;
+}
+
+@keyframes bonsai-greenhouse-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bonsai-greenhouse-section {
+  min-width: 0;
+}
+
+.bonsai-greenhouse-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.bonsai-greenhouse-section-title {
+  margin: 0;
+  color: var(--bonsai-greenhouse-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: clamp(25px, 2.8vw, 34px);
+  line-height: 1.16;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-section-lead {
+  max-width: 720px;
+  margin: 8px 0 0;
+  color: var(--bonsai-greenhouse-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bonsai-greenhouse-card-eyebrow {
+  margin: 0 0 6px;
+  color: var(--bonsai-greenhouse-green);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.bonsai-greenhouse-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--bonsai-greenhouse-line);
+  border-radius: 22px;
+  background-color: var(--bonsai-greenhouse-card);
+  box-shadow: 0 12px 30px rgba(22, 30, 45, 0.05);
+}
+
+.bonsai-greenhouse-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.bonsai-greenhouse-card-title {
+  margin: 0;
+  color: var(--bonsai-greenhouse-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-muted {
+  margin: 0;
+  color: var(--bonsai-greenhouse-muted);
+  font-size: 13px;
+  line-height: 21px;
+}
+
+.bonsai-greenhouse-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 34px 22px;
+  border: 1px dashed #d8cdbb;
+  border-radius: 20px;
+  background-color: #fdfaf4;
+  color: var(--bonsai-greenhouse-ink);
+  text-align: center;
+}
+
+.bonsai-greenhouse-empty > .icon {
+  margin-bottom: 8px;
+  color: #9b8f7b;
+  font-size: 28px;
+}
+
+.bonsai-greenhouse-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bonsai-greenhouse-summary-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.bonsai-greenhouse-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 12px;
+  border-radius: 16px;
+  background-color: #f7f4ee;
+}
+
+.bonsai-greenhouse-summary-stats div {
+  min-width: 0;
+}
+
+.bonsai-greenhouse-summary-stats dt {
+  color: var(--bonsai-greenhouse-muted);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.bonsai-greenhouse-summary-stats dd {
+  margin: 3px 0 0;
+  color: var(--bonsai-greenhouse-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-greenhouse-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-greenhouse-mini-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--bonsai-greenhouse-line);
+  color: var(--bonsai-greenhouse-ink);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.bonsai-greenhouse-mini-list li span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-greenhouse-summary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 4px;
+}
+
+.bonsai-greenhouse-text-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bonsai-greenhouse-green);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.bonsai-greenhouse-text-btn:hover {
+  color: #1f5f34;
+}
+
+.bonsai-greenhouse-link-btn {
+  padding: 8px 14px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bonsai-greenhouse-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bonsai-greenhouse-pill.is-warning {
+  background-color: #fff1d6;
+  color: #855400;
+}
+
+.bonsai-greenhouse-pill.is-success {
+  background-color: #e7f4ea;
+  color: #1f6b36;
+}
+
+.bonsai-greenhouse-pill.is-danger {
+  background-color: #fde8e8;
+  color: #a11a1a;
+}
+
+.bonsai-greenhouse-pill.is-neutral {
+  background-color: #efece5;
+  color: #4d5560;
+}
+
+/* Tablas ------------------------------------------------------------ */
+.bonsai-greenhouse-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--bonsai-greenhouse-line);
+  border-radius: 18px;
+  background-color: var(--bonsai-greenhouse-card);
+}
+
+.bonsai-greenhouse-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  color: var(--bonsai-greenhouse-ink);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.bonsai-greenhouse-table th,
+.bonsai-greenhouse-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--bonsai-greenhouse-line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.bonsai-greenhouse-table thead th {
+  background-color: #f7f4ee;
+  color: #4d5560;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bonsai-greenhouse-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bonsai-greenhouse-table tbody tr:hover {
+  background-color: #fbf8f2;
+}
+
+.bonsai-greenhouse-cell-sub {
+  display: block;
+  color: var(--bonsai-greenhouse-muted);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* Formularios, botones auxiliares y modales ------------------------- */
+.bonsai-greenhouse-inline-notice {
+  margin: 0;
+  padding: 13px 16px;
+  border: 1px solid #eadfc9;
+  border-radius: 14px;
+  background-color: #fffaf0;
+  color: #4d4435;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.bonsai-greenhouse-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bonsai-greenhouse-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.bonsai-greenhouse-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bonsai-greenhouse-field.is-full {
+  grid-column: 1 / -1;
+}
+
+.bonsai-greenhouse-field > label,
+.bonsai-greenhouse-label {
+  color: var(--bonsai-greenhouse-ink);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-input,
+.bonsai-greenhouse-select,
+.bonsai-greenhouse-textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #d8cfbf;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: var(--bonsai-greenhouse-ink);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bonsai-greenhouse-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.bonsai-greenhouse-input:hover,
+.bonsai-greenhouse-select:hover,
+.bonsai-greenhouse-textarea:hover {
+  border-color: #bfb29f;
+}
+
+.bonsai-greenhouse-field-error {
+  margin: 0;
+  color: #a11a1a;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bonsai-greenhouse-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.bonsai-greenhouse-confirm {
+  padding: 26px 24px;
+  color: var(--bonsai-greenhouse-ink);
+}
+
+.bonsai-greenhouse-modal-title {
+  margin: 0;
+  color: var(--bonsai-greenhouse-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-modal {
+  color: var(--bonsai-greenhouse-ink);
+}
+
+.bonsai-greenhouse-modal-dialog {
+  width: calc(100% - 32px);
+  max-width: 860px;
+  margin: 28px auto;
+}
+
+.bonsai-greenhouse-modal-dialog.is-wide {
+  max-width: 1080px;
+}
+
+.bonsai-greenhouse-modal-dialog.is-narrow {
+  max-width: 600px;
+}
+
+.bonsai-greenhouse-modal-body {
+  padding: 24px;
+  border-radius: 20px;
+  background-color: #fffdf9;
+}
+
+/* Biblioteca de imágenes / MediaPicker ------------------------------ */
+.bonsai-greenhouse-media-picker {
+  --bonsai-greenhouse-ink: #161e2d;
+  --bonsai-greenhouse-muted: #5c6368;
+  --bonsai-greenhouse-card: #fffdf9;
+  --bonsai-greenhouse-line: #e9e2d6;
+  --bonsai-greenhouse-green: #2e7d46;
+  display: flex;
+  flex-direction: column;
+  max-height: min(88vh, 920px);
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: #fffdf9;
+  color: #161e2d;
+}
+
+.bonsai-greenhouse-media-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex: none;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid #e9e2d6;
+  background-color: #fffdf9;
+}
+
+.bonsai-greenhouse-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e0d7c8;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #161e2d;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bonsai-greenhouse-modal-close:hover {
+  border-color: #bfb29f;
+  background-color: #f7f4ee;
+}
+
+.bonsai-greenhouse-media-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 24px;
+}
+
+.bonsai-greenhouse-media-library {
+  min-width: 0;
+}
+
+.bonsai-greenhouse-media-search {
+  margin-bottom: 14px;
+}
+
+.bonsai-greenhouse-media-search-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.bonsai-greenhouse-media-search-row > .icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a8172;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.bonsai-greenhouse-media-search-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding-left: 36px;
+}
+
+.bonsai-greenhouse-media-clear {
+  flex: none;
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bonsai-greenhouse-media-count {
+  margin: 8px 0 0;
+  color: #5c6368;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bonsai-greenhouse-media-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bonsai-greenhouse-media-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: #161e2d;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-media-group-title span {
+  color: #5c6368;
+  font-family: "Jost", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.bonsai-greenhouse-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-greenhouse-media-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #e9e2d6;
+  border-radius: 14px;
+  background-color: #ffffff;
+  color: #161e2d;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.bonsai-greenhouse-media-item:hover {
+  border-color: #bfb29f;
+  box-shadow: 0 8px 18px rgba(22, 30, 45, 0.09);
+}
+
+.bonsai-greenhouse-media-item.is-selected {
+  border-color: #2e7d46;
+  box-shadow: 0 0 0 2px rgba(46, 125, 70, 0.2);
+}
+
+.bonsai-greenhouse-media-thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background-color: #f2ede3;
+}
+
+.bonsai-greenhouse-media-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bonsai-greenhouse-media-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #2e7d46;
+  color: #ffffff;
+  font-size: 10px;
+  box-shadow: 0 2px 6px rgba(16, 26, 38, 0.25);
+}
+
+.bonsai-greenhouse-media-name {
+  margin-top: 4px;
+  color: #161e2d;
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-greenhouse-media-path {
+  color: #7a756b;
+  font-size: 10px;
+  line-height: 13px;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-greenhouse-media-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.bonsai-greenhouse-media-panel {
+  padding: 14px;
+  border: 1px solid #e9e2d6;
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+.bonsai-greenhouse-media-panel-title {
+  margin: 0 0 10px;
+  color: #161e2d;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-media-panel .bonsai-greenhouse-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.bonsai-greenhouse-media-help {
+  margin: 6px 0 10px;
+  color: #5c6368;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.bonsai-greenhouse-media-help code,
+.bonsai-greenhouse-muted code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background-color: #f2ede3;
+  font-size: 10px;
+}
+
+.bonsai-greenhouse-media-panel .bonsai-greenhouse-link-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.bonsai-greenhouse-media-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 4px 0 10px;
+}
+
+.bonsai-greenhouse-media-preview img {
+  width: 100%;
+  max-height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e9e2d6;
+  background-color: #f2ede3;
+}
+
+.bonsai-greenhouse-media-preview-label {
+  color: #5c6368;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.bonsai-greenhouse-media-simulated-note {
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.bonsai-greenhouse-upload-input {
+  display: block;
+  width: 100%;
+  color: #161e2d;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bonsai-greenhouse-media-upload-preview {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.bonsai-greenhouse-media-upload-preview img {
+  flex: none;
+  width: 82px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e9e2d6;
+}
+
+.bonsai-greenhouse-media-upload-name {
+  margin: 0;
+  color: #161e2d;
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-greenhouse-media-selected-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-greenhouse-media-selected-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #e9e2d6;
+  color: #161e2d;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.bonsai-greenhouse-media-selected-list li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-greenhouse-media-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex: none;
+  flex-wrap: wrap;
+  padding: 14px 24px;
+  border-top: 1px solid #e9e2d6;
+  background-color: #faf7f1;
+}
+
+/* Catálogo, formularios y vista previa ------------------------------ */
+.bonsai-greenhouse-modal {
+  --bonsai-greenhouse-ink: #161e2d;
+  --bonsai-greenhouse-muted: #5c6368;
+  --bonsai-greenhouse-card: #fffdf9;
+  --bonsai-greenhouse-line: #e9e2d6;
+  --bonsai-greenhouse-green: #2e7d46;
+  --bonsai-greenhouse-gold: #e8a13a;
+  --bonsai-greenhouse-red: #ed2027;
+  color: #161e2d;
+}
+
+.bonsai-greenhouse-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bonsai-greenhouse-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.bonsai-greenhouse-modal-head > div {
+  min-width: 0;
+}
+
+.bonsai-greenhouse-field-hint {
+  margin: 0;
+  color: #5c6368;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.bonsai-greenhouse-form-error {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid #f0b4b6;
+  border-radius: 12px;
+  background-color: #fff5f5;
+}
+
+.bonsai-greenhouse-modal-actions {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e9e2d6;
+}
+
+.bonsai-greenhouse-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #161e2d;
+  font-size: 13px;
+  line-height: 19px;
+  cursor: pointer;
+}
+
+.bonsai-greenhouse-checkbox-row input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: #2e7d46;
+  cursor: pointer;
+}
+
+.bonsai-greenhouse-gallery-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bonsai-greenhouse-gallery-head > div {
+  min-width: 0;
+}
+
+.bonsai-greenhouse-gallery-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 16px;
+  border: 1px dashed #d8cdbb;
+  border-radius: 14px;
+  background-color: #fdfaf4;
+  color: #5c6368;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bonsai-greenhouse-image-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-greenhouse-image-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #e9e2d6;
+  border-radius: 14px;
+  background-color: #ffffff;
+}
+
+.bonsai-greenhouse-image-item > img {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e9e2d6;
+  background-color: #f2ede3;
+}
+
+.bonsai-greenhouse-image-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.bonsai-greenhouse-image-index {
+  color: #2e7d46;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.bonsai-greenhouse-image-path {
+  color: #5c6368;
+  font-size: 11px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-greenhouse-image-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.bonsai-greenhouse-category-image-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #e9e2d6;
+  border-radius: 14px;
+  background-color: #ffffff;
+}
+
+.bonsai-greenhouse-category-image-preview > img {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e9e2d6;
+  background-color: #f2ede3;
+}
+
+.bonsai-greenhouse-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid #e9e2d6;
+  border-radius: 18px;
+  background-color: #fffdf9;
+}
+
+.bonsai-greenhouse-filters .bonsai-greenhouse-field {
+  flex: 0 1 190px;
+  min-width: 150px;
+}
+
+.bonsai-greenhouse-filters .bonsai-greenhouse-filter-grow {
+  flex: 1 1 260px;
+  min-width: 220px;
+}
+
+.bonsai-greenhouse-filters .bonsai-greenhouse-label {
+  font-size: 12px;
+}
+
+.bonsai-greenhouse-filter-clear {
+  min-height: 42px;
+  padding: 9px 14px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bonsai-greenhouse-results-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.bonsai-greenhouse-results-count {
+  margin: 0;
+  color: #5c6368;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.bonsai-greenhouse-products-table {
+  min-width: 1140px;
+}
+
+.bonsai-greenhouse-products-table td {
+  vertical-align: top;
+}
+
+.bonsai-greenhouse-categories-table {
+  min-width: 880px;
+}
+
+.bonsai-greenhouse-coupons-table {
+  min-width: 660px;
+}
+
+.bonsai-greenhouse-coupon-summary {
+  margin: 10px 0 0;
+  color: var(--bonsai-greenhouse-muted);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.bonsai-greenhouse-coupon-code {
+  display: inline-block;
+  padding: 3px 9px;
+  border: 1px solid var(--bonsai-greenhouse-line);
+  border-radius: 8px;
+  background-color: #f7f4ee;
+  color: var(--bonsai-greenhouse-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.bonsai-greenhouse-coupon-discount {
+  color: var(--bonsai-greenhouse-green);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-categories-table td {
+  vertical-align: middle;
+}
+
+.bonsai-greenhouse-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+}
+
+.bonsai-greenhouse-thumb {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border: 1px solid #e9e2d6;
+  border-radius: 10px;
+  background-color: #f2ede3;
+}
+
+.bonsai-greenhouse-cell-title {
+  display: block;
+  color: #161e2d;
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 600;
+}
+
+.bonsai-greenhouse-stock-editor {
+  min-width: 84px;
+}
+
+.bonsai-greenhouse-stock-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bonsai-greenhouse-stock-input {
+  width: 68px;
+  min-height: 34px;
+  padding: 5px 7px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.bonsai-greenhouse-stock-input::-webkit-inner-spin-button,
+.bonsai-greenhouse-stock-input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.bonsai-greenhouse-stock-input {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.bonsai-greenhouse-stock-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #cfe3d4;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #2e7d46;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bonsai-greenhouse-stock-save:hover:not(:disabled) {
+  border-color: #2e7d46;
+  background-color: #f1f8f3;
+}
+
+.bonsai-greenhouse-stock-save:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.bonsai-greenhouse-stock-editor .bonsai-greenhouse-field-error {
+  max-width: 190px;
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.bonsai-greenhouse-spinner.is-small {
+  width: 14px;
+  height: 14px;
+  border-width: 2px;
+}
+
+.bonsai-greenhouse-row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 390px;
+}
+
+.bonsai-greenhouse-row-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border: 1px solid #d8cfbf;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #161e2d;
+  font-family: "Jost", sans-serif;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.bonsai-greenhouse-row-btn:hover:not(:disabled) {
+  border-color: #a99e8c;
+  background-color: #f7f4ee;
+  color: #161e2d;
+  text-decoration: none;
+}
+
+.bonsai-greenhouse-row-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bonsai-greenhouse-row-btn.is-primary {
+  border-color: #2e7d46;
+  background-color: #2e7d46;
+  color: #ffffff;
+}
+
+.bonsai-greenhouse-row-btn.is-primary:hover:not(:disabled) {
+  border-color: #256338;
+  background-color: #256338;
+  color: #ffffff;
+}
+
+.bonsai-greenhouse-row-btn.is-safe {
+  border-color: #e8a13a;
+  background-color: #fff8ec;
+  color: #7a4a00;
+}
+
+.bonsai-greenhouse-row-btn.is-safe:hover:not(:disabled) {
+  border-color: #d18a22;
+  background-color: #fff1d6;
+  color: #7a4a00;
+}
+
+.bonsai-greenhouse-row-btn.is-danger {
+  border-color: #efc4c4;
+  color: #a11a1a;
+}
+
+.bonsai-greenhouse-row-btn.is-danger:hover:not(:disabled) {
+  border-color: #dba1a1;
+  background-color: #fdeeee;
+  color: #8a1515;
+}
+
+.bonsai-greenhouse-row-btn.is-link {
+  border-color: #cfd6df;
+  background-color: #f4f7fa;
+}
+
+.bonsai-greenhouse-danger-btn {
+  border-color: #b4232a;
+  background-color: #b4232a;
+  color: #ffffff;
+}
+
+.bonsai-greenhouse-danger-btn:hover:not(:disabled) {
+  border-color: #961c22;
+  background-color: #961c22;
+  color: #ffffff;
+}
+
+.bonsai-greenhouse-safe-alt {
+  padding: 14px 16px;
+  border: 1px solid #cfe3d4;
+  border-left: 4px solid #2e7d46;
+  border-radius: 14px;
+  background-color: #f3faf5;
+}
+
+.bonsai-greenhouse-safe-alt-title {
+  margin: 0 0 4px;
+  color: #1f5b33;
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-order-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bonsai-greenhouse-order-value {
+  color: #161e2d;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bonsai-greenhouse-category-description {
+  max-width: 320px;
+  margin: 0;
+  color: #4d5560;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* Vista previa de producto ------------------------------------------ */
+.bonsai-greenhouse-preview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.bonsai-greenhouse-preview-gallery {
+  min-width: 0;
+}
+
+.bonsai-greenhouse-preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bonsai-greenhouse-preview-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bonsai-greenhouse-preview-price {
+  margin: 0;
+  color: #161e2d;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-preview-compare {
+  margin: -4px 0 0;
+  color: #5c6368;
+  font-size: 13px;
+  line-height: 19px;
+  text-decoration: line-through;
+}
+
+.bonsai-greenhouse-preview-description {
+  margin: 0;
+  color: #161e2d;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bonsai-greenhouse-preview-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 0;
+}
+
+.bonsai-greenhouse-preview-specs > div {
+  min-width: 0;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background-color: #f7f4ee;
+}
+
+.bonsai-greenhouse-preview-specs dt {
+  color: #5c6368;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.bonsai-greenhouse-preview-specs dd {
+  margin: 3px 0 0;
+  color: #161e2d;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Guías editoriales y públicas -------------------------------------- */
+.bonsai-greenhouse-article-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #26303d;
+  font-size: 16px;
+  line-height: 28px;
+}
+
+.bonsai-greenhouse-article-paragraph {
+  margin: 0;
+}
+
+.bonsai-greenhouse-article-heading {
+  margin: 10px 0 0;
+  color: #161e2d;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-article-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.bonsai-greenhouse-article-list li {
+  padding-left: 4px;
+}
+
+.bonsai-greenhouse-article-list li::marker {
+  color: #ed2027;
+}
+
+.bonsai-greenhouse-guide-article {
+  width: min(100%, 860px);
+  margin: 0 auto;
+  padding: 0 0 24px;
+}
+
+.bonsai-greenhouse-guide-article-head {
+  margin-bottom: 24px;
+}
+
+.bonsai-greenhouse-guide-article-category {
+  margin: 0;
+  color: #ed2027;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.bonsai-greenhouse-guide-article-title {
+  margin: 10px 0 0;
+  color: #161e2d;
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.2;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.bonsai-greenhouse-guide-article-excerpt {
+  margin: 14px 0 0;
+  color: #5c6368;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.bonsai-greenhouse-guide-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 16px;
+  color: #5c6368;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.bonsai-greenhouse-guide-article-figure {
+  margin: 0 0 28px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #eee8dc;
+  box-shadow: 0 16px 40px rgba(22, 30, 45, 0.08);
+}
+
+.bonsai-greenhouse-guide-article-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.bonsai-greenhouse-guide-article-empty {
+  margin: 0;
+  padding: 20px;
+  border: 1px dashed #cfc6b6;
+  border-radius: 16px;
+  color: #5c6368;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bonsai-greenhouse-guides-page {
+  padding-bottom: 76px;
+}
+
+.bonsai-greenhouse-guides-header {
+  max-width: 720px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.bonsai-greenhouse-guides-header h1 {
+  color: #161e2d;
+}
+
+.bonsai-greenhouse-guides-grid,
+.bonsai-greenhouse-guide-related-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bonsai-greenhouse-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.bonsai-greenhouse-guides-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.bonsai-greenhouse-guide-card {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #e9e2d6;
+  border-radius: 20px;
+  background-color: #fffdf9;
+  box-shadow: 0 10px 28px rgba(22, 30, 45, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.bonsai-greenhouse-guide-card:hover {
+  transform: translateY(-3px);
+  border-color: #d9cebc;
+  box-shadow: 0 18px 36px rgba(22, 30, 45, 0.09);
+}
+
+.bonsai-greenhouse-guide-card.is-featured {
+  border-color: #e8b25a;
+  box-shadow: 0 14px 32px rgba(232, 161, 58, 0.16);
+}
+
+.bonsai-greenhouse-guide-card-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bonsai-greenhouse-guide-card-link:hover {
+  color: inherit;
+}
+
+.bonsai-greenhouse-guide-card-media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: #f1ece2;
+}
+
+.bonsai-greenhouse-guide-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.bonsai-greenhouse-guide-card:hover .bonsai-greenhouse-guide-card-media img {
+  transform: scale(1.04);
+}
+
+.bonsai-greenhouse-guide-card-badges {
+  position: absolute;
+  inset: auto 12px 12px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bonsai-greenhouse-guide-featured-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background-color: #e8a13a;
+  color: #1b1405;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.bonsai-greenhouse-guide-featured-mark .icon {
+  font-size: 11px;
+}
+
+.bonsai-greenhouse-guide-card-date {
+  margin-left: auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background-color: rgba(16, 26, 38, 0.82);
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.bonsai-greenhouse-guide-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+
+.bonsai-greenhouse-guide-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  color: #5c6368;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.bonsai-greenhouse-guide-card-meta span + span::before {
+  content: "·";
+  margin-right: 6px;
+  color: #a3abb0;
+}
+
+.bonsai-greenhouse-guide-card-title {
+  margin: 0;
+  color: #161e2d;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-guide-card-excerpt {
+  margin: 0;
+  color: #5c6368;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bonsai-greenhouse-guide-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+  color: #2e7d46;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-guide-card-cta .icon {
+  font-size: 12px;
+}
+
+.bonsai-greenhouse-guides-empty {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 38px 24px;
+  border: 1px dashed #d6ccbb;
+  border-radius: 22px;
+  background-color: #fffdf9;
+  color: #161e2d;
+  text-align: center;
+}
+
+.bonsai-greenhouse-guides-empty > .icon {
+  color: #2e7d46;
+  font-size: 28px;
+}
+
+.bonsai-greenhouse-guides-empty h2 {
+  color: #161e2d;
+}
+
+.bonsai-greenhouse-guides-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.bonsai-greenhouse-guide-detail-page {
+  padding-top: 32px;
+  padding-bottom: 72px;
+}
+
+.bonsai-greenhouse-guide-breadcrumb {
+  width: min(100%, 860px);
+  margin: 0 auto 22px;
+}
+
+.bonsai-greenhouse-guide-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #2e7d46;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bonsai-greenhouse-guide-breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bonsai-greenhouse-guide-related {
+  width: min(100%, 980px);
+  margin: 48px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid #e9e2d6;
+}
+
+.bonsai-greenhouse-guide-related-head {
+  margin-bottom: 20px;
+}
+
+.bonsai-greenhouse-guide-related-head h2 {
+  color: #161e2d;
+}
+
+.bonsai-greenhouse-guide-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bonsai-greenhouse-guide-related-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.bonsai-greenhouse-guide-related-card {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #e9e2d6;
+  border-radius: 18px;
+  background-color: #fffdf9;
+  box-shadow: 0 8px 22px rgba(22, 30, 45, 0.04);
+}
+
+.bonsai-greenhouse-guide-related-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bonsai-greenhouse-guide-related-link:hover {
+  color: inherit;
+}
+
+.bonsai-greenhouse-guide-related-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #f1ece2;
+}
+
+.bonsai-greenhouse-guide-related-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bonsai-greenhouse-guide-related-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.bonsai-greenhouse-guide-related-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin: 0;
+  color: #5c6368;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.bonsai-greenhouse-guide-related-title {
+  margin: 0;
+  color: #161e2d;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-guide-related-excerpt {
+  margin: 0;
+  color: #5c6368;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.bonsai-greenhouse-guide-not-found {
+  text-align: center;
+}
+
+/* Listado y editor de guías en El invernadero ----------------------- */
+.bonsai-greenhouse-guides-table {
+  min-width: 1060px;
+}
+
+.bonsai-greenhouse-guides-table td {
+  vertical-align: top;
+}
+
+.bonsai-greenhouse-guide-thumb-empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f7f4ee;
+  color: #5c6368;
+}
+
+.bonsai-greenhouse-guide-status-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.bonsai-greenhouse-guide-featured-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #fdf1d8;
+  color: #7a4a00;
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bonsai-greenhouse-guide-blocks {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #e9e2d6;
+}
+
+.bonsai-greenhouse-guide-blocks-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.bonsai-greenhouse-guide-section-title {
+  margin: 0;
+  color: #161e2d;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-guide-add-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bonsai-greenhouse-guide-block-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-greenhouse-guide-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e5dccd;
+  border-radius: 14px;
+  background-color: #fbf8f2;
+}
+
+.bonsai-greenhouse-guide-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bonsai-greenhouse-guide-block-label {
+  color: #5c6368;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bonsai-greenhouse-guide-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bonsai-greenhouse-guide-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bonsai-greenhouse-guide-list-item .bonsai-greenhouse-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.bonsai-greenhouse-guide-list-items > .tf-btn {
+  align-self: flex-start;
+}
+
+.bonsai-greenhouse-guide-actions {
+  flex-wrap: wrap;
+}
+
+.bonsai-greenhouse-guide-preview-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #f0cf97;
+  border-left: 4px solid #e8a13a;
+  border-radius: 12px;
+  background-color: #fff7e6;
+  color: #6b4300;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bonsai-greenhouse-guide-preview-banner strong {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.bonsai-greenhouse-guide-preview-frame {
+  max-height: 62vh;
+  margin-top: 18px;
+  padding: 22px;
+  overflow-y: auto;
+  border: 1px solid #e9e2d6;
+  border-radius: 18px;
+  background-color: #fffdf9;
+}
+
+.bonsai-greenhouse-guide-preview-frame .bonsai-greenhouse-guide-article {
+  width: 100%;
+  padding-bottom: 0;
+}
+
+
+/* Contenido de la Home ---------------------------------------------- */
+.bonsai-greenhouse-content-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.bonsai-greenhouse-content-subnav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 1px solid var(--bonsai-greenhouse-line);
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: var(--bonsai-greenhouse-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.bonsai-greenhouse-content-subnav-item:hover {
+  border-color: #cfc5b4;
+  background-color: #fbf8f2;
+}
+
+.bonsai-greenhouse-content-subnav-item.is-active {
+  border-color: var(--bonsai-greenhouse-green);
+  background-color: #eef7f0;
+  color: #1f5b33;
+  box-shadow: inset 0 0 0 1px rgba(46, 125, 70, 0.18);
+}
+
+.bonsai-greenhouse-content-dirty-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--bonsai-greenhouse-gold);
+  box-shadow: 0 0 0 3px rgba(232, 161, 58, 0.2);
+}
+
+.bonsai-greenhouse-content-editor-card {
+  margin-bottom: 18px;
+}
+
+.bonsai-greenhouse-content-editor-head,
+.bonsai-greenhouse-content-preview-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.bonsai-greenhouse-content-editor-head {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--bonsai-greenhouse-line);
+}
+
+.bonsai-greenhouse-content-editor-head > div,
+.bonsai-greenhouse-content-preview-head > div {
+  min-width: 0;
+}
+
+.bonsai-greenhouse-content-editor-title {
+  margin: 0;
+  color: var(--bonsai-greenhouse-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-content-form {
+  min-width: 0;
+}
+
+.bonsai-greenhouse-content-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.bonsai-greenhouse-content-fieldset:disabled {
+  opacity: 0.72;
+}
+
+.bonsai-greenhouse-content-section-error {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid #f0b4b6;
+  border-radius: 12px;
+  background-color: #fff5f5;
+}
+
+.bonsai-greenhouse-content-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bonsai-greenhouse-line);
+}
+
+.bonsai-greenhouse-content-save-hint {
+  flex: 1 1 220px;
+  min-width: 0;
+  color: var(--bonsai-greenhouse-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bonsai-greenhouse-content-collection-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #ded5c6;
+}
+
+.bonsai-greenhouse-content-collection-title {
+  margin: 0 0 4px;
+  color: var(--bonsai-greenhouse-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 17px;
+  line-height: 23px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-content-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-greenhouse-content-item {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--bonsai-greenhouse-line);
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(22, 30, 45, 0.04);
+}
+
+.bonsai-greenhouse-content-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.bonsai-greenhouse-content-item-title {
+  margin: 0;
+  color: var(--bonsai-greenhouse-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.bonsai-greenhouse-content-empty-notice {
+  margin-top: 2px;
+}
+
+.bonsai-greenhouse-content-icon-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bonsai-greenhouse-content-icon-field .bonsai-greenhouse-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.bonsai-greenhouse-content-icon-preview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #d8cfbf;
+  border-radius: 12px;
+  background-color: #f7f4ee;
+  color: var(--bonsai-greenhouse-green);
+  font-size: 18px;
+}
+
+.bonsai-greenhouse-content-image-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--bonsai-greenhouse-line);
+  border-radius: 14px;
+  background-color: #fbf8f2;
+}
+
+.bonsai-greenhouse-content-image-thumb {
+  display: block;
+  flex: none;
+  width: 96px;
+  height: 66px;
+  border: 1px solid var(--bonsai-greenhouse-line);
+  border-radius: 10px;
+  background-color: #f2ede3;
+  object-fit: cover;
+}
+
+.bonsai-greenhouse-content-image-thumb.is-empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #9b8f7b;
+  font-size: 20px;
+}
+
+.bonsai-greenhouse-content-image-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bonsai-greenhouse-content-image-path {
+  max-width: 100%;
+  color: var(--bonsai-greenhouse-muted);
+  font-size: 11px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-greenhouse-content-preview-card {
+  margin-top: 0;
+}
+
+.bonsai-greenhouse-content-preview-slides {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.bonsai-greenhouse-content-preview-slides-label {
+  color: var(--bonsai-greenhouse-muted);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.bonsai-greenhouse-content-preview-slide-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d8cfbf;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: var(--bonsai-greenhouse-ink);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.bonsai-greenhouse-content-preview-slide-btn:hover {
+  border-color: var(--bonsai-greenhouse-green);
+  background-color: #f1f8f3;
+}
+
+.bonsai-greenhouse-content-preview-slide-btn.is-active {
+  border-color: var(--bonsai-greenhouse-ink);
+  background-color: var(--bonsai-greenhouse-ink);
+  color: #ffffff;
+}
+
+.bonsai-greenhouse-content-preview-stage {
+  position: relative;
+  isolation: isolate;
+  max-width: 100%;
+  max-height: 720px;
+  margin-top: 14px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid var(--bonsai-greenhouse-line);
+  border-radius: 18px;
+  background-color: #ffffff;
+}
+
+.bonsai-greenhouse-content-preview-canvas {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.bonsai-greenhouse-content-preview-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 220px;
+  padding: 36px 20px;
+  color: var(--bonsai-greenhouse-muted);
+  text-align: center;
+}
+
+.bonsai-greenhouse-content-preview-empty .icon {
+  color: #9b8f7b;
+  font-size: 28px;
+}
+
+.bonsai-greenhouse-content-preview-empty p {
+  max-width: 440px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.bonsai-greenhouse-contact-preview {
+  display: flex;
+  flex-direction: column;
+}
+
+.bonsai-greenhouse-contact-preview-footer {
+  padding: 28px 24px 30px;
+  background-color: #161e2d;
+  background-image: url("/theme/images/banner/banner-footer.png");
+  background-position: center;
+  background-size: cover;
+  color: #ffffff;
+}
+
+.bonsai-greenhouse-contact-preview-footer > * {
+  max-width: 420px;
+}
+
+.bonsai-greenhouse-contact-preview-footer ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonsai-greenhouse-contact-preview-label {
+  margin: 0 0 10px;
+  color: var(--bonsai-greenhouse-green);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.bonsai-greenhouse-contact-preview-label.is-light {
+  color: #ffd08a;
+}
+
+.bonsai-greenhouse-contact-preview-card {
+  padding: 24px;
+  background-color: #f7f4ee;
+}
+
+.bonsai-greenhouse-contact-preview-card > .bonsai-greenhouse-contact-preview-label {
+  text-align: center;
+}
+
+.bonsai-greenhouse-contact-preview-account {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+@media only screen and (max-width: 767px) {
+  .bonsai-greenhouse-content-subnav {
+    flex-wrap: nowrap;
+    margin-right: -4px;
+    padding-bottom: 4px;
+    overflow-x: auto;
+  }
+
+  .bonsai-greenhouse-content-subnav-item {
+    flex: none;
+  }
+
+  .bonsai-greenhouse-content-preview-stage {
+    max-height: 560px;
+  }
+}
+
+@media only screen and (max-width: 420px) {
+  .bonsai-greenhouse-content-item {
+    padding: 13px;
+  }
+
+  .bonsai-greenhouse-content-image-field {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .bonsai-greenhouse-content-image-thumb {
+    width: 100%;
+    height: 120px;
+  }
+
+  .bonsai-greenhouse-content-preview-card {
+    padding: 18px;
+  }
+
+  .bonsai-greenhouse-contact-preview-footer,
+  .bonsai-greenhouse-contact-preview-card {
+    padding: 20px 16px;
+  }
+}
+
+/* Responsive -------------------------------------------------------- */
+@media only screen and (max-width: 1199px) {
+  .bonsai-greenhouse-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bonsai-greenhouse-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  .bonsai-greenhouse-page {
+    padding: 28px 0 60px;
+  }
+
+  .bonsai-greenhouse-hero {
+    padding: 26px 24px 24px;
+    border-radius: 24px;
+  }
+
+  .bonsai-greenhouse-quick-actions {
+    width: 100%;
+    max-width: none;
+  }
+
+  .bonsai-greenhouse-media-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bonsai-greenhouse-preview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .bonsai-greenhouse-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bonsai-greenhouse-summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bonsai-greenhouse-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bonsai-greenhouse-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bonsai-greenhouse-filters .bonsai-greenhouse-field,
+  .bonsai-greenhouse-filters .bonsai-greenhouse-filter-grow {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .bonsai-greenhouse-filter-clear {
+    width: 100%;
+  }
+
+  .bonsai-greenhouse-media-header,
+  .bonsai-greenhouse-media-layout,
+  .bonsai-greenhouse-media-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .bonsai-greenhouse-media-grid {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  }
+}
+
+@media only screen and (max-width: 420px) {
+  .bonsai-greenhouse-hero {
+    padding: 22px 18px 20px;
+  }
+
+  .bonsai-greenhouse-card {
+    padding: 18px;
+  }
+
+  .bonsai-greenhouse-summary-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bonsai-greenhouse-modal-dialog {
+    width: calc(100% - 20px);
+    margin: 12px auto;
+  }
+
+  .bonsai-greenhouse-modal-body {
+    padding: 18px;
+  }
+
+  .bonsai-greenhouse-media-picker {
+    max-height: 92vh;
+  }
+
+  .bonsai-greenhouse-media-header,
+  .bonsai-greenhouse-media-layout,
+  .bonsai-greenhouse-media-footer {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .bonsai-greenhouse-media-grid {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 8px;
+  }
+
+  .bonsai-greenhouse-image-item {
+    align-items: flex-start;
+  }
+
+  .bonsai-greenhouse-image-item > img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .bonsai-greenhouse-preview-specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  .bonsai-greenhouse-guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bonsai-greenhouse-guide-related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bonsai-greenhouse-guide-preview-frame {
+    padding: 16px;
+  }
+}
+
+@media only screen and (max-width: 640px) {
+  .bonsai-greenhouse-guides-grid,
+  .bonsai-greenhouse-guide-related-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bonsai-greenhouse-guide-article-figure {
+    border-radius: 14px;
+  }
+
+  .bonsai-greenhouse-guide-list-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .bonsai-greenhouse-guide-list-item .bonsai-greenhouse-row-btn {
+    align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bonsai-greenhouse-page *,
+  .bonsai-greenhouse-page *::before,
+  .bonsai-greenhouse-page *::after,
+  .bonsai-greenhouse-modal *,
+  .bonsai-greenhouse-modal *::before,
+  .bonsai-greenhouse-modal *::after,
+  .bonsai-greenhouse-confirm *,
+  .bonsai-greenhouse-confirm *::before,
+  .bonsai-greenhouse-confirm *::after,
+  .bonsai-greenhouse-media-picker,
+  .bonsai-greenhouse-media-picker *,
+  .bonsai-greenhouse-media-picker *::before,
+  .bonsai-greenhouse-media-picker *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .bonsai-greenhouse-spinner {
+    animation: none !important;
+    border-top-color: var(--bonsai-greenhouse-green, #2e7d46);
+  }
+}

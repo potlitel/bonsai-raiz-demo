@@ -31,10 +31,10 @@ function recordId(owner: string, productId: string): string {
 }
 
 export function FavoritesProvider({ children }: { children: ReactNode }) {
-  const { status, repositories } = useStore();
+  const { status, repositories, products } = useStore();
   const { owner: activeOwner } = useAuth();
   const { toast } = useToast();
-  const [favorites, setFavorites] = useState<FavoriteRecord[]>([]);
+  const [records, setRecords] = useState<FavoriteRecord[]>([]);
   const [loadingRecords, setLoadingRecords] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -56,12 +56,12 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
       .listByOwner(activeOwner)
       .then((loaded) => {
         if (cancelled) return;
-        setFavorites(loaded);
+        setRecords(loaded);
         setLoadingRecords(false);
       })
       .catch((loadError: unknown) => {
         if (cancelled) return;
-        setFavorites([]);
+        setRecords([]);
         setError(commerceErrorMessage(loadError, 'No se pudieron cargar los favoritos.'));
         setLoadingRecords(false);
       });
@@ -76,7 +76,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     setLoadingRecords(true);
     try {
       const loaded = await repositories.favorites.listByOwner(activeOwner);
-      setFavorites(loaded);
+      setRecords(loaded);
       setError(null);
     } catch (loadError) {
       setError(commerceErrorMessage(loadError, 'No se pudieron cargar los favoritos.'));
@@ -84,6 +84,23 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
       setLoadingRecords(false);
     }
   }, [repositories, activeOwner]);
+
+  // Los registros no publicados permanecen en IndexedDB, pero se ocultan del
+  // listado, del contador y de `favoriteIds` de las superficies públicas.
+  const publishedProductIds = useMemo(
+    () =>
+      new Set(
+        products
+          .filter((product) => product.status === 'publicado')
+          .map((product) => product.id),
+      ),
+    [products],
+  );
+
+  const favorites = useMemo(
+    () => records.filter((record) => publishedProductIds.has(record.productId)),
+    [records, publishedProductIds],
+  );
 
   const favoriteIds = useMemo(
     () => new Set(favorites.map((record) => record.productId)),
@@ -115,12 +132,12 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
             productId,
             addedAt: new Date().toISOString(),
           };
-          setFavorites((previous) => [
+          setRecords((previous) => [
             record,
             ...previous.filter((item) => item.productId !== productId),
           ]);
         } else {
-          setFavorites((previous) => previous.filter((item) => item.productId !== productId));
+          setRecords((previous) => previous.filter((item) => item.productId !== productId));
         }
         return favorited;
       } catch (mutationError) {

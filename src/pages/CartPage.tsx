@@ -8,7 +8,8 @@ import { useStore } from '../state/StoreContext';
 
 
 export function CartPage() {
-  const { items, count, subtotalCents, loading, error, setQty, remove } = useCart();
+  const { items, count, subtotalCents, unavailableCount, loading, error, setQty, remove } =
+    useCart();
   const { settings } = useStore();
 
   useEffect(() => {
@@ -82,9 +83,10 @@ export function CartPage() {
           <div className="bonsai-cart-layout">
             <div className="bonsai-cart-list">
               {items.map((item) => {
-                const product = item.product;
-                const name = product?.name ?? 'Producto no disponible';
-                const missing = !product;
+                const available = item.available;
+                const product = available ? item.product : null;
+                const name = product?.name ?? 'No disponible';
+                const missing = !available;
                 const outOfStock = Boolean(product && product.stock <= 0);
                 const exceedsStock = Boolean(product && item.qty > product.stock);
                 const showWarning = missing || exceedsStock;
@@ -92,7 +94,7 @@ export function CartPage() {
 
                 return (
                   <article
-                    className="bonsai-cart-item"
+                    className={`bonsai-cart-item${available ? '' : ' is-unavailable'}`}
                     key={item.id}
                     aria-describedby={showWarning ? warningId : undefined}
                   >
@@ -122,12 +124,12 @@ export function CartPage() {
                           {product.name}
                         </Link>
                       ) : (
-                        <span className="bonsai-cart-item-title">{name}</span>
+                        <span className="bonsai-cart-item-title">No disponible</span>
                       )}
                       <p className="bonsai-cart-item-meta">
                         {product
                           ? `${product.species} · ${product.heightCm} cm · ${product.pot}`
-                          : 'El producto fue retirado del catálogo.'}
+                          : 'El producto ya no está publicado o fue retirado del catálogo.'}
                       </p>
                       {product && (
                         <p className="bonsai-cart-item-unit">
@@ -142,7 +144,7 @@ export function CartPage() {
                         min={1}
                         max={Math.max(1, product?.stock ?? item.qty)}
                         onChange={(next) => handleSetQty(item, next)}
-                        disabled={missing || outOfStock}
+                        disabled={!available || outOfStock}
                         label={`Cantidad de ${name}`}
                         decreaseLabel={`Disminuir cantidad de ${name}`}
                         increaseLabel={`Aumentar cantidad de ${name}`}
@@ -165,7 +167,7 @@ export function CartPage() {
                       <div className="bonsai-stock-warning" id={warningId} role="alert">
                         <p>
                           {missing
-                            ? 'Este producto ya no está disponible en el catálogo. Quitalo para continuar.'
+                            ? 'Producto no disponible: ya no está publicado o fue retirado del catálogo. Quitalo para continuar.'
                             : outOfStock
                               ? `${name} está agotado. Quitalo del carrito para continuar.`
                               : `Solo hay ${product?.stock} ${product?.stock === 1 ? 'unidad disponible' : 'unidades disponibles'} de ${name}. Ajustá la cantidad para continuar.`}
@@ -214,9 +216,31 @@ export function CartPage() {
                 Los importes están en dólares y se calculan en centavos. El pago es simulado en
                 esta demo.
               </p>
-              <Link to="/checkout" className="tf-btn primary bonsai-cart-summary-cta">
-                Ir al checkout
-              </Link>
+              {unavailableCount > 0 ? (
+                <>
+                  <button
+                    type="button"
+                    className="tf-btn primary bonsai-cart-summary-cta"
+                    disabled
+                    aria-describedby="cart-checkout-blocked"
+                  >
+                    Ir al checkout
+                  </button>
+                  <p
+                    className="bonsai-stock-warning"
+                    id="cart-checkout-blocked"
+                    role="alert"
+                  >
+                    {unavailableCount === 1
+                      ? 'Tenés 1 producto no disponible en el carrito. Quitalo para continuar al checkout.'
+                      : `Tenés ${unavailableCount} productos no disponibles en el carrito. Quitalos para continuar al checkout.`}
+                  </p>
+                </>
+              ) : (
+                <Link to="/checkout" className="tf-btn primary bonsai-cart-summary-cta">
+                  Ir al checkout
+                </Link>
+              )}
               <Link to="/catalogo" className="bonsai-cart-continue">
                 Seguir explorando bonsáis
               </Link>

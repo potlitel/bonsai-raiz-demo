@@ -5,7 +5,8 @@ import { AdminPage } from './pages/AdminPage';
 import { CartPage } from './pages/CartPage';
 import { CatalogPage } from './pages/CatalogPage';
 import { CheckoutPage } from './pages/CheckoutPage';
-import { GuidesPlaceholderPage } from './pages/GuidesPlaceholderPage';
+import { GuideDetailPage } from './pages/GuideDetailPage';
+import { GuidesPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -54,8 +55,8 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-        <Route path="guias" element={<GuidesPlaceholderPage />} />
-        <Route path="guias/:slug" element={<GuidesPlaceholderPage />} />
+        <Route path="guias" element={<GuidesPage />} />
+        <Route path="guias/:slug" element={<GuideDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

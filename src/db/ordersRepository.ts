@@ -1,6 +1,7 @@
 import { getShippingMethod } from '../checkout/shipping';
 import type {
   CartItemRecord,
+  CouponRecord,
   MetaRecord,
   OrderItemSnapshot,
   OrderRecord,
@@ -11,7 +12,7 @@ import type {
 } from '../types';
 import { productImage } from '../lib/product';
 import { requestToPromise, runTx } from './database';
-import { couponDiscountCents, couponsRepository, normalizeCouponCode } from './couponsRepository';
+import { couponDiscountCents, normalizeCouponCode } from './couponsRepository';
 
 export class EmptyCartError extends Error {
   readonly code = 'CARRITO_VACIO';
@@ -44,10 +45,38 @@ export class OrderStockError extends Error {
   }
 }
 
+export class OrderUnavailableError extends Error {
+  readonly code = 'PRODUCTO_NO_DISPONIBLE';
+  readonly productId: string;
+
+  constructor(productId: string, productName?: string) {
+    super(
+      productName
+        ? `${productName} ya no está disponible para la venta y no se puede confirmar el pedido.`
+        : 'Un producto del carrito ya no está disponible para la venta y no se puede confirmar el pedido.',
+    );
+    this.name = 'OrderUnavailableError';
+    this.productId = productId;
+    Object.setPrototypeOf(this, OrderUnavailableError.prototype);
+  }
+}
+
+export type CouponErrorReason = 'missing' | 'inactive' | 'invalid';
+
 export class CouponError extends Error {
-  constructor() {
-    super('El cupón ingresado no es válido.');
+  readonly code = 'CUPON_INVALIDO';
+  readonly reason: CouponErrorReason;
+
+  constructor(reason: CouponErrorReason = 'invalid') {
+    super(
+      reason === 'missing'
+        ? 'El cupón ingresado no existe.'
+        : reason === 'inactive'
+          ? 'El cupón ingresado no es válido o no está activo.'
+          : 'El cupón ingresado no es válido.',
+    );
     this.name = 'CouponError';
+    this.reason = reason;
     Object.setPrototypeOf(this, CouponError.prototype);
   }
 }
@@ -72,26 +101,18 @@ export async function createOrder(
     throw new Error('El método de envío elegido no es válido.');
   }
 
-  let couponCode: string | undefined;
-  let discountPercent: number | null = null;
-  if (input.couponCode && input.couponCode.trim()) {
-    const coupon = await couponsRepository.getActive(db, input.couponCode);
-    if (!coupon) throw new CouponError();
-    couponCode = normalizeCouponCode(input.couponCode);
-    discountPercent = coupon.value;
-  }
-
   const ownerId = `u:${input.userId}`;
 
   return runTx<OrderRecord>(
     db,
-    ['products', 'orders', 'cartItems', 'meta'],
+    ['products', 'orders', 'cartItems', 'meta', 'coupons'],
     'readwrite',
     async (tx) => {
       const products = tx.objectStore('products');
       const orders = tx.objectStore('orders');
       const cart = tx.objectStore('cartItems');
       const meta = tx.objectStore('meta');
+      const coupons = tx.objectStore('coupons');
 
       const cartItems = (await requestToPromise(
         cart.index('ownerId').getAll(ownerId),
@@ -105,14 +126,36 @@ export async function createOrder(
         const product = (await requestToPromise(products.get(item.productId))) as
           | Product
           | undefined;
-        if (!product || product.stock < item.qty) {
-          throw new OrderStockError(
-            item.productId,
-            product?.name ?? 'Un producto del carrito',
-            product?.stock ?? 0,
-          );
+        if (!product || product.status !== 'publicado') {
+          throw new OrderUnavailableError(item.productId, product?.name);
+        }
+        if (product.stock < item.qty) {
+          throw new OrderStockError(product.id, product.name, product.stock);
         }
         resolved.push({ item, product });
+      }
+
+      // Revalidación atómica del cupón dentro de la transacción: si cambió o
+      // desapareció, se aborta todo (sin pedido, sin stock, sin tocar carrito).
+      let couponCode: string | undefined;
+      let discountPercent: number | null = null;
+      const normalizedCoupon = input.couponCode ? normalizeCouponCode(input.couponCode) : '';
+      if (normalizedCoupon) {
+        const coupon = (await requestToPromise(coupons.get(normalizedCoupon))) as
+          | CouponRecord
+          | undefined;
+        if (!coupon) throw new CouponError('missing');
+        if (!coupon.active) throw new CouponError('inactive');
+        if (
+          coupon.type !== 'percent' ||
+          !Number.isInteger(coupon.value) ||
+          coupon.value < 1 ||
+          coupon.value > 100
+        ) {
+          throw new CouponError('invalid');
+        }
+        couponCode = coupon.code;
+        discountPercent = coupon.value;
       }
 
       const counterRecord = (await requestToPromise(meta.get('orderCounter'))) as

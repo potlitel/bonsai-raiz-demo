@@ -1,339 +1,207 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ExportImportPanel } from '../components/ExportImportPanel';
-import { Modal } from '../components/Modal';
-import { OrderStatusSelect } from '../components/OrderStatusSelect';
-import { ProductForm } from '../components/ProductForm';
-import { adminRepository } from '../db/adminRepository';
-import { ordersRepository } from '../db/ordersRepository';
-import { formatDate, formatUsd } from '../lib/format';
-import { productImage } from '../lib/product';
-import type { OrderRecord, OrderStatus, Product } from '../types';
-import { commerceErrorMessage } from '../state/commerceError';
-import { useCart } from '../state/CartContext';
-import { useFavorites } from '../state/FavoritesContext';
+import { useCallback, useEffect } from 'react';
+import { useSearchParams } from 'react-router';
+import { CategoriesSection } from '../components/admin/CategoriesSection';
+import { ContentSection } from '../components/admin/ContentSection';
+import { CouponsSection } from '../components/admin/CouponsSection';
+import { DataSection } from '../components/admin/DataSection';
+import { GreenhouseHero } from '../components/admin/GreenhouseHero';
+import { GreenhouseSummary } from '../components/admin/GreenhouseSummary';
+import { GuidesSection } from '../components/admin/GuidesSection';
+import { OrdersSection } from '../components/admin/OrdersSection';
+import { ProductsSection } from '../components/admin/ProductsSection';
+import { useGreenhouseData } from '../hooks/useGreenhouseData';
+import {
+  GREENHOUSE_ACTION_SECTIONS,
+  GREENHOUSE_SECTIONS,
+  parseGreenhouseAction,
+  parseGreenhouseSection,
+  type GreenhouseAction,
+  type GreenhouseSectionId,
+} from '../lib/greenhouse';
+import { useAuth } from '../state/AuthContext';
 import { useStore } from '../state/StoreContext';
-import { useToast } from '../state/ToastContext';
-
-type Tab = 'productos' | 'pedidos' | 'datos';
 
 export function AdminPage() {
-  const { settings, db, status, products, categories, retry } = useStore();
-  const { refresh: refreshCart } = useCart();
-  const { refresh: refreshFavorites } = useFavorites();
-  const { toast } = useToast();
+  const { settings } = useStore();
+  const { user } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [tab, setTab] = useState<Tab>('productos');
-  const [formProduct, setFormProduct] = useState<Product | null>(null);
-  const [formOpen, setFormOpen] = useState(false);
-  const [deleting, setDeleting] = useState<Product | null>(null);
-  const [deleteBusy, setDeleteBusy] = useState(false);
-  const [orders, setOrders] = useState<OrderRecord[]>([]);
-  const [ordersLoading, setOrdersLoading] = useState(true);
-  const [ordersError, setOrdersError] = useState<string | null>(null);
-  const [changingOrderId, setChangingOrderId] = useState<string | null>(null);
+  const section = parseGreenhouseSection(searchParams.get('seccion'));
+  const parsedAction = parseGreenhouseAction(searchParams.get('accion'));
+  const activeAction =
+    parsedAction && GREENHOUSE_ACTION_SECTIONS[parsedAction] === section
+      ? parsedAction
+      : null;
+
+  const { status, error, data, kpis, reload, refreshAll, retry } = useGreenhouseData();
 
   useEffect(() => {
-    document.title = `Admin — ${settings.name}`;
+    document.title = `El invernadero — ${settings.name}`;
   }, [settings.name]);
 
-  const loadOrders = useCallback(async () => {
-    if (!db) return;
-    setOrdersLoading(true);
-    setOrdersError(null);
-    try {
-      const loaded = await ordersRepository.listAll(db);
-      setOrders(loaded);
-    } catch (error) {
-      setOrdersError(commerceErrorMessage(error, 'No se pudieron cargar los pedidos.'));
-    } finally {
-      setOrdersLoading(false);
-    }
-  }, [db]);
-
-  useEffect(() => {
-    if (status === 'ready') void loadOrders();
-  }, [status, loadOrders]);
-
-  const categoryById = useMemo(
-    () => new Map(categories.map((category) => [category.id, category])),
-    [categories],
-  );
-
-  const reloadStorefront = useCallback(async () => {
-    retry();
-    await refreshCart();
-    await refreshFavorites();
-  }, [retry, refreshCart, refreshFavorites]);
-
-  const handleSaveProduct = useCallback(
-    async (product: Product) => {
-      if (!db) throw new Error('El almacenamiento local aún no está listo. Intenta nuevamente.');
-      const saved = await adminRepository.saveProduct(db, product);
-      await reloadStorefront();
-      toast.success(`Producto “${saved.name}” guardado.`);
+  const navigateTo = useCallback(
+    (nextSection: GreenhouseSectionId, action?: GreenhouseAction) => {
+      const params = new URLSearchParams(searchParams);
+      params.set('seccion', nextSection);
+      if (action) params.set('accion', action);
+      else params.delete('accion');
+      setSearchParams(params);
     },
-    [db, reloadStorefront, toast],
+    [searchParams, setSearchParams],
   );
 
-  const handleDelete = useCallback(async () => {
-    if (!db || !deleting) return;
-    setDeleteBusy(true);
-    try {
-      await adminRepository.deleteProduct(db, deleting.id);
-      setDeleting(null);
-      await reloadStorefront();
-      toast.success(`Producto “${deleting.name}” eliminado.`);
-    } catch (error) {
-      toast.error(commerceErrorMessage(error, 'No se pudo eliminar el producto.'));
-    } finally {
-      setDeleteBusy(false);
-    }
-  }, [db, deleting, reloadStorefront, toast]);
-
-  const handleOrderStatus = useCallback(
-    async (orderId: string, nextStatus: OrderStatus) => {
-      if (!db) return;
-      setChangingOrderId(orderId);
-      try {
-        const updated = await ordersRepository.setStatus(db, orderId, nextStatus);
-        setOrders((previous) =>
-          previous.map((order) => (order.id === orderId ? updated : order)),
-        );
-        toast.success(
-          nextStatus === 'cancelado'
-            ? `Pedido ${orderId} cancelado. El stock fue repuesto.`
-            : `Pedido ${orderId} marcado como ${nextStatus}.`,
-        );
-      } catch (error) {
-        toast.error(commerceErrorMessage(error, 'No se pudo cambiar el estado del pedido.'));
-      } finally {
-        setChangingOrderId(null);
-      }
-    },
-    [db, toast],
-  );
-
-  const tabs: { id: Tab; label: string }[] = [
-    { id: 'productos', label: 'Productos' },
-    { id: 'pedidos', label: 'Pedidos' },
-    { id: 'datos', label: 'Datos' },
-  ];
+  const clearAction = useCallback(() => {
+    if (!searchParams.has('accion')) return;
+    const params = new URLSearchParams(searchParams);
+    params.delete('accion');
+    setSearchParams(params, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   return (
-    <section className="flat-section bonsai-admin-page">
+    <section className="flat-section bonsai-greenhouse-page">
       <div className="container">
-        <div className="text-center bonsai-admin-header">
-          <div className="text-subtitle text-primary">Administración</div>
-          <h1 className="mt-4">Panel de administración</h1>
-        </div>
+        <GreenhouseHero
+          userName={user?.name ?? 'Administrador'}
+          kpis={kpis}
+          onNavigate={navigateTo}
+        />
 
-        <p className="bonsai-demo-notice bonsai-admin-notice" role="note">
-          Administración local de demostración: los cambios se guardan solo en este navegador
-          (IndexedDB), sin servidor.
+        <p className="bonsai-greenhouse-local-notice" role="note">
+          <span className="icon icon-lockbox" aria-hidden="true" />
+          <span>
+            <strong>Administración local y demostrativa.</strong> Los cambios se guardan solo
+            en el IndexedDB de este navegador: no hay backend multiusuario ni sincronización
+            entre dispositivos. Usá el respaldo JSON de la sección Datos para mover los datos
+            entre navegadores.
+          </span>
         </p>
 
-        <div className="bonsai-auth-tabs bonsai-admin-tabs" role="tablist" aria-label="Secciones del admin">
-          {tabs.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={tab === item.id}
-              className={`bonsai-auth-tab${tab === item.id ? ' is-active' : ''}`}
-              onClick={() => setTab(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        <nav className="bonsai-greenhouse-nav-wrap" aria-label="Secciones de El invernadero">
+          <ul className="bonsai-greenhouse-nav">
+            {GREENHOUSE_SECTIONS.map((item) => {
+              const active = section === item.id;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    className={`bonsai-greenhouse-nav-item${active ? ' is-active' : ''}`}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => navigateTo(item.id)}
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-        {tab === 'productos' && (
-          <div className="bonsai-admin-section">
-            <div className="bonsai-admin-section-head">
-              <h2 className="h5 fw-7">Productos ({products.length})</h2>
-              <button
-                type="button"
-                className="tf-btn primary"
-                onClick={() => {
-                  setFormProduct(null);
-                  setFormOpen(true);
-                }}
-              >
-                Nuevo producto
+        <div className="bonsai-greenhouse-content">
+          {status === 'loading' && (
+            <div className="bonsai-greenhouse-state" role="status" aria-live="polite">
+              <span className="bonsai-greenhouse-spinner" aria-hidden="true" />
+              <p>Cargando datos del invernadero…</p>
+            </div>
+          )}
+
+          {status === 'error' && (
+            <div className="bonsai-greenhouse-state is-error" role="alert">
+              <p>{error ?? 'No se pudieron cargar los datos del invernadero.'}</p>
+              <button type="button" className="tf-btn primary" onClick={retry}>
+                Reintentar
               </button>
             </div>
-            <div className="bonsai-admin-table-wrap">
-              <table className="bonsai-admin-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Producto</th>
-                    <th scope="col">Categoría</th>
-                    <th scope="col">Precio</th>
-                    <th scope="col">Stock</th>
-                    <th scope="col">Destacado</th>
-                    <th scope="col">Acciones</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {products.map((product) => (
-                    <tr key={product.id}>
-                      <td>
-                        <span className="bonsai-admin-product-cell">
-                          <img src={productImage(product)} alt="" width={48} height={48} loading="lazy" />
-                          <span>
-                            <strong>{product.name}</strong>
-                            <span className="caption-1 text-variant-1">/{product.slug}</span>
-                          </span>
-                        </span>
-                      </td>
-                      <td>{categoryById.get(product.categoryId)?.name ?? '—'}</td>
-                      <td>{formatUsd(product.priceCents)}</td>
-                      <td>{product.stock}</td>
-                      <td>{product.featured === 1 ? 'Sí' : 'No'}</td>
-                      <td>
-                        <div className="bonsai-admin-row-actions">
-                          <button
-                            type="button"
-                            className="tf-btn secondary"
-                            onClick={() => {
-                              setFormProduct(product);
-                              setFormOpen(true);
-                            }}
-                          >
-                            Editar
-                          </button>
-                          <button
-                            type="button"
-                            className="tf-btn secondary"
-                            onClick={() => setDeleting(product)}
-                          >
-                            Eliminar
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
+          )}
 
-        {tab === 'pedidos' && (
-          <div className="bonsai-admin-section">
-            <h2 className="h5 fw-7">Pedidos ({orders.length})</h2>
-            {ordersLoading && (
-              <p className="mt-12 text-variant-1" role="status">
-                Cargando pedidos…
-              </p>
-            )}
-            {ordersError && (
-              <p className="bonsai-field-error bonsai-form-error mt-12" role="alert">
-                {ordersError}
-              </p>
-            )}
-            {!ordersLoading && !ordersError && orders.length === 0 && (
-              <div className="bonsai-empty-state mt-16" role="status">
-                <p className="fw-5">Todavía no hay pedidos.</p>
-                <p className="text-variant-1 mt-8">
-                  Cuando un cliente confirme el checkout, el pedido aparecerá acá.
-                </p>
-              </div>
-            )}
-            {!ordersLoading && orders.length > 0 && (
-              <div className="bonsai-admin-table-wrap mt-16">
-                <table className="bonsai-admin-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Pedido</th>
-                      <th scope="col">Cliente</th>
-                      <th scope="col">Fecha</th>
-                      <th scope="col">Ítems</th>
-                      <th scope="col">Total</th>
-                      <th scope="col">Estado</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {orders.map((order) => (
-                      <tr key={order.id}>
-                        <td className="fw-5">{order.id}</td>
-                        <td>
-                          {order.customerName}
-                          <span className="caption-1 text-variant-1 d-block">
-                            {order.customerEmail}
-                          </span>
-                        </td>
-                        <td>{formatDate(order.createdAt)}</td>
-                        <td>
-                          {order.items.map((item) => `${item.qty} × ${item.name}`).join(', ')}
-                        </td>
-                        <td>{formatUsd(order.totalCents)}</td>
-                        <td>
-                          <OrderStatusSelect
-                            status={order.status}
-                            disabled={changingOrderId === order.id}
-                            onChange={(next) => void handleOrderStatus(order.id, next)}
-                          />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            <p className="caption-1 text-variant-1 mt-16">
-              Cancelar un pedido repone el stock de los productos que aún existen. Un pedido
-              cancelado no puede volver a otro estado.
-            </p>
-          </div>
-        )}
-
-        {tab === 'datos' && <ExportImportPanel />}
-      </div>
-
-      <ProductForm
-        open={formOpen}
-        initial={formProduct}
-        categories={categories}
-        onClose={() => setFormOpen(false)}
-        onSave={handleSaveProduct}
-      />
-
-      <Modal
-        open={deleting !== null}
-        id="adminDeleteModal"
-        titleId="adminDeleteModalTitle"
-        onClose={() => setDeleting(null)}
-      >
-        <div className="flat-account bg-surface bonsai-admin-confirm">
-          <h3 className="title text-center" id="adminDeleteModalTitle">
-            Eliminar producto
-          </h3>
-          <p className="mt-16 text-variant-1 text-center">
-            Se eliminará <strong className="text-black">“{deleting?.name}”</strong> del
-            catálogo y de carritos/favoritos. Los pedidos existentes conservan su detalle.
-          </p>
-          <div className="bonsai-admin-form-actions mt-20 justify-content-center">
-            <button
-              type="button"
-              className="tf-btn primary"
-              onClick={() => void handleDelete()}
-              disabled={deleteBusy}
-              aria-busy={deleteBusy}
+          {status === 'ready' && section === 'resumen' && (
+            <section
+              className="bonsai-greenhouse-section"
+              aria-labelledby="greenhouse-summary-title"
             >
-              {deleteBusy ? 'Eliminando…' : 'Sí, eliminar'}
-            </button>
-            <button
-              type="button"
-              className="tf-btn secondary"
-              onClick={() => setDeleting(null)}
-              disabled={deleteBusy}
-            >
-              Cancelar
-            </button>
-          </div>
+              <div className="bonsai-greenhouse-section-head">
+                <div>
+                  <p className="bonsai-greenhouse-card-eyebrow">Resumen</p>
+                  <h2 id="greenhouse-summary-title" className="bonsai-greenhouse-section-title">
+                    Salud de la tienda
+                  </h2>
+                  <p className="bonsai-greenhouse-section-lead">
+                    Un vistazo rápido a tu catálogo, contenido y ventas. Los indicadores se
+                    calculan con los datos reales de este navegador.
+                  </p>
+                </div>
+              </div>
+              <GreenhouseSummary data={data} kpis={kpis} onNavigate={navigateTo} />
+            </section>
+          )}
+
+          {status === 'ready' && section === 'productos' && (
+            <ProductsSection
+              products={data.products}
+              categories={data.categories}
+              onRefresh={refreshAll}
+              openCreate={activeAction === 'nuevo-producto'}
+              onActionHandled={clearAction}
+            />
+          )}
+
+          {status === 'ready' && section === 'categorias' && (
+            <CategoriesSection
+              categories={data.categories}
+              products={data.products}
+              onRefresh={refreshAll}
+              openCreate={activeAction === 'nueva-categoria'}
+              onActionHandled={clearAction}
+            />
+          )}
+
+          {status === 'ready' && section === 'guias' && (
+            <GuidesSection
+              articles={data.articles}
+              onRefresh={refreshAll}
+              openCreate={activeAction === 'nueva-guia'}
+              onActionHandled={clearAction}
+            />
+          )}
+
+          {status === 'ready' && section === 'contenido' &&
+            (data.content ? (
+              <ContentSection content={data.content} onRefresh={refreshAll} />
+            ) : (
+              <section className="bonsai-greenhouse-section" aria-labelledby="greenhouse-content-empty-title">
+                <div className="bonsai-greenhouse-section-head">
+                  <div>
+                    <p className="bonsai-greenhouse-card-eyebrow">Home</p>
+                    <h2 id="greenhouse-content-empty-title" className="bonsai-greenhouse-section-title">
+                      Contenido
+                    </h2>
+                    <p className="bonsai-greenhouse-section-lead">
+                      Editá las secciones de la Home con vista previa y guardado por sección.
+                    </p>
+                  </div>
+                </div>
+                <div className="bonsai-greenhouse-empty" role="alert">
+                  <span className="icon icon-images" aria-hidden="true" />
+                  <p className="fw-5">El contenido de la Home todavía no está disponible.</p>
+                  <p className="bonsai-greenhouse-muted mt-8">
+                    Restablecé el seed desde Datos o recargá la página para volver a intentarlo.
+                  </p>
+                </div>
+              </section>
+            ))}
+
+          {status === 'ready' && section === 'cupones' && (
+            <CouponsSection coupons={data.coupons} onRefresh={refreshAll} />
+          )}
+
+          {status === 'ready' && section === 'pedidos' && (
+            <OrdersSection orders={data.orders} onRefresh={() => refreshAll()} />
+          )}
+
+          {status === 'ready' && section === 'datos' && (
+            <DataSection onDataChanged={reload} />
+          )}
         </div>
-      </Modal>
+      </div>
     </section>
   );
 }

@@ -5,12 +5,18 @@ import {
   SHIPPING_METHODS,
   getShippingMethod,
 } from '../checkout/shipping';
-import { couponDiscountCents, couponsRepository } from '../db/couponsRepository';
+import {
+  couponDiscountCents,
+  couponsRepository,
+  normalizeCouponCode,
+} from '../db/couponsRepository';
 import { isValidEmail } from '../db/authRepository';
 import {
+  CouponError,
   createOrder,
   EmptyCartError,
   OrderStockError,
+  OrderUnavailableError,
 } from '../db/ordersRepository';
 import { formatUsd } from '../lib/format';
 import type { CouponRecord, ShippingAddress, ShippingMethodId } from '../types';
@@ -34,7 +40,13 @@ const emptyAddress = (name: string, email: string): ShippingAddress => ({
 export function CheckoutPage() {
   const { settings, db, status } = useStore();
   const { user } = useAuth();
-  const { items, subtotalCents, loading: cartLoading, refresh } = useCart();
+  const {
+    items,
+    subtotalCents,
+    unavailableCount,
+    loading: cartLoading,
+    refresh,
+  } = useCart();
   const { toast } = useToast();
   const navigate = useNavigate();
 
@@ -78,7 +90,7 @@ export function CheckoutPage() {
 
   const applyCoupon = async () => {
     setCouponError(null);
-    const code = couponInput.trim();
+    const code = normalizeCouponCode(couponInput);
     if (!code) {
       setCouponError('Escribe un código de cupón.');
       return;
@@ -87,14 +99,26 @@ export function CheckoutPage() {
       setCouponError('El almacenamiento local aún no está listo. Intenta nuevamente.');
       return;
     }
-    const coupon = await couponsRepository.getActive(db, code);
+    const coupon = await couponsRepository.getByCode(db, code);
     if (!coupon) {
       setAppliedCoupon(null);
-      setCouponError('El cupón ingresado no es válido.');
+      setCouponError('El cupón ingresado no existe.');
+      return;
+    }
+    if (
+      !coupon.active ||
+      coupon.type !== 'percent' ||
+      !Number.isInteger(coupon.value) ||
+      coupon.value < 1 ||
+      coupon.value > 100
+    ) {
+      setAppliedCoupon(null);
+      setCouponError(`El cupón ${coupon.code} no es válido o no está activo.`);
       return;
     }
     setAppliedCoupon(coupon);
-    toast.success(`Cupón ${coupon.code} aplicado: ${coupon.value}% de descuento.`);
+    setCouponInput(coupon.code);
+    toast.success(`Cupón ${coupon.code} aplicado: ${coupon.value} % de descuento.`);
   };
 
   const validate = (): AddressErrors => {
@@ -112,6 +136,12 @@ export function CheckoutPage() {
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormError(null);
+    if (unavailableCount > 0) {
+      setFormError(
+        'Tenés productos no disponibles en el carrito. Quitalos desde el carrito antes de confirmar el pedido.',
+      );
+      return;
+    }
     const fieldErrors = validate();
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length > 0) return;
@@ -145,6 +175,16 @@ export function CheckoutPage() {
       if (error instanceof OrderStockError) {
         setFormError(
           `${error.message} Podés ajustar las cantidades en el carrito y volver a intentarlo.`,
+        );
+      } else if (error instanceof OrderUnavailableError) {
+        setFormError(
+          `${error.message} Quitá los productos no disponibles del carrito y volvé a intentarlo.`,
+        );
+      } else if (error instanceof CouponError) {
+        setAppliedCoupon(null);
+        setCouponError(error.message);
+        setFormError(
+          `${error.message} Quitá o corregí el cupón en el resumen antes de confirmar.`,
         );
       } else if (error instanceof EmptyCartError) {
         setFormError(error.message);
@@ -222,6 +262,19 @@ export function CheckoutPage() {
           en el almacenamiento local de este navegador.
         </p>
 
+        {unavailableCount > 0 && (
+          <div className="bonsai-form-alert" role="alert">
+            <p>
+              {unavailableCount === 1
+                ? 'Hay 1 producto no disponible en tu carrito. Quitalo desde el carrito para poder confirmar el pedido.'
+                : `Hay ${unavailableCount} productos no disponibles en tu carrito. Quitalos desde el carrito para poder confirmar el pedido.`}
+            </p>
+            <Link to="/carrito" className="bonsai-inline-link">
+              Ir al carrito
+            </Link>
+          </div>
+        )}
+
         {formError && (
           <div className="bonsai-form-alert" role="alert">
             <p>{formError}</p>
@@ -274,8 +327,15 @@ export function CheckoutPage() {
                   placeholder="BONSAI10"
                   value={couponInput}
                   onChange={(event) => {
-                    setCouponInput(event.target.value);
+                    const nextValue = event.target.value;
+                    setCouponInput(nextValue);
                     setCouponError(null);
+                    if (
+                      appliedCoupon &&
+                      normalizeCouponCode(nextValue) !== appliedCoupon.code
+                    ) {
+                      setAppliedCoupon(null);
+                    }
                   }}
                   aria-label="Código de cupón"
                   aria-invalid={Boolean(couponError)}
@@ -297,7 +357,7 @@ export function CheckoutPage() {
               {appliedCoupon && (
                 <p className="bonsai-coupon-applied" role="status">
                   Cupón <strong>{appliedCoupon.code}</strong> aplicado (
-                  {appliedCoupon.value}% off).{' '}
+                  {appliedCoupon.value} % de descuento).{' '}
                   <button
                     type="button"
                     className="bonsai-inline-link"
@@ -325,9 +385,12 @@ export function CheckoutPage() {
               {items.map((item) => (
                 <li key={item.id}>
                   <span>
-                    {item.product?.name ?? 'Producto'} × {item.qty}
+                    {item.available ? (item.product?.name ?? 'Producto') : 'No disponible'} ×{' '}
+                    {item.qty}
                   </span>
-                  <span>{formatUsd(item.subtotalCents)}</span>
+                  <span>
+                    {item.available ? formatUsd(item.subtotalCents) : 'No disponible'}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -352,7 +415,7 @@ export function CheckoutPage() {
             <button
               type="submit"
               className="tf-btn primary bonsai-cart-summary-cta"
-              disabled={submitting}
+              disabled={submitting || unavailableCount > 0}
               aria-busy={submitting}
             >
               {submitting ? 'Creando pedido…' : 'Confirmar pedido'}

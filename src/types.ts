@@ -1,5 +1,9 @@
 export type Difficulty = 'principiante' | 'intermedio' | 'avanzado';
 
+export type ProductStatus = 'borrador' | 'publicado' | 'archivado';
+
+export type ArticleStatus = 'borrador' | 'publicado';
+
 export interface Product {
   id: string;
   slug: string;
@@ -20,6 +24,8 @@ export interface Product {
   featured: 0 | 1;
   rating?: number;
   createdAt: string;
+  updatedAt: string;
+  status: ProductStatus;
 }
 
 export interface Category {
@@ -55,12 +61,15 @@ export interface Article {
   title: string;
   excerpt: string;
   image: string;
-  publishedAt: string;
+  publishedAt: string | null;
   category: string;
   author: string;
   readTime?: string;
   featured: 0 | 1;
   body: ArticleBlock[];
+  status: ArticleStatus;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface HeroSlide {

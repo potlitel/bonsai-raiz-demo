@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type MouseEvent } from 'react';
 import { Link } from 'react-router';
 import { useStore } from '../state/StoreContext';
+import { FooterContactDetails } from './ContactSupportCard';
 
 function preventNavigation(event: MouseEvent<HTMLAnchorElement>): void {
   event.preventDefault();
@@ -12,14 +13,6 @@ export function Footer() {
   const { settings, content } = useStore();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'ok' | 'error'>('idle');
-
-  const contact = content?.contact;
-  const description =
-    contact?.description ??
-    'Bonsáis cultivados con calma, enviados con cuidado. Demo local de una tienda de bonsáis: todos los datos viven en tu navegador.';
-  const address = contact?.address ?? 'Vivero demo · Envíos a todo el país';
-  const phone = contact?.phone ?? '+1 (555) 010-2026';
-  const emailContact = contact?.email ?? 'hola@bonsaiyraiz.demo';
 
   const handleSubscribe = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -77,25 +70,7 @@ export function Footer() {
           <div className="row">
             <div className="col-lg-4 col-md-6">
               <div className="footer-cl-1">
-                <p className="text-variant-2">{description}</p>
-                <ul className="mt-12">
-                  <li className="mt-12 d-flex align-items-center gap-8">
-                    <i className="icon icon-mapPinLine fs-20 text-variant-2" />
-                    <p className="text-white">{address}</p>
-                  </li>
-                  <li className="mt-12 d-flex align-items-center gap-8">
-                    <i className="icon icon-phone2 fs-20 text-variant-2" />
-                    <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="text-white caption-1">
-                      {phone}
-                    </a>
-                  </li>
-                  <li className="mt-12 d-flex align-items-center gap-8">
-                    <i className="icon icon-mail fs-20 text-variant-2" />
-                    <a href={`mailto:${emailContact}`} className="text-white caption-1">
-                      {emailContact}
-                    </a>
-                  </li>
-                </ul>
+                <FooterContactDetails contact={content?.contact} />
               </div>
             </div>
             <div className="col-lg-2 col-md-6 col-6">

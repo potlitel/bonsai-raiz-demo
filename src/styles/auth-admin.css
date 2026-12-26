@@ -2524,6 +2524,24 @@
   line-height: 22px;
 }
 
+.bonsai-account-support-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.bonsai-account-support-address .icon {
+  flex: none;
+  margin-top: 3px;
+  color: #ffd08a;
+  font-size: 14px;
+}
+
 .bonsai-account-support-links {
   display: flex;
   flex-direction: column;

@@ -133,8 +133,23 @@ export function Header() {
                         <>
                           <li>/</li>
                           <li>
-                            <Link to="/admin" onClick={closeMenu}>
-                              Admin
+                            <Link
+                              to="/admin"
+                              onClick={closeMenu}
+                              className={`bonsai-greenhouse-header-link${
+                                location.pathname === '/admin' ||
+                                location.pathname.startsWith('/admin/')
+                                  ? ' is-active'
+                                  : ''
+                              }`}
+                              aria-current={
+                                location.pathname === '/admin' ||
+                                location.pathname.startsWith('/admin/')
+                                  ? 'page'
+                                  : undefined
+                              }
+                            >
+                              Invernadero
                             </Link>
                           </li>
                         </>
@@ -223,8 +238,23 @@ export function Header() {
                   {user.role === 'admin' && (
                     <>
                       <span>/</span>
-                      <Link to="/admin" onClick={closeMenu}>
-                        Admin
+                      <Link
+                        to="/admin"
+                        onClick={closeMenu}
+                        className={`bonsai-greenhouse-header-link${
+                          location.pathname === '/admin' ||
+                          location.pathname.startsWith('/admin/')
+                            ? ' is-active'
+                            : ''
+                        }`}
+                        aria-current={
+                          location.pathname === '/admin' ||
+                          location.pathname.startsWith('/admin/')
+                            ? 'page'
+                            : undefined
+                        }
+                      >
+                        Invernadero
                       </Link>
                     </>
                   )}

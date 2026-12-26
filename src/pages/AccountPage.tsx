@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { ContactSupportCard } from '../components/ContactSupportCard';
 import { couponsRepository } from '../db/couponsRepository';
 import { ordersRepository } from '../db/ordersRepository';
+import { articlePublishedDate, sortPublishedArticles } from '../lib/editorial';
 import { formatDate, formatUsd } from '../lib/format';
 import { difficultyLabel, productFlags, productImage } from '../lib/product';
 import type { CouponRecord, OrderRecord, OrderStatus, Product } from '../types';
@@ -533,7 +535,7 @@ export function AccountPage() {
   for (const product of favoriteProducts) gardenMap.set(product.id, product);
   const gardenProducts = Array.from(gardenMap.values());
 
-  const guides = articles.slice(0, 3);
+  const guides = sortPublishedArticles(articles).slice(0, 3);
   const addressOrder = orders.find((order) => order.status !== 'cancelado') ?? orders[0];
   const address = addressOrder?.shippingAddress;
   const addressLines = address
@@ -541,11 +543,6 @@ export function AccountPage() {
         .map((line) => line?.trim())
         .filter((line): line is string => Boolean(line))
     : [];
-
-  const contactEmail = content?.contact?.email ?? 'hola@bonsaiyraiz.demo';
-  const contactPhone = content?.contact?.phone ?? '+1 (555) 010-2026';
-  const contactPhoneHref = `tel:${contactPhone.replace(/[^+\d]/g, '')}`;
-  const supportHref = `mailto:${contactEmail}?subject=${encodeURIComponent('Asesoría para mi bonsái')}`;
 
   const handleLogout = async () => {
     if (loggingOut) return;
@@ -733,7 +730,7 @@ export function AccountPage() {
               </Link>
               {user.role === 'admin' && (
                 <Link to="/admin" className="bonsai-account-btn is-hero-ghost">
-                  Panel de administración
+                  Entrar al invernadero
                 </Link>
               )}
             </div>
@@ -1107,7 +1104,7 @@ export function AccountPage() {
                   to="/admin"
                   className="bonsai-account-btn is-secondary bonsai-account-aside-action"
                 >
-                  Panel de administración
+                  Entrar al invernadero
                   <span className="icon icon-arrow-right2" aria-hidden="true" />
                 </Link>
               )}
@@ -1209,31 +1206,7 @@ export function AccountPage() {
               </ul>
             </section>
 
-            <section
-              className="bonsai-account-support"
-              aria-labelledby="account-support-title"
-            >
-              <span className="bonsai-account-support-icon" aria-hidden="true">
-                <span className="icon icon-support" />
-              </span>
-              <p className="bonsai-account-support-eyebrow">Asesoría experta</p>
-              <h2 id="account-support-title" className="bonsai-account-support-title">
-                ¿Dudas con tu bonsái?
-              </h2>
-              <p className="bonsai-account-support-text">
-                Cuéntanos qué especie tienes y te ayudamos con luz, riego y poda.
-              </p>
-              <div className="bonsai-account-support-links">
-                <a href={supportHref} className="bonsai-account-support-link">
-                  <span className="icon icon-mail" aria-hidden="true" />
-                  {contactEmail}
-                </a>
-                <a href={contactPhoneHref} className="bonsai-account-support-link">
-                  <span className="icon icon-phone2" aria-hidden="true" />
-                  {contactPhone}
-                </a>
-              </div>
-            </section>
+            <ContactSupportCard contact={content?.contact} />
           </aside>
         </div>
 
@@ -1329,6 +1302,8 @@ export function AccountPage() {
                     <div className="bonsai-account-guide-body">
                       <p className="bonsai-account-guide-meta">
                         <span>{article.category}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{formatDate(articlePublishedDate(article))}</span>
                         {article.readTime && (
                           <>
                             <span aria-hidden="true">·</span>

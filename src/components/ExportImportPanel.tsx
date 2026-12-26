@@ -16,8 +16,12 @@ import { useToast } from '../state/ToastContext';
 import { formatDate } from '../lib/format';
 import { Modal } from './Modal';
 
-export function ExportImportPanel() {
-  const { db, retry } = useStore();
+interface ExportImportPanelProps {
+  onDataChanged?: () => Promise<void> | void;
+}
+
+export function ExportImportPanel({ onDataChanged }: ExportImportPanelProps) {
+  const { db, refresh: refreshStore } = useStore();
   const { refreshSession } = useAuth();
   const { refresh: refreshCart } = useCart();
   const { refresh: refreshFavorites } = useFavorites();
@@ -30,10 +34,11 @@ export function ExportImportPanel() {
   const [pendingImport, setPendingImport] = useState<BackupFile | null>(null);
 
   const reloadAll = async () => {
-    retry();
-    await refreshSession();
+    await refreshStore();
     await refreshCart();
     await refreshFavorites();
+    await onDataChanged?.();
+    await refreshSession();
   };
 
   const handleExport = async () => {
@@ -113,9 +118,10 @@ export function ExportImportPanel() {
 
   return (
     <div className="bonsai-admin-datos">
-      <p className="bonsai-demo-notice" role="note">
+      <p className="bonsai-greenhouse-inline-notice" role="note">
         Administración local de demostración: estos datos viven solo en este navegador.
-        Exportar genera un JSON con todos los almacenes excepto la sesión activa.
+        Exportar genera un respaldo JSON con <strong>esquema v2</strong> y los 11 almacenes
+        excepto la sesión activa; importar acepta respaldos v2 y v1.
       </p>
 
       {error && (
@@ -124,12 +130,12 @@ export function ExportImportPanel() {
         </p>
       )}
 
-      <div className="flat-account bg-surface bonsai-admin-card mt-20">
-        <h2 className="title">Restablecer datos demo</h2>
-        <p className="mt-12 text-variant-1">
-          Restaura productos, categorías, artículos, reseñas, cupones y contenidos del seed.
-          Conserva usuarios, pedidos, contador de pedidos y tu sesión. El carrito y los
-          favoritos que apunten a productos eliminados se sanean.
+      <div className="flat-account bg-surface bonsai-greenhouse-card mt-20">
+        <h2 className="bonsai-greenhouse-card-title">Restablecer datos demo</h2>
+        <p className="bonsai-greenhouse-muted mt-12">
+          Restaura el seed v2 (productos, categorías, guías, reseñas, cupones, contenido y
+          settings), conserva usuarios, pedidos, contador de pedidos y tu sesión, y sanea
+          carrito y favoritos huérfanos.
         </p>
         <button
           type="button"
@@ -141,13 +147,14 @@ export function ExportImportPanel() {
         </button>
       </div>
 
-      <div className="flat-account bg-surface bonsai-admin-card mt-20">
-        <h2 className="title">Respaldo JSON</h2>
-        <p className="mt-12 text-variant-1">
-          Exporta una copia completa de la base local o importa un respaldo previamente
-          exportado. Importar reemplaza todos los datos; la sesión actual se conserva.
+      <div className="flat-account bg-surface bonsai-greenhouse-card mt-20">
+        <h2 className="bonsai-greenhouse-card-title">Respaldo JSON</h2>
+        <p className="bonsai-greenhouse-muted mt-12">
+          Exportá una copia completa de la base local en esquema v2 o importá un respaldo
+          v1/v2. Importar reemplaza todos los datos en una transacción atómica; la sesión
+          actual se conserva y los archivos inválidos se rechazan sin cambiar nada.
         </p>
-        <div className="bonsai-admin-form-actions mt-16">
+        <div className="bonsai-greenhouse-form-actions mt-16">
           <button type="button" className="tf-btn primary" onClick={() => void handleExport()}>
             Exportar JSON
           </button>
@@ -175,15 +182,15 @@ export function ExportImportPanel() {
         titleId="adminResetModalTitle"
         onClose={() => setConfirmReset(false)}
       >
-        <div className="flat-account bg-surface bonsai-admin-confirm">
-          <h3 className="title text-center" id="adminResetModalTitle">
+        <div className="bonsai-greenhouse-confirm">
+          <h3 className="bonsai-greenhouse-modal-title text-center" id="adminResetModalTitle">
             Restablecer datos demo
           </h3>
           <p className="mt-16 text-variant-1 text-center">
             Se restaurará el catálogo y el contenido del seed. Los pedidos y usuarios se
             conservan. ¿Continuar?
           </p>
-          <div className="bonsai-admin-form-actions mt-20 justify-content-center">
+          <div className="bonsai-greenhouse-form-actions mt-20 justify-content-center">
             <button
               type="button"
               className="tf-btn primary"
@@ -211,8 +218,8 @@ export function ExportImportPanel() {
         titleId="adminImportModalTitle"
         onClose={() => setPendingImport(null)}
       >
-        <div className="flat-account bg-surface bonsai-admin-confirm">
-          <h3 className="title text-center" id="adminImportModalTitle">
+        <div className="bonsai-greenhouse-confirm">
+          <h3 className="bonsai-greenhouse-modal-title text-center" id="adminImportModalTitle">
             Importar respaldo
           </h3>
           {pendingImport && (
@@ -227,7 +234,7 @@ export function ExportImportPanel() {
               </strong>
             </p>
           )}
-          <div className="bonsai-admin-form-actions mt-20 justify-content-center">
+          <div className="bonsai-greenhouse-form-actions mt-20 justify-content-center">
             <button
               type="button"
               className="tf-btn primary"
