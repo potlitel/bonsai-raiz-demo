@@ -14,6 +14,16 @@ const NAV_ITEMS = [
   { label: 'Contacto', to: '/#contacto' },
 ];
 
+function isNavActive(to: string, pathname: string, hash: string): boolean {
+  const hashIndex = to.indexOf('#');
+  if (hashIndex >= 0) {
+    const path = to.slice(0, hashIndex) || '/';
+    return pathname === path && hash === to.slice(hashIndex);
+  }
+  if (to === '/') return pathname === '/' && !hash;
+  return pathname === to || pathname.startsWith(`${to}/`);
+}
+
 export function Header() {
   const { settings } = useStore();
   const { count: cartCount } = useCart();
@@ -65,7 +75,14 @@ export function Header() {
                   <div className="navbar-collapse collapse clearfix" id="navbarSupportedContent">
                     <ul className="navigation clearfix">
                       {NAV_ITEMS.map((item) => (
-                        <li key={item.label} className={item.to === '/' ? 'current' : undefined}>
+                        <li
+                          key={item.label}
+                          className={
+                            isNavActive(item.to, location.pathname, location.hash)
+                              ? 'current'
+                              : undefined
+                          }
+                        >
                           <Link to={item.to}>{item.label}</Link>
                         </li>
                       ))}
@@ -231,7 +248,14 @@ export function Header() {
             <div className="menu-outer">
               <ul className="navigation clearfix">
                 {NAV_ITEMS.map((item) => (
-                  <li key={item.label} className={item.to === '/' ? 'current' : undefined}>
+                  <li
+                    key={item.label}
+                    className={
+                      isNavActive(item.to, location.pathname, location.hash)
+                        ? 'current'
+                        : undefined
+                    }
+                  >
                     <Link to={item.to} onClick={closeMenu}>
                       {item.label}
                     </Link>
