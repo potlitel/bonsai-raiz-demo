@@ -8,6 +8,7 @@ import {
   PAGE_SIZE,
   SORT_OPTIONS,
   buildProductQueryFilters,
+  catalogHeightBounds,
   catalogPriceBounds,
   hasActiveCatalogFilters,
   parseCatalogSearchParams,
@@ -70,6 +71,7 @@ export function CatalogPage() {
   }, [status, repositories, query, categories, reloadTick]);
 
   const priceBounds = useMemo(() => catalogPriceBounds(products), [products]);
+  const heightBounds = useMemo(() => catalogHeightBounds(products), [products]);
   const hasActiveFilters = hasActiveCatalogFilters(query);
   const categoryById = useMemo(
     () => new Map(categories.map((category) => [category.id, category])),
@@ -107,6 +109,33 @@ export function CatalogPage() {
             const value = patch.q?.trim() ?? '';
             if (value) next.set('q', value);
             else next.delete('q');
+          }
+          if ('age' in patch) {
+            if (patch.age) next.set('age', patch.age);
+            else next.delete('age');
+          }
+          if ('heightMinCm' in patch) {
+            if (patch.heightMinCm === null || patch.heightMinCm === undefined) {
+              next.delete('heightMin');
+            } else {
+              next.set('heightMin', String(Math.max(0, Math.round(patch.heightMinCm))));
+            }
+          }
+          if ('heightMaxCm' in patch) {
+            if (patch.heightMaxCm === null || patch.heightMaxCm === undefined) {
+              next.delete('heightMax');
+            } else {
+              next.set('heightMax', String(Math.max(0, Math.round(patch.heightMaxCm))));
+            }
+          }
+          if ('pot' in patch) {
+            if (patch.pot) next.set('pot', patch.pot);
+            else next.delete('pot');
+          }
+          if ('species' in patch) {
+            const species = Array.from(new Set(patch.species ?? []));
+            if (species.length > 0) next.set('species', species.join(','));
+            else next.delete('species');
           }
 
           next.delete('page');
@@ -279,6 +308,7 @@ export function CatalogPage() {
             categories={categories}
             query={query}
             priceBounds={priceBounds}
+            heightBounds={heightBounds}
             hasActiveFilters={hasActiveFilters}
             onChange={updateQuery}
             onSearchSubmit={submitSearch}
@@ -333,7 +363,7 @@ export function CatalogPage() {
                   className="bonsai-notice bonsai-catalog-empty"
                   iconClassName="icon icon-search"
                   title="No encontramos bonsáis con esos filtros"
-                  message="Probá ampliar el rango de precio, cambiar la dificultad o revisar la búsqueda."
+                  message="Probá ampliar el rango de precio o altura, cambiar edad, maceta, especies o dificultad, o revisar la búsqueda."
                   actionLabel="Limpiar filtros"
                   onAction={clearFilters}
                 />

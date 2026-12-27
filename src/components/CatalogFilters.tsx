@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   DIFFICULTY_OPTIONS,
+  hasAdvancedCatalogFilters,
   type CatalogFilterPatch,
   type CatalogQueryState,
 } from '../lib/catalog';
 import { formatUsd } from '../lib/format';
-import type { Category, Difficulty } from '../types';
+import { AGE_OPTIONS, POT_OPTIONS, SPECIES_COLUMNS } from '../lib/productAttributes';
+import type { AgeBand, Category, Difficulty, PotType, SpeciesSlug } from '../types';
 import { NiceSelect, type NiceSelectOption } from './NiceSelect';
 
 interface CatalogFiltersProps {
   categories: Category[];
   query: CatalogQueryState;
   priceBounds: { min: number; max: number };
+  heightBounds: { min: number; max: number };
   hasActiveFilters: boolean;
   onChange: (patch: CatalogFilterPatch) => void;
   onSearchSubmit: (q: string) => void;
@@ -30,13 +33,14 @@ export function CatalogFilters({
   categories,
   query,
   priceBounds,
+  heightBounds,
   hasActiveFilters,
   onChange,
   onSearchSubmit,
   onClear,
 }: CatalogFiltersProps) {
   const [search, setSearch] = useState(query.q);
-  const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [advancedOpen, setAdvancedOpen] = useState(() => hasAdvancedCatalogFilters(query));
   const panelRef = useRef<HTMLDivElement | null>(null);
   const filterButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -105,6 +109,30 @@ export function CatalogFilters({
   const toPct = ((orderedMax - priceBounds.min) / span) * 100;
   const overlapOnRight =
     orderedMin === orderedMax && orderedMin > (priceBounds.min + priceBounds.max) / 2;
+
+  const heightSpan = Math.max(1, heightBounds.max - heightBounds.min);
+  const heightMinValue =
+    query.heightMinCm !== null
+      ? clamp(query.heightMinCm, heightBounds.min, heightBounds.max)
+      : heightBounds.min;
+  const heightMaxValue =
+    query.heightMaxCm !== null
+      ? clamp(query.heightMaxCm, heightBounds.min, heightBounds.max)
+      : heightBounds.max;
+  const orderedHeightMin = Math.min(heightMinValue, heightMaxValue);
+  const orderedHeightMax = Math.max(heightMinValue, heightMaxValue);
+  const heightFromPct = ((orderedHeightMin - heightBounds.min) / heightSpan) * 100;
+  const heightToPct = ((orderedHeightMax - heightBounds.min) / heightSpan) * 100;
+  const heightOverlapOnRight =
+    orderedHeightMin === orderedHeightMax &&
+    orderedHeightMin > (heightBounds.min + heightBounds.max) / 2;
+
+  const toggleSpecies = (slug: SpeciesSlug) => {
+    const selected = query.species.includes(slug)
+      ? query.species.filter((item) => item !== slug)
+      : [...query.species, slug];
+    onChange({ species: selected });
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -185,7 +213,7 @@ export function CatalogFilters({
           ref={panelRef}
           className={`wd-search-form${advancedOpen ? ' show' : ''}`}
         >
-          <div className="grid-2 group-box">
+          <div className="grid-2 group-box group-price">
             <div className="widget-price">
               <div className="box-title-price">
                 <span className="title-price">Rango de precio</span>
@@ -233,6 +261,108 @@ export function CatalogFilters({
               </div>
             </div>
 
+            <div className="widget-price">
+              <div className="box-title-price">
+                <span className="title-price">Rango de altura</span>
+                <div className="caption-price">
+                  <span>desde</span>{' '}
+                  <span className="fw-7">{orderedHeightMin} cm</span>{' '}
+                  <span>hasta</span>{' '}
+                  <span className="fw-7">{orderedHeightMax} cm</span>
+                </div>
+              </div>
+              <div className="bonsai-range">
+                <div
+                  className="bonsai-range-track"
+                  aria-hidden="true"
+                  style={{
+                    background: rangeTrackBackground(heightFromPct, heightToPct),
+                  }}
+                />
+                <input
+                  type="range"
+                  min={heightBounds.min}
+                  max={heightBounds.max}
+                  step={1}
+                  value={orderedHeightMin}
+                  aria-label={`Altura mínima en cm: ${orderedHeightMin} cm`}
+                  style={{ zIndex: heightOverlapOnRight ? 3 : 2 }}
+                  onChange={(event) => {
+                    const value = Number(event.target.value);
+                    const next = Math.min(value, orderedHeightMax);
+                    onChange({
+                      heightMinCm: next <= heightBounds.min ? null : next,
+                    });
+                  }}
+                />
+                <input
+                  type="range"
+                  min={heightBounds.min}
+                  max={heightBounds.max}
+                  step={1}
+                  value={orderedHeightMax}
+                  aria-label={`Altura máxima en cm: ${orderedHeightMax} cm`}
+                  style={{ zIndex: heightOverlapOnRight ? 2 : 3 }}
+                  onChange={(event) => {
+                    const value = Number(event.target.value);
+                    const next = Math.max(value, orderedHeightMin);
+                    onChange({
+                      heightMaxCm: next >= heightBounds.max ? null : next,
+                    });
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="grid-2 group-box">
+            <div className="group-select grid-2">
+              <div className="box-select">
+                <label className="title-select text-variant-1" htmlFor="catalog-advanced-age">
+                  Edad
+                </label>
+                <div className="bonsai-select-wrap">
+                  <select
+                    id="catalog-advanced-age"
+                    name="age"
+                    className="bonsai-select"
+                    value={query.age}
+                    onChange={(event) =>
+                      onChange({ age: event.target.value as AgeBand | '' })
+                    }
+                  >
+                    {AGE_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div className="box-select">
+                <label className="title-select text-variant-1" htmlFor="catalog-advanced-pot">
+                  Maceta
+                </label>
+                <div className="bonsai-select-wrap">
+                  <select
+                    id="catalog-advanced-pot"
+                    name="pot"
+                    className="bonsai-select"
+                    value={query.pot}
+                    onChange={(event) =>
+                      onChange({ pot: event.target.value as PotType | '' })
+                    }
+                  >
+                    {POT_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </div>
+
             <div className="group-select">
               <div className="box-select">
                 <span className="title-select text-variant-1">Disponibilidad</span>
@@ -260,6 +390,37 @@ export function CatalogFilters({
               >
                 Limpiar filtros
               </button>
+            </div>
+          </div>
+
+          <div className="group-checkbox">
+            <div className="text-1">Especies:</div>
+            <div className="group-amenities mt-8 grid-6">
+              {SPECIES_COLUMNS.map((column) => (
+                <div className="box-amenities" key={column[0].value}>
+                  {column.map((option, index) => {
+                    const inputId = `catalog-species-${option.value}`;
+                    return (
+                      <fieldset
+                        className={`amenities-item${index > 0 ? ' mt-12' : ''}`}
+                        key={option.value}
+                      >
+                        <input
+                          type="checkbox"
+                          className="tf-checkbox style-1"
+                          id={inputId}
+                          value={option.value}
+                          checked={query.species.includes(option.value)}
+                          onChange={() => toggleSpecies(option.value)}
+                        />
+                        <label htmlFor={inputId} className="text-cb-amenities">
+                          {option.label}
+                        </label>
+                      </fieldset>
+                    );
+                  })}
+                </div>
+              ))}
             </div>
           </div>
         </div>

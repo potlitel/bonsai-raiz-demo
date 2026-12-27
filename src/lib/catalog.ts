@@ -1,4 +1,14 @@
-import type { Category, Difficulty, Product, ProductQueryFilters, ProductSort } from '../types';
+import type {
+  AgeBand,
+  Category,
+  Difficulty,
+  PotType,
+  Product,
+  ProductQueryFilters,
+  ProductSort,
+  SpeciesSlug,
+} from '../types';
+import { AGE_BANDS, POT_TYPES, SPECIES_SLUGS } from './productAttributes';
 
 export const PAGE_SIZE = 9;
 
@@ -31,6 +41,11 @@ export interface CatalogQueryState {
   q: string;
   sort: ProductSort;
   page: number;
+  age: AgeBand | '';
+  heightMinCm: number | null;
+  heightMaxCm: number | null;
+  pot: PotType | '';
+  species: SpeciesSlug[];
 }
 
 export interface CatalogFilterPatch {
@@ -40,12 +55,17 @@ export interface CatalogFilterPatch {
   difficulty?: Difficulty | '';
   inStockOnly?: boolean;
   q?: string;
+  age?: AgeBand | '';
+  heightMinCm?: number | null;
+  heightMaxCm?: number | null;
+  pot?: PotType | '';
+  species?: SpeciesSlug[];
 }
 
 export function parseCatalogSearchParams(params: URLSearchParams): CatalogQueryState {
   const category = params.get('category')?.trim() ?? '';
 
-  const parseUsd = (key: string): number | null => {
+  const parseNonNegativeInt = (key: string): number | null => {
     const raw = params.get(key);
     if (raw === null || raw.trim() === '') return null;
     const value = Number(raw);
@@ -66,15 +86,36 @@ export function parseCatalogSearchParams(params: URLSearchParams): CatalogQueryS
   const parsedPage = Number.parseInt(params.get('page') ?? '', 10);
   const page = Number.isFinite(parsedPage) && parsedPage > 1 ? parsedPage : 1;
 
+  const ageRaw = params.get('age')?.trim() ?? '';
+  const age = (AGE_BANDS as readonly string[]).includes(ageRaw) ? (ageRaw as AgeBand) : '';
+
+  const potRaw = params.get('pot')?.trim() ?? '';
+  const pot = (POT_TYPES as readonly string[]).includes(potRaw) ? (potRaw as PotType) : '';
+
+  const species: SpeciesSlug[] = [];
+  for (const entry of params.getAll('species')) {
+    for (const part of entry.split(',')) {
+      const slug = part.trim();
+      if (!slug) continue;
+      if (!(SPECIES_SLUGS as readonly string[]).includes(slug)) continue;
+      if (!species.includes(slug as SpeciesSlug)) species.push(slug as SpeciesSlug);
+    }
+  }
+
   return {
     category,
-    minUsd: parseUsd('min'),
-    maxUsd: parseUsd('max'),
+    minUsd: parseNonNegativeInt('min'),
+    maxUsd: parseNonNegativeInt('max'),
     difficulty,
     inStockOnly: params.get('stock') === '1',
     q: params.get('q')?.trim() ?? '',
     sort,
     page,
+    age,
+    heightMinCm: parseNonNegativeInt('heightMin'),
+    heightMaxCm: parseNonNegativeInt('heightMax'),
+    pot,
+    species,
   };
 }
 
@@ -89,6 +130,18 @@ export function buildProductQueryFilters(
     ? (matchedCategory?.id ?? `__categoria-desconocida__:${query.category}`)
     : undefined;
 
+  let minAgeYears: number | undefined;
+  let maxAgeYears: number | undefined;
+  if (query.age === '6-9') {
+    minAgeYears = 6;
+    maxAgeYears = 9;
+  } else if (query.age === '10-14') {
+    minAgeYears = 10;
+    maxAgeYears = 14;
+  } else if (query.age === '15+') {
+    minAgeYears = 15;
+  }
+
   return {
     categoryId,
     minCents: query.minUsd !== null ? Math.round(query.minUsd * 100) : undefined,
@@ -97,6 +150,12 @@ export function buildProductQueryFilters(
     inStockOnly: query.inStockOnly || undefined,
     q: query.q || undefined,
     sort: query.sort,
+    minAgeYears,
+    maxAgeYears,
+    minHeightCm: query.heightMinCm ?? undefined,
+    maxHeightCm: query.heightMaxCm ?? undefined,
+    potType: query.pot || undefined,
+    speciesSlugs: query.species.length > 0 ? query.species : undefined,
   };
 }
 
@@ -107,6 +166,26 @@ export function catalogPriceBounds(products: Product[]): { min: number; max: num
   return { min: 0, max };
 }
 
+export function catalogHeightBounds(products: Product[]): { min: number; max: number } {
+  const heights = products
+    .map((product) => product.heightCm)
+    .filter((height) => Number.isFinite(height) && height >= 0);
+  if (heights.length === 0) return { min: 20, max: 60 };
+  const min = Math.max(0, Math.floor(Math.min(...heights) / 10) * 10);
+  const max = Math.max(min, Math.ceil(Math.max(...heights) / 10) * 10);
+  return { min, max };
+}
+
+export function hasAdvancedCatalogFilters(query: CatalogQueryState): boolean {
+  return Boolean(
+    query.age ||
+      query.heightMinCm !== null ||
+      query.heightMaxCm !== null ||
+      query.pot ||
+      query.species.length > 0,
+  );
+}
+
 export function hasActiveCatalogFilters(query: CatalogQueryState): boolean {
   return Boolean(
     query.category ||
@@ -114,6 +193,7 @@ export function hasActiveCatalogFilters(query: CatalogQueryState): boolean {
       query.maxUsd !== null ||
       query.difficulty ||
       query.inStockOnly ||
-      query.q,
+      query.q ||
+      hasAdvancedCatalogFilters(query),
   );
 }

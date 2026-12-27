@@ -1,5 +1,30 @@
 export type Difficulty = 'principiante' | 'intermedio' | 'avanzado';
 
+export type AgeBand = '6-9' | '10-14' | '15+';
+
+export type PotType = 'ceramica' | 'ovalo' | 'rectangular' | 'maceta' | 'bandeja';
+
+export type SpeciesSlug =
+  | 'ficus-retusa'
+  | 'ficus-variegado'
+  | 'ficus-microcarpa'
+  | 'carmona'
+  | 'schefflera'
+  | 'murraya'
+  | 'crassula'
+  | 'olmo'
+  | 'arce'
+  | 'olivo'
+  | 'pino'
+  | 'azalea'
+  | 'haya'
+  | 'enebro'
+  | 'serissa'
+  | 'cotoneaster'
+  | 'glicina'
+  | 'zelkova'
+  | 'abedul';
+
 export type ProductStatus = 'borrador' | 'publicado' | 'archivado';
 
 export type ArticleStatus = 'borrador' | 'publicado';
@@ -149,6 +174,12 @@ export interface ProductQueryFilters {
   inStockOnly?: boolean;
   q?: string;
   sort?: ProductSort;
+  minAgeYears?: number;
+  maxAgeYears?: number;
+  minHeightCm?: number;
+  maxHeightCm?: number;
+  potType?: PotType;
+  speciesSlugs?: readonly SpeciesSlug[];
 }
 
 export interface CartItemRecord {

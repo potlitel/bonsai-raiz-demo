@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { formatUsd } from '../../lib/format';
+import { AGE_OPTIONS, POT_OPTIONS, SPECIES_COLUMNS } from '../../lib/productAttributes';
 import { Tabs } from '../Tabs';
 import type { Category } from '../../types';
 import { NiceSelect } from '../NiceSelect';
@@ -34,56 +35,6 @@ const DIFFICULTY_OPTIONS: FilterOption[] = [
   { value: 'principiante', label: 'Principiante' },
   { value: 'intermedio', label: 'Intermedio' },
   { value: 'avanzado', label: 'Avanzado' },
-];
-
-const AGE_OPTIONS: FilterOption[] = [
-  { value: '', label: 'Cualquiera' },
-  { value: '6-9', label: '6–9 años' },
-  { value: '10-14', label: '10–14 años' },
-  { value: '15+', label: '15 años o más' },
-];
-
-const POT_OPTIONS: FilterOption[] = [
-  { value: '', label: 'Cualquiera' },
-  { value: 'ceramica', label: 'Cerámica' },
-  { value: 'ovalo', label: 'Óvalo' },
-  { value: 'rectangular', label: 'Rectangular' },
-  { value: 'maceta', label: 'Maceta' },
-  { value: 'bandeja', label: 'Bandeja' },
-];
-
-const SPECIES_COLUMNS: FilterOption[][] = [
-  [
-    { value: 'ficus-retusa', label: 'Ficus retusa' },
-    { value: 'ficus-variegado', label: 'Ficus variegado' },
-    { value: 'ficus-microcarpa', label: 'Ficus microcarpa' },
-    { value: 'carmona', label: 'Carmona' },
-  ],
-  [
-    { value: 'schefflera', label: 'Schefflera' },
-    { value: 'murraya', label: 'Murraya' },
-    { value: 'crassula', label: 'Crassula' },
-  ],
-  [
-    { value: 'olmo', label: 'Olmo chino' },
-    { value: 'arce', label: 'Arce japonés' },
-    { value: 'olivo', label: 'Olivo' },
-  ],
-  [
-    { value: 'pino', label: 'Pino negro' },
-    { value: 'azalea', label: 'Azalea' },
-    { value: 'haya', label: 'Haya' },
-  ],
-  [
-    { value: 'enebro', label: 'Enebro' },
-    { value: 'serissa', label: 'Serissa' },
-    { value: 'cotoneaster', label: 'Cotoneaster' },
-  ],
-  [
-    { value: 'glicina', label: 'Glicina' },
-    { value: 'zelkova', label: 'Zelkova' },
-    { value: 'abedul', label: 'Abedul' },
-  ],
 ];
 
 function rangeTrackBackground(fromPct: number, toPct: number): string {

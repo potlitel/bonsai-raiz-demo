@@ -16,6 +16,7 @@ import type {
   Settings,
 } from '../types';
 import { newId, compareArticles, comparePublishedArticles } from '../lib/editorial';
+import { matchesSpeciesSlugs, potTypeOf } from '../lib/productAttributes';
 import { isValidEmail, normalizeEmail } from './authRepository';
 import { requestToPromise, runTx, txDone } from './database';
 
@@ -120,6 +121,42 @@ export const productsRepository = {
       }
       if (filters.difficulty && product.difficulty !== filters.difficulty) return false;
       if (filters.inStockOnly && product.stock <= 0) return false;
+      if (
+        typeof filters.minAgeYears === 'number' &&
+        Number.isFinite(filters.minAgeYears) &&
+        product.ageYears < filters.minAgeYears
+      ) {
+        return false;
+      }
+      if (
+        typeof filters.maxAgeYears === 'number' &&
+        Number.isFinite(filters.maxAgeYears) &&
+        product.ageYears > filters.maxAgeYears
+      ) {
+        return false;
+      }
+      if (
+        typeof filters.minHeightCm === 'number' &&
+        Number.isFinite(filters.minHeightCm) &&
+        product.heightCm < filters.minHeightCm
+      ) {
+        return false;
+      }
+      if (
+        typeof filters.maxHeightCm === 'number' &&
+        Number.isFinite(filters.maxHeightCm) &&
+        product.heightCm > filters.maxHeightCm
+      ) {
+        return false;
+      }
+      if (filters.potType && potTypeOf(product.pot) !== filters.potType) return false;
+      if (
+        filters.speciesSlugs &&
+        filters.speciesSlugs.length > 0 &&
+        !matchesSpeciesSlugs(product.species, filters.speciesSlugs)
+      ) {
+        return false;
+      }
       if (query && !matchesText(product, query)) return false;
       return true;
     });
